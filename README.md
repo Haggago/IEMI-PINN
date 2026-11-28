@@ -87,11 +87,20 @@ make evaluate
 # Run parameter sweeps and CDF plots
 make sensitivity
 
+# Run a bounded, exploratory OpenEMS pilot (requires OpenEMS)
+PATH="$HOME/opt/openEMS/bin:$PATH" \
+  "$HOME/opt/openEMS/venv/bin/python" scripts/generate_openems_dataset.py \
+  --theta-deg 45 --wire-radius-m 0.005 --wire-shape rectangular \
+  --cells-per-wavelength 10 --frequency-points 5 --max-time-ns 15 \
+  --output data/openems_wire_response_pilot.csv
+
 # Run unit tests
 make test
 ```
 
 Outputs are written to `outputs/`; the sample data CSV is in `data/`.
+The optional solver-backed prototype and its assumptions are described in
+[`docs/OPENEMS_SIMULATION.md`](docs/OPENEMS_SIMULATION.md).
 
 ## Repository structure
 
