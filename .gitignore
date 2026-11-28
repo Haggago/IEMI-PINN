@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+outputs/*
+data/*.npz
+paper.pdf
+paper.txt
+.venv/

@@ -1,0 +1,13 @@
+experiment:
+  f_min_hz: 300000000
+  f_max_hz: 1500000000
+  df_hz: 30000000
+  energy_density: 0.001
+  monte_carlo_samples: 1000
+  seed: 2026
+training:
+  epochs: 3000
+  learning_rate: 0.002
+  hidden_width: 64
+  hidden_layers: 5
+  collocation_points: 8192
