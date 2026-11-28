@@ -94,6 +94,13 @@ PATH="$HOME/opt/openEMS/bin:$PATH" \
   --cells-per-wavelength 10 --frequency-points 5 --max-time-ns 15 \
   --output data/openems_wire_response_pilot.csv
 
+# Aggregate multi-condition OpenEMS CSVs and fit a held-out-angle surrogate
+.venv/bin/python scripts/aggregate_openems_datasets.py \
+  --input /tmp/openems-load50.csv /tmp/openems-load180.csv
+.venv/bin/python scripts/train_openems_surrogate.py \
+  --input data/openems_wire_response_expanded.csv \
+  --validation-angle 45 --test-angle 75
+
 # Run unit tests
 make test
 ```

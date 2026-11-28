@@ -1,0 +1,68 @@
+{
+  "solver": "openEMS",
+  "openems_version": "0.37.0.post1.dev87+gccb44721f",
+  "scope": "combined unshielded PEC wire over finite PEC ground plane across multiple load cases",
+  "geometry_units": "m",
+  "frequency_units": "Hz",
+  "fourier_outputs": "single-sided DFT; V/E transfer has units of m",
+  "angle_convention": "theta is from downward ground normal toward the horizon; phi is azimuth about z; p-polarization lies in the incidence plane",
+  "assumptions": [
+    "Wire has a perfect-conductor rectangular cross-section in air.",
+    "Ground is a finite perfect-conductor plate.",
+    "Both wire ends are resistively terminated to the ground plane.",
+    "Incident plane-wave field is normalized by a reference run with the same ground but no wire.",
+    "This prototype does not model a shielded cable, braid, material losses, or the paper's exact angular convention.",
+    "The rectangular bar is a coarse pilot approximation, not equivalent to a circular wire.",
+    "Maximum mesh spacing is lambda/10 at the upper frequency; mesh-convergence is required before treating values as validated measurements."
+  ],
+  "run_controls": {
+    "simulation_time_limit_ns": 15.0,
+    "end_criteria": 0,
+    "time_limit_note": "The fixed time limit disables energy-decay stopping; truncated ringdown may affect the spectrum."
+  },
+  "parameters": {
+    "theta_inc_deg": [
+      0.0,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      90.0
+    ],
+    "phi_inc_deg": 0.0,
+    "length_m": 1.0,
+    "height_m": 0.02,
+    "wire_radius_m": 0.005,
+    "wire_shape": "rectangular",
+    "cells_per_wavelength": 10,
+    "f_min_hz": 300000000.0,
+    "f_max_hz": 1500000000.0,
+    "frequency_points": 17,
+    "load_cases": [
+      {
+        "zl_ohm": 50.0,
+        "zr_ohm": 50.0
+      },
+      {
+        "zl_ohm": 180.0,
+        "zr_ohm": 50.0
+      }
+    ]
+  },
+  "rows": 476,
+  "source_files": [
+    "iemi-openems-load50.csv",
+    "iemi-openems-load180.csv"
+  ],
+  "load_cases": [
+    {
+      "zl_ohm": 50.0,
+      "zr_ohm": 50.0
+    },
+    {
+      "zl_ohm": 180.0,
+      "zr_ohm": 50.0
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "input": "data/openems_wire_response_expanded.csv",
+  "method": "supervised MLP response surrogate; not the PDE PINN",
+  "target": "complex voltage-to-incident-field transfer function (m)",
+  "feature_names": [
+    "frequency_hz/1.5e9",
+    "theta_inc_deg/90",
+    "port_is_right",
+    "length_m",
+    "height_m",
+    "wire_radius_m",
+    "zl_ohm/500",
+    "zr_ohm/500"
+  ],
+  "split_by_incidence_angle": {
+    "train_angles_deg": [
+      0.0,
+      15.0,
+      30.0,
+      60.0,
+      90.0
+    ],
+    "validation_angle_deg": 45.0,
+    "test_angle_deg": 75.0,
+    "rows": {
+      "train": 340,
+      "validation": 68,
+      "test": 68
+    }
+  },
+  "best_epoch": 1,
+  "metrics": {
+    "validation": {
+      "mean": {
+        "complex_component_rmse_m": 0.01086957109613628,
+        "complex_relative_l2": 0.9998320202856975,
+        "magnitude_mae_m": 0.012128912587289497,
+        "magnitude_rmse_m": 0.01524413912654352
+      },
+      "ridge": {
+        "complex_component_rmse_m": 0.01106029437077509,
+        "complex_relative_l2": 1.0173756046011273,
+        "magnitude_mae_m": 0.011451965370487968,
+        "magnitude_rmse_m": 0.01469038976602935
+      },
+      "mlp": {
+        "complex_component_rmse_m": 0.010860768588638475,
+        "complex_relative_l2": 0.999022326068946,
+        "magnitude_mae_m": 0.011098259876620966,
+        "magnitude_rmse_m": 0.014587350619644375
+      },
+      "angle_interpolation": {
+        "complex_component_rmse_m": 0.015429004570773742,
+        "complex_relative_l2": 1.419229211029079,
+        "magnitude_mae_m": 0.0064582694522678005,
+        "magnitude_rmse_m": 0.008534615161176774
+      }
+    },
+    "test": {
+      "mean": {
+        "complex_component_rmse_m": 0.0068266188591713794,
+        "complex_relative_l2": 1.0002090184818921,
+        "magnitude_mae_m": 0.00812651849426727,
+        "magnitude_rmse_m": 0.009512298158429383
+      },
+      "ridge": {
+        "complex_component_rmse_m": 0.006840118482867951,
+        "complex_relative_l2": 1.0021869296039234,
+        "magnitude_mae_m": 0.007420860199391433,
+        "magnitude_rmse_m": 0.008927353427554264
+      },
+      "mlp": {
+        "complex_component_rmse_m": 0.006892828991616269,
+        "complex_relative_l2": 1.0099098635052364,
+        "magnitude_mae_m": 0.00715246232462237,
+        "magnitude_rmse_m": 0.008786385489915014
+      },
+      "angle_interpolation": {
+        "complex_component_rmse_m": 0.002866798808359882,
+        "complex_relative_l2": 0.420031948677261,
+        "magnitude_mae_m": 0.002099620941178326,
+        "magnitude_rmse_m": 0.0031572399384173673
+      }
+    }
+  }
+}

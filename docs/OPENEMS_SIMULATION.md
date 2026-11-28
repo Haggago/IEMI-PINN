@@ -76,3 +76,62 @@ measurements.
 Files: [CSV](../data/openems_wire_response_pilot.csv),
 [metadata](../data/openems_wire_response_pilot.metadata.json), and
 [plot](../outputs/openems_wire_response_pilot.png).
+
+## Expanded sweep and response surrogate
+
+The pilot contains too few incidence angles to evaluate a data-informed model.
+
+The expanded CSV contains 476 finite rows across seven incidence angles,
+17 frequencies, two load cases, and two ports. Transfer magnitudes range from
+0.000324 m to 0.03463 m. A held-out-angle evaluation used 340 training rows,
+68 validation rows at theta=45 degrees, and 68 test rows at theta=75 degrees.
+On the test angle, linear interpolation between training angles achieved
+0.00210 m magnitude MAE, compared with 0.00715 m for the MLP, 0.00742 m for
+ridge regression, and 0.00813 m for the training-mean baseline. The MLP's
+complex relative L2 error was 1.01, so it did not demonstrate useful complex
+response generalization. Validation at theta=45 degrees was also difficult:
+the held-out response has a sharp increase that sparse angle samples do not
+capture. Treat these metrics as a diagnostic of this coarse sweep, not model
+certification.
+
+Artifacts: [expanded CSV](../data/openems_wire_response_expanded.csv),
+[metadata](../data/openems_wire_response_expanded.metadata.json),
+[transfer sweep plot](../outputs/openems_surrogate/openems_sweep_transfer.png),
+[held-out-angle comparison](../outputs/openems_surrogate/openems_surrogate_test.png),
+[training curve](../outputs/openems_surrogate/openems_surrogate_training.png),
+and [metrics](../outputs/openems_surrogate/openems_surrogate_metrics.json).
+The following workflow expands the sweep to seven angles and 17 frequencies
+for two left-load conditions while keeping the other geometry and solver
+settings fixed:
+
+```bash
+PATH="$HOME/opt/openEMS/bin:$PATH" \
+  "$HOME/opt/openEMS/venv/bin/python" scripts/generate_openems_dataset.py \
+  --theta-deg 0 15 30 45 60 75 90 --wire-radius-m 0.005 \
+  --wire-shape rectangular --cells-per-wavelength 10 \
+  --frequency-points 17 --max-time-ns 15 --zl-ohm 50 --zr-ohm 50 \
+  --output /tmp/openems-load50.csv
+PATH="$HOME/opt/openEMS/bin:$PATH" \
+  "$HOME/opt/openEMS/venv/bin/python" scripts/generate_openems_dataset.py \
+  --theta-deg 0 15 30 45 60 75 90 --wire-radius-m 0.005 \
+  --wire-shape rectangular --cells-per-wavelength 10 \
+  --frequency-points 17 --max-time-ns 15 --zl-ohm 180 --zr-ohm 50 \
+  --output /tmp/openems-load180.csv
+.venv/bin/python scripts/aggregate_openems_datasets.py \
+  --input /tmp/openems-load50.csv /tmp/openems-load180.csv \
+  --output data/openems_wire_response_expanded.csv
+.venv/bin/python scripts/train_openems_surrogate.py \
+  --input data/openems_wire_response_expanded.csv \
+  --validation-angle 45 --test-angle 75
+```
+
+The model is a supervised complex-response MLP, not the repository's PDE PINN:
+the OpenEMS CSV provides end-port spectra, not voltage/current profiles along
+the cable, so the existing telegrapher-equation residual cannot be applied
+directly. The script holds out entire incidence angles for validation and test
+to avoid leakage across frequencies and ports at the same angle. It compares
+the MLP with a ridge-regression baseline and a training-mean baseline; input
+and target scaling is fitted on training angles only. Results and figures are
+written under `outputs/openems_surrogate/`. The surrogate is restricted to the
+simulated geometry and material assumptions and is not a converged physical
+model.
