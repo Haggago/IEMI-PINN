@@ -1,0 +1,48 @@
+{
+  "scope": "Single p-polarized unshielded wire case; OpenEMS transfer renormalized from its local reference-field projection to the incident amplitude at the ground-plane origin.",
+  "openems_csv": "/tmp/openems_radiated_agrawal.csv",
+  "theta_deg": 45.0,
+  "phi_deg": 0.0,
+  "polarization": "p",
+  "frequencies_hz": [
+    300000000.0,
+    360000000.0,
+    420000000.0,
+    480000000.0,
+    540000000.0,
+    600000000.0,
+    660000000.0,
+    720000000.0,
+    780000000.0,
+    840000000.0,
+    900000000.0,
+    960000000.0,
+    1020000000.0,
+    1080000000.0,
+    1140000000.0,
+    1200000000.0,
+    1260000000.0,
+    1320000000.0,
+    1380000000.0,
+    1440000000.0,
+    1500000000.0
+  ],
+  "metrics": {
+    "lossless": {
+      "complex_relative_l2": 1.5839738372419503,
+      "magnitude_relative_l2": 0.4652793983991965,
+      "phase_rmse_deg": 112.27705692064194
+    },
+    "copper": {
+      "complex_relative_l2": 1.5832900287410279,
+      "magnitude_relative_l2": 0.46448376129011865,
+      "phase_rmse_deg": 112.30634948648922
+    }
+  },
+  "acceptance": {
+    "convergence_certified": false,
+    "model_validated": false,
+    "reason": "A single OpenEMS mesh/time setup is a comparison, not a convergence study."
+  },
+  "figure": "openems_agrawal_comparison.png"
+}

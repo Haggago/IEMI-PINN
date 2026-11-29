@@ -57,10 +57,17 @@ transformation and reference conditions.
 boundary conditions, establish equivalence in an appropriate limiting case,
 then select the least ambiguous form for the reference solver.
 
-**Decision:** No formulation is selected yet. Do not add a physical source to
-the current PINN until this review and derivation are complete.
+**Decision:** Select Agrawal scattered-voltage equations for the first
+reduced-order unshielded wire-over-PEC case. Retain the 2019 reciprocity/FIT
+method as the application-level reference and Rachidi's magnetic-source
+formulation as a cross-check. Do not claim the reduced TL model reproduces the
+paper. Leave shielded coax blocked until frequency-dependent braid transfer
+impedance and external shield current are available.
 
-**Status:** Proposed; next research milestone.
+**Status:** Selected for Stage 3 implementation; not yet numerically validated.
+Derivation and assumptions are in
+[`FIELD_TO_LINE_COUPLING.md`](FIELD_TO_LINE_COUPLING.md) and
+[`PHYSICAL_MODEL.md`](PHYSICAL_MODEL.md).
 
 ## D-04 — Separate roles of Monte Carlo, LHS, PCE, BO, and Sobol methods
 

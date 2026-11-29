@@ -37,6 +37,9 @@ The Stage 1 audit and research framing are in
 [`docs/LITERATURE_REVIEW.md`](docs/LITERATURE_REVIEW.md),
 [`docs/RESEARCH_PROBLEM.md`](docs/RESEARCH_PROBLEM.md), and
 [`docs/RESEARCH_DECISIONS.md`](docs/RESEARCH_DECISIONS.md).
+The selected unshielded field-to-line model and its physical assumptions are
+documented in [`docs/FIELD_TO_LINE_COUPLING.md`](docs/FIELD_TO_LINE_COUPLING.md)
+and [`docs/PHYSICAL_MODEL.md`](docs/PHYSICAL_MODEL.md).
 
 ## Physics formulation
 

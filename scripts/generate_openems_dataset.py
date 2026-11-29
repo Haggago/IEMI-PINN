@@ -44,6 +44,14 @@ def _profile_probe_positions(length_m, point_count):
     )
 
 
+def _paired_time_limit_ns(requested_max_time_ns, reference_end_time_s):
+    if requested_max_time_ns is not None:
+        return requested_max_time_ns
+    if not np.isfinite(reference_end_time_s) or reference_end_time_s <= 0.0:
+        raise ValueError("reference end time must be finite and positive")
+    return reference_end_time_s * 1e9
+
+
 def _build_simulation(
     theta_deg, phi_deg, length_m, height_m, wire_radius_m, zl_ohm, zr_ohm,
     f_min_hz, f_max_hz, cells_per_wavelength, wire_shape, include_wire,
@@ -244,6 +252,7 @@ def generate_dataset(args):
     frequencies = np.linspace(args.f_min_hz, args.f_max_hz, args.frequency_points)
     rows = []
     profile_rows = []
+    run_controls = []
     if args.profiles_output is not None:
         profile_positions = _profile_probe_positions(
             args.length_m, args.profile_points
@@ -280,6 +289,10 @@ def generate_dataset(args):
             incident_field = incident_data[:, 1:4] @ plane_wave_vectors(
                 theta_deg, args.phi_deg
             )[1]
+            reference_end_time_s = float(incident_data[-1, 0])
+            loaded_time_limit_ns = _paired_time_limit_ns(
+                args.max_time_ns, reference_end_time_s
+            )
             incident_spectrum = DFT_time2freq(
                 incident_data[:, 0], incident_field, frequencies
             )
@@ -308,8 +321,19 @@ def generate_dataset(args):
                 args.wire_shape,
                 True,
                 loaded_path,
-                args.max_time_ns,
+                loaded_time_limit_ns,
                 profile_positions=profile_positions,
+            )
+            run_controls.append(
+                {
+                    "theta_inc_deg": float(theta_deg),
+                    "reference_end_time_s": reference_end_time_s,
+                    "loaded_time_limit_ns": loaded_time_limit_ns,
+                    "reference_end_criteria": (
+                        0 if args.max_time_ns is not None else 1e-4
+                    ),
+                    "loaded_end_criteria": 0,
+                }
             )
             for port, port_name in zip(ports, ("left", "right")):
                 port.CalcPort(str(loaded_path), frequencies)
@@ -448,14 +472,16 @@ def generate_dataset(args):
             "treating values as validated measurements.",
         ],
         "run_controls": {
-            "simulation_time_limit_ns": args.max_time_ns,
-            "end_criteria": 0 if args.max_time_ns is not None else 1e-4,
+            "requested_time_limit_ns": args.max_time_ns,
+            "shared_fourier_window": True,
             "time_limit_note": (
-                "The fixed time limit disables energy-decay stopping; "
-                "truncated ringdown may affect the spectrum."
-                if args.max_time_ns is not None
-                else "Solver stops when the energy-decay criterion is met."
+                "Reference and loaded runs use the same end time for their "
+                "DFTs. If no time limit is supplied, the reference run uses "
+                "the 1e-4 energy-decay criterion and the loaded run is "
+                "limited to that reference end time; loaded-run decay must "
+                "be checked separately."
             ),
+            "cases": run_controls,
         },
         "parameters": {
             "theta_inc_deg": args.theta_deg,
