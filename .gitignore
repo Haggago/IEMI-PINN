@@ -6,6 +6,10 @@ outputs/*
 !outputs/openems_coax/
 outputs/openems_coax/*
 !outputs/openems_coax/*.png
+!outputs/openems_coax_pinn/
+outputs/openems_coax_pinn/*
+!outputs/openems_coax_pinn/*.png
+!outputs/openems_coax_pinn/*.json
 data/*.npz
 paper.pdf
 paper.txt

@@ -177,3 +177,58 @@ fields.
 
 Additional figures: [characteristic impedance](../outputs/openems_coax/coax_impedance.png)
 and [TEM field reconstruction](../outputs/openems_coax/coax_tem_field.png).
+
+## Coax spatial profiles and PINN validation
+
+The coax generator also records complex voltage and current at passive axial
+monitors. By default, the profile CSV has 33 stations from 0.1 m to 0.9 m,
+including the two port reference planes. Voltage is normalized by the incident
+voltage at Port 1; current is normalized as `Z0*I/Vinc`. The profile metadata
+records the monitor positions, normalization, Gaussian excitation, PEC
+transverse boundaries, and PML-absorbed axial boundaries. These conditions do
+not represent a separately terminated 50 Ω cable.
+
+Generate the response and profiles, then train the coax-specific PINN and make
+the withheld-frequency figures:
+
+```bash
+PATH="$HOME/opt/openEMS/bin:$PATH" \
+  "$HOME/opt/openEMS/venv/bin/python" scripts/generate_openems_coax.py
+.venv/bin/python scripts/train_openems_coax_pinn.py
+```
+
+The hard-constrained PINN learns frequency-dependent forward/reflected wave
+coefficients and calibrates one effective propagation factor from training
+frequencies only. This accounts for the approximately 4% OpenEMS mesh
+dispersion measured here; the analytical spatial form satisfies the resulting
+lossless TEM telegrapher equations. Complete frequency groups are split before
+training: 11 of the 17 default frequencies for training, 3 for validation, and
+3 withheld for evaluation. The evaluation compares complex profile
+errors with linear interpolation using training frequencies only. It also
+reconstructs S11 and S21 from the predicted voltage/current waves at the two
+reference planes and compares them with the OpenEMS sweep. Metrics and the
+training history are written to
+`outputs/openems_coax_pinn/coax_pinn_metrics.json`; figures compare the
+withheld spatial profiles, reconstructed S-parameters, and training history.
+For the default run, the PINN profile relative-L2 errors were 3.32% for
+voltage and 3.88% for current, versus 42.84% and 42.86% for frequency
+interpolation. The reconstructed S21 relative-L2 error was 3.06%, versus
+62.67% for interpolation. S11 is much smaller (about -40 to -37 dB): its dimensionless
+absolute RMSE was 0.0177 for the PINN and 0.00383 for interpolation, so the
+PINN did not improve that metric. Reconstructing S11/S21 directly from the
+OpenEMS profiles matches the port sweep within about `6.2e-5` complex RMSE,
+confirming the current orientation and reference-plane reconstruction.
+
+![Withheld-frequency coax V/I profiles](../outputs/openems_coax_pinn/coax_pinn_profile_test.png)
+
+![Withheld-frequency S-parameter comparison](../outputs/openems_coax_pinn/coax_pinn_sparameters_test.png)
+
+![Coax PINN training history](../outputs/openems_coax_pinn/coax_pinn_training.png)
+
+The validation tests interpolation across frequency for this fixed simulated
+coax; it does not validate generalization to new geometries or real cable
+losses. The PINN uses OpenEMS profiles as observations in addition to the
+analytical lossless TEM solution. The learned phase factor compensates for
+this FDTD mesh only; it is not a physical material-property adjustment. The
+FDTD mesh and solver duration remain exploratory rather than a convergence
+study.
