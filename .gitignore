@@ -10,6 +10,10 @@ outputs/openems_coax/*
 outputs/openems_coax_pinn/*
 !outputs/openems_coax_pinn/*.png
 !outputs/openems_coax_pinn/*.json
+!outputs/forced_lossy_tl/
+outputs/forced_lossy_tl/*
+!outputs/forced_lossy_tl/*.png
+!outputs/forced_lossy_tl/*.json
 data/*.npz
 paper.pdf
 paper.txt

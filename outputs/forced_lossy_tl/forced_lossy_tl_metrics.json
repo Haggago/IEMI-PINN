@@ -1,0 +1,81 @@
+{
+  "description": "Source-aware physics/data PINN for a manufactured distributed source on a lossy coaxial transmission line",
+  "source_status": "Manufactured Gaussian source with spatial phase; not derived from an incident-field coupling or OpenEMS radiated-cable simulation",
+  "phasor_convention": "exp(+j*omega*t)",
+  "line_model": "dV/dz + (R'+j*omega*L')I = sV; dI/dz + (G'+j*omega*C')V = 0",
+  "line_parameters": {
+    "length_m": 1.0,
+    "epsilon_r": 2.1,
+    "inner_radius_m": 0.001,
+    "shield_inner_radius_m": 0.003345,
+    "conductor_conductivity_s_per_m": 58000000.0,
+    "dielectric_loss_tangent": 0.0002,
+    "source_impedance_ohm": 50.0,
+    "load_impedance_ohm": 50.0
+  },
+  "frequency_split_hz": {
+    "train": [
+      300000000.0,
+      375000000.0,
+      525000000.0,
+      675000000.0,
+      750000000.0,
+      900000000.0,
+      1050000000.0,
+      1125000000.0,
+      1275000000.0,
+      1425000000.0,
+      1500000000.0
+    ],
+    "validation": [
+      600000000.0,
+      975000000.0,
+      1350000000.0
+    ],
+    "test": [
+      450000000.0,
+      825000000.0,
+      1200000000.0
+    ]
+  },
+  "training": {
+    "profile_pretrain_epochs": 5000,
+    "physics_finetune_epochs": 500,
+    "collocation_points_per_epoch": 1024,
+    "hidden_width": 64,
+    "pde_loss_weight": 0.01,
+    "boundary_loss_weight": 0.1,
+    "profile_data_loss_weight": 1.0,
+    "line_residual_scale": 10.0,
+    "best_validation_mean_profile_relative_l2": 0.19160583667856296,
+    "best_epoch": 5500
+  },
+  "validation_metrics": {
+    "pinn": {
+      "voltage_complex_relative_l2": 0.24517812815962925,
+      "current_complex_relative_l2": 0.13803354519749664
+    },
+    "training_frequency_interpolation": {
+      "voltage_complex_relative_l2": 0.224286093044024,
+      "current_complex_relative_l2": 0.12189721140973411
+    }
+  },
+  "test_metrics": {
+    "pinn": {
+      "voltage_complex_relative_l2": 0.1903517089978392,
+      "current_complex_relative_l2": 0.15246005096102164
+    },
+    "training_frequency_interpolation": {
+      "voltage_complex_relative_l2": 0.3035068348037283,
+      "current_complex_relative_l2": 0.20475690077675754
+    },
+    "heldout_pde_residual_loss": 0.0006952799158170819,
+    "heldout_boundary_loss": 0.00017819044296629727
+  },
+  "limitations": [
+    "The distributed source is manufactured, not a validated radiated-IEMI coupling source.",
+    "The coax line parameters use a smooth-conductor skin-effect estimate and assumed PTFE loss tangent.",
+    "The ODE reference validates the line PINN, not the OpenEMS field-to-line coupling.",
+    "No shield transfer impedance, exterior shield-current solution, or statistical angle ensemble is modeled."
+  ]
+}

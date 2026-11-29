@@ -28,6 +28,11 @@ provide the full numerical field databases.  Consequently,
 for the paper's FIT/TL/MoM transfer functions.  The repository never labels
 synthetic outputs as original experimental or computational measurements.
 
+The current implementation, literature review, and staged validation plan are
+documented in [`docs/RESEARCH_ASSESSMENT.md`](docs/RESEARCH_ASSESSMENT.md).
+The manufactured-source lossy-line benchmark and its results are documented
+in [`docs/FORCED_LOSSY_TL_BENCHMARK.md`](docs/FORCED_LOSSY_TL_BENCHMARK.md).
+
 ## Physics formulation
 
 For a lossless multiconductor line, the frequency-domain telegrapher equations

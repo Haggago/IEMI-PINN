@@ -136,6 +136,41 @@ written under `outputs/openems_surrogate/`. The surrogate is restricted to the
 simulated geometry and material assumptions and is not a converged physical
 model.
 
+## Optional OpenEMS axial voltage/current profiles
+
+The single-wire plane-wave generator can optionally record interior
+voltage/current profiles with OpenEMS voltage and current probes. The probes
+measure voltage from the ground plane to the wire and current through the wire
+cross-section in the \(+x\) line direction. Stations are interior to the
+terminal ports. Profile rows include the incidence angles, frequency,
+position, endpoint resistances, and reference-run incident-field spectrum;
+the profile voltages/currents are complex DFT values in V·s and A·s, and the
+incident-field spectrum is in V·s/m. The port response CSV contains the
+terminal quantities for the same simulation.
+
+For example, add `--profile-points 33 --profiles-output
+data/openems_wire_profiles.csv` to a normal generator invocation. The profile
+probe mesh lines are included in both the no-wire reference and loaded-wire
+runs so the field normalization uses a matched mesh. A short fixed-duration
+pilot can check the extraction plumbing:
+
+```bash
+PATH="$HOME/opt/openEMS/bin:$PATH" \
+  "$HOME/opt/openEMS/venv/bin/python" scripts/generate_openems_dataset.py \
+  --theta-deg 45 --wire-radius-m 0.005 --wire-shape rectangular \
+  --cells-per-wavelength 10 --frequency-points 5 --max-time-ns 15 \
+  --profile-points 9 --profiles-output /tmp/openems-wire-profiles.csv \
+  --output /tmp/openems-wire-response.csv
+```
+
+The profile option was exercised with this bounded pilot (45 finite
+position/frequency rows); the solver energy was only about 15 dB down at the
+time cap. These outputs verify probe-file generation and parsing only. They
+are exploratory, not converged validation data. The profiles are for the
+unshielded wire-over-ground geometry, not the coaxial cable, and do not by
+themselves provide a validated shield transfer impedance or distributed
+coax source.
+
 ## Coaxial cable simulation figures
 
 `scripts/generate_openems_coax.py` models a 1 m, nominal 50 Ω coaxial line

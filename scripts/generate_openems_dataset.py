@@ -32,10 +32,22 @@ def _mesh_lines(low, high, max_step, fine_lines=()):
     return np.unique(np.concatenate(([low, high], regular, fine_lines)))
 
 
+def _profile_probe_positions(length_m, point_count):
+    if not np.isfinite(length_m) or length_m <= 0.0:
+        raise ValueError("length_m must be finite and positive")
+    if point_count < 2:
+        raise ValueError("profile_points must be at least 2")
+    return -0.5 * length_m + (
+        np.arange(1, point_count + 1, dtype=np.float64)
+        * length_m
+        / (point_count + 1)
+    )
+
+
 def _build_simulation(
     theta_deg, phi_deg, length_m, height_m, wire_radius_m, zl_ohm, zr_ohm,
     f_min_hz, f_max_hz, cells_per_wavelength, wire_shape, include_wire,
-    sim_path, max_time_ns,
+    sim_path, max_time_ns, profile_positions=(),
 ):
     try:
         from CSXCAD import ContinuousStructure
@@ -74,13 +86,37 @@ def _build_simulation(
         fine_z = height_m + fine_y
     else:
         fine_y = fine_z = []
+    profile_y = (
+        [-wire_radius_m, 0.0, wire_radius_m]
+        if len(profile_positions) and wire_shape == "rectangular"
+        else []
+    )
+    profile_z = (
+        [
+            height_m - wire_radius_m,
+            height_m,
+            height_m + wire_radius_m,
+        ]
+        if profile_y
+        else []
+    )
     mesh.SetLines(
         "x",
-        _mesh_lines(-x_extent, x_extent, max_step, [-length_m / 2, length_m / 2]),
+        _mesh_lines(
+            -x_extent,
+            x_extent,
+            max_step,
+            [-length_m / 2, length_m / 2, *profile_positions],
+        ),
     )
     mesh.SetLines(
         "y",
-        _mesh_lines(-y_extent, y_extent, max_step, fine_y),
+        _mesh_lines(
+            -y_extent,
+            y_extent,
+            max_step,
+            np.concatenate((fine_y, profile_y)),
+        ),
     )
     mesh.SetLines(
         "z",
@@ -88,7 +124,9 @@ def _build_simulation(
             z_min,
             z_max,
             max_step,
-            np.concatenate(([-ground_thickness, 0.0], fine_z)),
+            np.concatenate(
+                ([-ground_thickness, 0.0], fine_z, profile_z)
+            ),
         ),
     )
     for axis in "xyz":
@@ -138,9 +176,43 @@ def _build_simulation(
                 edges2grid="z",
             ),
         ]
+        profile_probes = []
+        for index, position_m in enumerate(profile_positions):
+            voltage_name = f"profile_voltage_{index:03d}"
+            current_name = f"profile_current_{index:03d}"
+            voltage_probe = csx.AddProbe(
+                voltage_name, p_type=0, weight=-1
+            )
+            voltage_probe.AddBox(
+                [position_m, 0.0, 0.0],
+                [position_m, 0.0, height_m],
+            )
+            current_probe = csx.AddProbe(
+                current_name, p_type=1, weight=1, norm_dir=0
+            )
+            current_probe.AddBox(
+                [
+                    position_m,
+                    -wire_radius_m,
+                    height_m - wire_radius_m,
+                ],
+                [
+                    position_m,
+                    wire_radius_m,
+                    height_m + wire_radius_m,
+                ],
+            )
+            profile_probes.append(
+                {
+                    "position_m": float(position_m),
+                    "voltage_name": voltage_name,
+                    "current_name": current_name,
+                }
+            )
     else:
         csx.AddProbe("incident_e", p_type=2).AddPoint([0.0, 0.0, height_m])
         ports = []
+        profile_probes = []
 
     plane_wave = csx.AddExcitation("plane_wave", exc_type=10, exc_val=e_dir)
     plane_wave.SetPropagationDir(k_dir)
@@ -156,7 +228,7 @@ def _build_simulation(
         fdtd.Run(str(sim_path), cleanup=True)
     finally:
         os.chdir(working_directory)
-    return ports, e_dir
+    return ports, e_dir, profile_probes
 
 
 def generate_dataset(args):
@@ -171,6 +243,15 @@ def generate_dataset(args):
 
     frequencies = np.linspace(args.f_min_hz, args.f_max_hz, args.frequency_points)
     rows = []
+    profile_rows = []
+    if args.profiles_output is not None:
+        profile_positions = _profile_probe_positions(
+            args.length_m, args.profile_points
+        )
+    elif args.profile_points:
+        raise ValueError("--profile-points requires --profiles-output")
+    else:
+        profile_positions = ()
     with tempfile.TemporaryDirectory(prefix="iemi-openems-") as temp_dir:
         temp_path = Path(temp_dir)
         for case_index, theta_deg in enumerate(args.theta_deg):
@@ -191,6 +272,7 @@ def generate_dataset(args):
                 False,
                 reference_path,
                 args.max_time_ns,
+                profile_positions=profile_positions,
             )
             incident_data = np.loadtxt(
                 reference_path / "incident_e", comments="%"
@@ -212,7 +294,7 @@ def generate_dataset(args):
 
             print(f"Simulating theta={theta_deg:g}, phi={args.phi_deg:g} deg")
             loaded_path = case_path / "loaded_wire"
-            ports, _ = _build_simulation(
+            ports, _, profile_probes = _build_simulation(
                 theta_deg,
                 args.phi_deg,
                 args.length_m,
@@ -227,6 +309,7 @@ def generate_dataset(args):
                 True,
                 loaded_path,
                 args.max_time_ns,
+                profile_positions=profile_positions,
             )
             for port, port_name in zip(ports, ("left", "right")):
                 port.CalcPort(str(loaded_path), frequencies)
@@ -255,6 +338,54 @@ def generate_dataset(args):
                         "transfer_im_m": transfer[index].imag,
                         "transfer_magnitude_m": abs(transfer[index]),
                     })
+            for probe in profile_probes:
+                voltage_data = np.loadtxt(
+                    loaded_path / probe["voltage_name"], comments="%"
+                )
+                current_data = np.loadtxt(
+                    loaded_path / probe["current_name"], comments="%"
+                )
+                if (
+                    voltage_data.ndim != 2
+                    or current_data.ndim != 2
+                    or voltage_data.shape[1] < 2
+                    or current_data.shape[1] < 2
+                ):
+                    raise RuntimeError(
+                        "OpenEMS profile probes must contain time and scalar "
+                        "voltage/current columns"
+                    )
+                voltage_profile = DFT_time2freq(
+                    voltage_data[:, 0], voltage_data[:, 1], frequencies
+                )
+                current_profile = DFT_time2freq(
+                    current_data[:, 0], current_data[:, 1], frequencies
+                )
+                for index, frequency_hz in enumerate(frequencies):
+                    profile_rows.append(
+                        {
+                            "theta_inc_deg": theta_deg,
+                            "phi_inc_deg": args.phi_deg,
+                            "polarization": "p",
+                            "length_m": args.length_m,
+                            "height_m": args.height_m,
+                            "wire_radius_m": args.wire_radius_m,
+                            "zl_ohm": args.zl_ohm,
+                            "zr_ohm": args.zr_ohm,
+                            "position_m": probe["position_m"],
+                            "frequency_hz": frequency_hz,
+                            "incident_e_re_v_s_per_m": incident_spectrum[
+                                index
+                            ].real,
+                            "incident_e_im_v_s_per_m": incident_spectrum[
+                                index
+                            ].imag,
+                            "voltage_re_v_s": voltage_profile[index].real,
+                            "voltage_im_v_s": voltage_profile[index].imag,
+                            "current_re_a_s": current_profile[index].real,
+                            "current_im_a_s": current_profile[index].imag,
+                        }
+                    )
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", newline="", encoding="utf-8") as csv_file:
@@ -263,6 +394,20 @@ def generate_dataset(args):
         )
         writer.writeheader()
         writer.writerows(rows)
+    if args.profiles_output is not None:
+        args.profiles_output.parent.mkdir(
+            parents=True, exist_ok=True
+        )
+        with args.profiles_output.open(
+            "w", newline="", encoding="utf-8"
+        ) as csv_file:
+            writer = csv.DictWriter(
+                csv_file,
+                fieldnames=profile_rows[0].keys(),
+                lineterminator="\n",
+            )
+            writer.writeheader()
+            writer.writerows(profile_rows)
 
     metadata = {
         "solver": "openEMS",
@@ -271,6 +416,15 @@ def generate_dataset(args):
         "geometry_units": "m",
         "frequency_units": "Hz",
         "fourier_outputs": "single-sided DFT; V/E transfer has units of m",
+        "profile_probe_convention": (
+            "Voltage probes span ground-to-wire with weight -1; current "
+            "probes integrate through the wire cross-section in +x."
+        ),
+        "profile_output_units": {
+            "voltage": "V s",
+            "current": "A s",
+            "incident_field": "V s/m",
+        },
         "angle_convention": (
             "theta is from downward ground normal toward the horizon; phi is "
             "azimuth about z; p-polarization lies in the incidence plane"
@@ -318,10 +472,22 @@ def generate_dataset(args):
             "frequency_points": args.frequency_points,
         },
         "rows": len(rows),
+        "profile_rows": len(profile_rows),
+        "profile_positions_m": [
+            probe["position_m"] for probe in profile_probes
+        ] if profile_rows else [],
+        "profiles_output": (
+            str(args.profiles_output) if args.profiles_output is not None else None
+        ),
     }
     metadata_path = args.output.with_suffix(".metadata.json")
     metadata_path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(rows)} frequency-response rows to {args.output}")
+    if args.profiles_output is not None:
+        print(
+            f"Wrote {len(profile_rows)} spatial profile rows to "
+            f"{args.profiles_output}"
+        )
     print(f"Wrote simulation assumptions to {metadata_path}")
 
 
@@ -339,6 +505,17 @@ def main():
     parser.add_argument("--f-max-hz", type=float, default=1.5e9)
     parser.add_argument("--frequency-points", type=int, default=41)
     parser.add_argument("--cells-per-wavelength", type=int, default=20)
+    parser.add_argument(
+        "--profile-points",
+        type=int,
+        default=0,
+        help="Number of interior axial voltage/current probe stations",
+    )
+    parser.add_argument(
+        "--profiles-output",
+        type=Path,
+        help="Optional CSV path for complex axial voltage/current profiles",
+    )
     parser.add_argument(
         "--wire-shape",
         choices=("cylinder", "rectangular"),
@@ -367,6 +544,10 @@ def main():
         parser.error("--cells-per-wavelength must be at least 2")
     if args.max_time_ns is not None and args.max_time_ns <= 0:
         parser.error("--max-time-ns must be positive")
+    if args.profiles_output is None and args.profile_points:
+        parser.error("--profile-points requires --profiles-output")
+    if args.profiles_output is not None and args.profile_points < 2:
+        parser.error("--profile-points must be at least 2")
     generate_dataset(args)
 
 
