@@ -135,3 +135,45 @@ and target scaling is fitted on training angles only. Results and figures are
 written under `outputs/openems_surrogate/`. The surrogate is restricted to the
 simulated geometry and material assumptions and is not a converged physical
 model.
+
+## Coaxial cable simulation figures
+
+`scripts/generate_openems_coax.py` models a 1 m, nominal 50 Ω coaxial line
+filled with PTFE (`εr = 2.1`) over the same 300 MHz–1.5 GHz band. OpenEMS
+constructs the inner conductor, dielectric, outer conductor, and coaxial ports.
+The default dimensions are a 1 mm inner-conductor radius, 3.345 mm dielectric
+radius, and 3.8 mm outer-conductor radius. The analytic TEM impedance is about
+50 Ω. Conductors are ideal PEC and dielectric loss is not modeled.
+
+Run the solver and create the figures with the OpenEMS Python environment
+(which also provides Matplotlib):
+
+```bash
+PATH="$HOME/opt/openEMS/bin:$PATH" \
+  "$HOME/opt/openEMS/venv/bin/python" scripts/generate_openems_coax.py
+"$HOME/opt/openEMS/venv/bin/python" scripts/plot_openems_coax.py
+```
+
+The default mesh uses 0.25 mm transverse spacing and 5 mm axial spacing. The
+simulation writes the complex S-parameter sweep and a companion metadata
+file under `data/`. The plotting command writes the geometry, S-parameter,
+characteristic-impedance, and TEM electric-field figures under
+`outputs/openems_coax/`. The field figure reconstructs the ideal TEM radial
+profile using the simulated port voltage; it is not an OpenEMS full-volume
+field dump. The finite mesh and fixed solver duration are exploratory, not a
+mesh/time-convergence certification. Use the metadata to inspect the exact
+mesh and assumptions before interpreting results quantitatively.
+
+The default 17-point run measured S11 from -40.44 to -37.12 dB and S21 from
+-0.00035 to +0.00082 dB. The extracted real line impedance ranged from
+50.990 Ω to 51.054 Ω, within 2.12% of the analytic 49.994 Ω. These results
+are for the lossless PEC/PTFE model, not a real lossy cable. S-parameters are
+normalized to 50 Ω; the line impedance is extracted separately from the port
+fields.
+
+![OpenEMS coax geometry](../outputs/openems_coax/coax_geometry.png)
+
+![OpenEMS coax S-parameters](../outputs/openems_coax/coax_s_parameters.png)
+
+Additional figures: [characteristic impedance](../outputs/openems_coax/coax_impedance.png)
+and [TEM field reconstruction](../outputs/openems_coax/coax_tem_field.png).

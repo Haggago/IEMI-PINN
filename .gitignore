@@ -3,6 +3,9 @@ __pycache__/
 .pytest_cache/
 *.pyc
 outputs/*
+!outputs/openems_coax/
+outputs/openems_coax/*
+!outputs/openems_coax/*.png
 data/*.npz
 paper.pdf
 paper.txt

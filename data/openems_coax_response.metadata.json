@@ -1,0 +1,28 @@
+{
+  "description": "OpenEMS FDTD coaxial TEM response",
+  "openems_version": "0.37.0.post1.dev87+gccb44721f",
+  "length_m": 1.0,
+  "epsilon_r": 2.1,
+  "dielectric_loss": "not modeled (lossless PTFE)",
+  "conductor_model": "perfect electric conductor",
+  "inner_radius_m": 0.001,
+  "dielectric_radius_m": 0.0033450000000000003,
+  "outer_conductor_outer_radius_m": 0.0038,
+  "s_parameter_reference_impedance_ohm": 50.0,
+  "frequency_min_hz": 300000000.0,
+  "frequency_max_hz": 1500000000.0,
+  "frequency_points": 17,
+  "solver_max_time_ns": 25.0,
+  "transverse_mesh_mm": 0.25,
+  "axial_mesh_mm": 5.0,
+  "measurement_plane_offset_m": 0.25,
+  "measurement_plane_spacing_m": 0.5,
+  "analytic_characteristic_impedance_ohm": 49.99387075756068,
+  "max_relative_real_impedance_error": 0.021198509042803765,
+  "csv": "data/openems_coax_response.csv",
+  "limitations": [
+    "Ideal PEC conductors and lossless PTFE omit real cable attenuation.",
+    "The finite mesh and fixed solver time are exploratory, not a convergence study.",
+    "The field visualization is a TEM reconstruction from the simulated port voltage, not a full-volume field dump."
+  ]
+}
