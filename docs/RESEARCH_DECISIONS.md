@@ -1,0 +1,108 @@
+# Research decision log
+
+This log records auditable decisions and their evidence. It does not contain
+private chain-of-thought. Status is one of **proposed**, **implemented**,
+**validated for the stated scope**, or **rejected**.
+
+## D-01 — Preserve baselines as separate evidence classes
+
+**Research question:** Can existing synthetic, port-driven, and forced-line
+experiments be treated as one IEMI validation set?
+
+**Alternatives:** combine metrics under one model label; or retain distinct
+labels and references.
+
+**Decision:** Keep three evidence classes separate: synthetic workflow,
+port-driven ideal-coax OpenEMS, and manufactured-source lossy-line BVP.
+
+**Evidence/justification:** They use different excitation, geometry, and
+reference data. Their scores do not estimate the same physical quantity.
+
+**Limitations:** None of these classes validates radiated shielded-coax
+coupling.
+
+**Status:** Implemented; separation is documented in the
+[repository audit](REPOSITORY_AUDIT.md).
+
+## D-02 — Use the manufactured lossy-line experiment only as a software gate
+
+**Research question:** Does the forced lossy-line implementation and profile
+PINN run against an independent numerical solution?
+
+**Alternatives:** accept a low PDE residual as validation; or compare full
+profiles and endpoints with an independent ODE solution and interpolation.
+
+**Decision:** Use the SciPy ODE reference, complex profile errors, complete
+frequency holdouts, endpoint checks, and interpolation baseline.
+
+**Evidence/justification:** The PINN test errors are 0.1904/0.1525 for
+voltage/current; validation is mixed, with interpolation slightly better.
+The source is manufactured, so this is not physical coupling validation.
+
+**Status:** Validated for the stated manufactured case only. See
+[`FORCED_LOSSY_TL_BENCHMARK.md`](FORCED_LOSSY_TL_BENCHMARK.md).
+
+## D-03 — Do not select a field-to-line formulation by convenience
+
+**Research question:** Which source formulation yields correct distributed
+excitation for the target cable and field?
+
+**Candidates:** Taylor's terminated two-wire treatment; Agrawal's
+multiconductor scattered-voltage formulation; Rachidi's magnetic-excitation
+formulation. The formulations use different field/voltage representations;
+their sources cannot be combined term-by-term without deriving the
+transformation and reference conditions.
+
+**Evaluation:** Derive each form for the chosen geometry, check signs/units and
+boundary conditions, establish equivalence in an appropriate limiting case,
+then select the least ambiguous form for the reference solver.
+
+**Decision:** No formulation is selected yet. Do not add a physical source to
+the current PINN until this review and derivation are complete.
+
+**Status:** Proposed; next research milestone.
+
+## D-04 — Separate roles of Monte Carlo, LHS, PCE, BO, and Sobol methods
+
+**Decision:** Retain Monte Carlo as an independent statistical reference;
+use LHS for space-filling design; evaluate adaptive PCE as a distribution
+surrogate; use Bayesian optimization for an objective's high-response
+configuration; use Sobol indices for variance attribution under declared
+input distributions. Consider interval/robust analysis if those distributions
+are not defensible.
+
+**Justification:** These techniques answer different questions and are not
+interchangeable. LHS is a design, BO is an optimizer, and neither alone
+produces a validated probability distribution or a guaranteed global bound.
+
+**Status:** Proposed. No physical UQ method has yet been evaluated on validated
+field-to-line responses.
+
+## D-05 — Prefer a staged reduced-order model before a 3-D Maxwell PINN
+
+**Alternatives:** full 3-D Maxwell PINN; externally forced lossy TL PINN;
+conventional TL solve with a reduced-order electromagnetic source.
+
+**Decision:** Prioritize source derivation and a conventional TL reference;
+evaluate a source-conditioned TL PINN only after the source passes that
+reference. Keep full Maxwell PINNs as a separate canonical benchmark.
+
+**Justification:** It aligns with the original paper's reciprocity plus
+TL/MoM workflow and isolates whether a PINN adds value. A full-wave reference
+remains essential for validating the coupling source.
+
+**Status:** Proposed; consistent with the staged plan in
+[`RESEARCH_ASSESSMENT.md`](RESEARCH_ASSESSMENT.md).
+
+## D-06 — No novelty or superiority claim at this stage
+
+**Evidence:** The current PINN results concern ideal port-driven or
+manufactured-source lines. Neither tests the paper's wideband radiated
+excitation, braid transfer impedance, shield currents, grounding ensemble, or
+worst-case voltage CDF.
+
+**Decision:** Report the new work as preliminary solver/PINN pipeline
+verification. Assess novelty only after a literature comparison and physical
+validation.
+
+**Status:** Active constraint.

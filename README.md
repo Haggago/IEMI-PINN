@@ -32,6 +32,11 @@ The current implementation, literature review, and staged validation plan are
 documented in [`docs/RESEARCH_ASSESSMENT.md`](docs/RESEARCH_ASSESSMENT.md).
 The manufactured-source lossy-line benchmark and its results are documented
 in [`docs/FORCED_LOSSY_TL_BENCHMARK.md`](docs/FORCED_LOSSY_TL_BENCHMARK.md).
+The Stage 1 audit and research framing are in
+[`docs/REPOSITORY_AUDIT.md`](docs/REPOSITORY_AUDIT.md),
+[`docs/LITERATURE_REVIEW.md`](docs/LITERATURE_REVIEW.md),
+[`docs/RESEARCH_PROBLEM.md`](docs/RESEARCH_PROBLEM.md), and
+[`docs/RESEARCH_DECISIONS.md`](docs/RESEARCH_DECISIONS.md).
 
 ## Physics formulation
 
