@@ -1,6 +1,7 @@
 """Electromagnetic baseline and reciprocity equations."""
 
 import numpy as np
+from scipy.integrate import trapezoid
 
 C0 = 299792458.0
 Z0 = 376.730313668
@@ -9,8 +10,10 @@ EPS0 = 1.0 / (MU0 * C0**2)
 
 
 def cm_characteristic_impedance(height_m, diameter_m):
-    """Approximate common-mode impedance of a wire above ground."""
-    ratio = max(height_m * 2.0 / diameter_m, 1.0001)
+    """Approximate common-mode impedance for a wire over a PEC ground plane."""
+    if height_m <= 0.0 or diameter_m <= 0.0:
+        raise ValueError("height_m and diameter_m must be positive")
+    ratio = max(height_m * 4.0 / diameter_m, 1.0001)
     return Z0 / (2 * np.pi) * np.log(ratio)
 
 
@@ -49,13 +52,35 @@ def coupling_length(omega, theta, phi, eta, length_m, height_m, zl, zr,
     return 1e-3 * base
 
 
-def worst_case_voltage(coupling_length, omega, energy_density=1e-3):
-    """Equation 5, with conjugate matching equivalent to Equation 4."""
+def worst_case_voltage(coupling_length, omega, energy_density=1e-3, t0_s=0.0):
+    """Return worst-case peak and energy-normalized one-sided field spectrum.
+
+    Uses the positive-frequency convention in the paper:
+    Ehat = sqrt(pi*Z0*W / integral(|L|^2)) * conj(L) * exp(-j*w*t0)
+    and Vpeak = sqrt(Z0*W/pi * integral(|L|^2)).
+    """
     coupling = np.asarray(coupling_length)
     omega = np.asarray(omega)
-    domega = np.gradient(omega)
-    peak = Z0 * np.sqrt(
-        energy_density * np.sum(np.abs(coupling)**2 * domega) / np.pi
+    if omega.ndim != 1 or coupling.shape != omega.shape or omega.size < 2:
+        raise ValueError("coupling_length and omega must be matching 1-D arrays with >=2 points")
+    if (
+        np.any(~np.isfinite(omega))
+        or np.any(~np.isfinite(coupling))
+        or np.any(np.diff(omega) <= 0.0)
+    ):
+        raise ValueError("omega must be finite and strictly increasing; coupling must be finite")
+    if not np.isfinite(energy_density) or energy_density <= 0.0:
+        raise ValueError("energy_density must be finite and positive")
+    if not np.isfinite(t0_s):
+        raise ValueError("t0_s must be finite")
+    coupling_norm_sq = float(trapezoid(np.abs(coupling) ** 2, omega))
+    if coupling_norm_sq <= 0.0:
+        raise ValueError("coupling spectrum must have nonzero energy")
+    peak = np.sqrt(Z0 * energy_density * coupling_norm_sq / np.pi)
+    spectrum_scale = np.sqrt(np.pi * Z0 * energy_density / coupling_norm_sq)
+    spectrum = (
+        spectrum_scale
+        * np.conjugate(coupling)
+        * np.exp(-1j * omega * t0_s)
     )
-    spectrum = Z0 * np.sqrt(energy_density / np.pi) * np.conjugate(coupling)
     return float(peak), spectrum

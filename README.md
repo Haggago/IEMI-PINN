@@ -4,29 +4,35 @@ Reproducible research code for studying worst-case wideband radiated
 intentional electromagnetic interference (IEMI) in unshielded and shielded
 cables with a Physics-Informed Neural Network (PINN).
 
-**Reference:** Tao Liang, Giordano Spadacini, Flavia Grassi, and Sergio A.
+**Background reference:** Tao Liang, Giordano Spadacini, Flavia Grassi, and Sergio A.
 Pignari, “Worst-Case Wideband Radiated IEMI for Unshielded and Shielded Cables:
 A Statistical Analysis of the Main Influencing Parameters,” IEEE Transactions
 on Electromagnetic Compatibility, 61(4), 2019, DOI:
 10.1109/TEMC.2019.2909824.
 
+The paper motivates the physical problem and provides useful context for
+coupling mechanisms and uncertain parameters. **The research goal is not to
+reproduce its solver, parameter study, or published CDFs.** The goal is to
+develop and rigorously validate a PINN-based approach for the broader
+unshielded and shielded radiated-IEMI problem.
+
 ## Scope and scientific boundary
 
-The repository implements:
+The repository currently contains:
 
-1. the paper's 300 MHz–1.5 GHz, 1 mJ/m^2 worst-case excitation concept;
-2. uniformly distributed incidence and polarization angles;
-3. a parameterized reciprocity-inspired coupling baseline;
-4. lossless frequency-domain telegrapher equations with a PINN residual;
-5. Monte Carlo peak-voltage distributions and sensitivity plots;
-6. unit tests and reproducible command-line workflows.
+1. a reduced unshielded field-to-line model and deterministic reference solve;
+2. line-equation PINN demonstrations for manufactured and port-driven cases;
+3. exploratory wideband angle sampling and sensitivity pipelines;
+4. an OpenEMS comparison path for an unshielded cable geometry;
+5. initial unit tests and reproducible command-line workflows.
 
-The supplied article is used for geometry, equations, parameter ranges,
-simulation strategy, and published qualitative conclusions.  It does not
-provide the full numerical field databases.  Consequently,
-`coupling_length()` is explicitly a **synthetic baseline**, not a substitute
-for the paper's FIT/TL/MoM transfer functions.  The repository never labels
-synthetic outputs as original experimental or computational measurements.
+Important pieces remain incomplete: the generic PINN is not yet a validated,
+source-conditioned model of radiated coupling, and the shielded radiated-IEMI
+branch still needs a traceable shield transfer-impedance/external-current
+model. `coupling_length()` is explicitly a **synthetic workflow surrogate**;
+its outputs are not physical predictions. Validation is against the selected
+governing model and independent numerical references, not against the paper's
+numerical results.
 
 The current implementation, literature review, and staged validation plan are
 documented in [`docs/RESEARCH_ASSESSMENT.md`](docs/RESEARCH_ASSESSMENT.md).
@@ -63,16 +69,25 @@ boundary-matching/data term.  The shield flag is modeled as a parameter in the
 network and in the synthetic coupling response; braided-shield transfer
 impedance is not yet implemented.
 
-The optimized field from the paper is represented conceptually as
+For a one-sided positive-frequency convention, an energy-normalized
+worst-case field spectrum can be defined as
 
 \[
 \widehat E_i(\omega)
-\propto \widehat L^*(\omega)e^{-j\omega t_0},
+=\sqrt{\frac{\pi Z_0 W_0}{\int_{\omega_1}^{\omega_2}
+|\widehat L(\omega)|^2\,d\omega}}\,
+\widehat L^*(\omega)e^{-j\omega t_0},
 \qquad
 V_{L,\mathrm{worst}}
-=Z_0W_0\sqrt{\frac{1}{\pi}\int_{\omega_1}^{\omega_2}
-|\widehat L(\omega)|^2\,d\omega}.
+=\sqrt{\frac{Z_0W_0}{\pi}
+\int_{\omega_1}^{\omega_2}|\widehat L(\omega)|^2\,d\omega}.
 \]
+
+These formulas assume a one-sided positive-frequency integral paired with its
+conjugate negative-frequency spectrum. They are tested for both energy
+normalization and the achieved peak. The equations provide one useful
+worst-case objective; the research may adopt other physically justified
+excitation constraints and response objectives.
 
 ## Installation
 
@@ -119,6 +134,11 @@ make test
 ```
 
 Outputs are written to `outputs/`; the sample data CSV is in `data/`.
+The generated CDFs use individual, seeded angle-sample responses at fixed
+parameter settings. They are synthetic-model illustrations, not reproduced
+paper CDFs or physical cable-response predictions. The default `make train`
+command is a legacy synthetic PINN
+demonstration; its prediction is not a validated radiated-IEMI result.
 The optional solver-backed prototype and its assumptions are described in
 [`docs/OPENEMS_SIMULATION.md`](docs/OPENEMS_SIMULATION.md).
 
@@ -135,28 +155,46 @@ paper.pdf      locally supplied source PDF (not tracked by Git)
 paper.txt      extracted source text (not tracked by Git)
 ```
 
-## Reproducing the original baseline
+## Research target and role of the reference paper
 
-The original 10^5-angle study cannot be executed exactly without the original
-FIT/MoM field databases or a licensed 3D electromagnetic solver.  The repository
-reproduces the statistical sampling method and parameter ranges with a
-configurable synthetic model.  Set `monte_carlo_samples: 100000` in
-`configs/default.yaml` or pass `--samples 100000` to the generation script.
-Published Table 1 shielding values are documented in `docs/PAPER_MAPPING.md`;
-the repository does not substitute these values as predictions.
+The paper is background for the cable-coupling problem, not an acceptance
+target. Its bandwidth, energy density, angle distributions, and cable cases
+may be used as initial benchmark scenarios, but matching its exact numerical
+values or reproducing its FIT/TL/MoM workflow is not required. The research
+acceptance criteria are:
+
+- derive and state a consistent field-to-line or field-to-Maxwell model for
+  unshielded and shielded cables;
+- verify the implementation against analytical limits and independent,
+  numerically converged electromagnetic/transmission-line references;
+- compare the source-conditioned PINN with conventional solver and
+  interpolation baselines on held-out physical configurations;
+- evaluate worst-case response, sensitivity, generalization, physical
+  consistency, and computation cost with declared uncertainty assumptions.
+
+The paper's reported results can be cited as context or used for optional
+sanity checks where definitions align; they are not required numerical targets.
 
 ## Validation status
 
-- Verify telegrapher residual sign and units with `tests/test_physics.py`.
-- Verify data dimensions and both cable classes with `tests/test_data.py`.
-- Compare PINN predictions against the analytic and synthetic targets.
-- Independent validation requires CST/HFSS/FEKO/NEC or a Maxwell solver plus
-  original coupling-length transfer functions.
+- The deterministic field-to-line model agrees with its independent IVP
+  reference within the unit-test tolerance. This verifies internal line-solver
+  consistency, not the physical validity of the reduced model.
+- The single OpenEMS comparison does **not** pass the stated model gate:
+  complex relative L2 error is about 1.584, magnitude relative L2 error about
+  0.465, phase RMSE about 112.3 degrees, and peak-magnitude error about 11.7%.
+  The run is not mesh/time-convergence certified. This is an independent
+  reduced-model validation failure, not a failed paper-reproduction test.
+- The generic PINN, synthetic response, and their derived voltage values are
+  exploratory only and are not validated radiated-IEMI predictions. The
+  shielded IEMI pathway remains unvalidated because braided-shield transfer
+  impedance and external shield current are unavailable.
+- Full scope and results: [`docs/VALIDATION_REPORT.md`](docs/VALIDATION_REPORT.md).
 
 ## Limitations
 
 - No 3D geometry or braided shield transfer impedance.
 - Terminal loads are resistive in the current implementation.
 - Training uses a normalized, lossless line surrogate.
-- Synthetic CDFs are suitable for workflow verification, not scientific
-  replacement of the publication's numerical results.
+- Synthetic angle-sample CDFs are suitable for workflow verification, not
+  scientific predictions of physical cable responses.

@@ -4,11 +4,17 @@ import pandas as pd
 
 
 def plot_cdf(df, group_column, output_path):
+    if "peak_v" not in df.columns:
+        raise ValueError(
+            "plot_cdf requires individual angle-sample values in the 'peak_v' column"
+        )
     fig, ax = plt.subplots(figsize=(8, 5))
     for key, sub in df.groupby(group_column):
-        values = sub["peak_max_v"].sort_values().to_numpy()
+        values = sub["peak_v"].sort_values().to_numpy()
+        if values.size == 0:
+            continue
         cdf = np.arange(1, len(values) + 1) / len(values)
-        ax.plot(values, cdf, marker="o", label=str(key))
+        ax.step(values, cdf, where="post", label=str(key))
     ax.set_xlabel("Worst-case peak voltage (V)")
     ax.set_ylabel("Empirical CDF")
     ax.grid(True, alpha=0.3)

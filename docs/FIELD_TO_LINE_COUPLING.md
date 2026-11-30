@@ -6,13 +6,17 @@ For the first reduced-order **unshielded wire-over-PEC-ground** model, use
 the Agrawal scattered-voltage form. It gives an explicit distributed
 longitudinal electric-field source and a clean separation between incident
 field, scattered line voltage, and physical terminal voltage. This is a
-candidate reduced model, not a replacement for the reciprocity/full-wave
-method used in the 2019 application paper.
+candidate reduced model for the research objective. The 2019 paper motivates
+the application and supplies a useful alternative reciprocity-based method;
+reproducing that method or its results is not required.
 
-The shielded-coax model is not yet numerically specified: the paper's
-mechanism requires the frequency-dependent shield transfer impedance and
-external shield-current distribution. The existing ideal port-driven coax
-contains neither. Do not substitute a guessed shield source.
+The shielded-coax model is not yet numerically specified. A physically
+defensible implementation needs a frequency-dependent shield transfer
+impedance and external shield-current distribution, among other geometry and
+grounding details. The background paper describes one way to obtain these
+quantities; other validated methods or traceable measurements are acceptable.
+The existing ideal port-driven coax contains neither. Do not substitute a
+guessed shield source.
 
 ## Coordinate and phasor convention
 
@@ -129,7 +133,7 @@ linear BVP is the deterministic reference for the first unshielded scenario.
 | Taylor, Satterwhite & Harrison (1965) | Foundational terminated two-wire line under a nonuniform electromagnetic field. | Retain as a canonical historical check; its two-wire geometry is not the selected single-wire-over-ground implementation. |
 | Agrawal, Price & Gurbaxani (1980) | Multiconductor scattered-voltage formulation; longitudinal incident electric field drives the series equation, while terminal mapping accounts for incident potential. | Selected for the first reduced unshielded TL model because source and boundary quantities can be defined explicitly for this geometry. |
 | Rachidi (1993) | Equivalent field-to-line formulation with forcing expressed in terms of magnetic excitation; the paper emphasizes its use when excitation fields are measured. | Use as an independent formulation cross-check after deriving the transformation for the same geometry and boundaries. It is not an extra source to add to Agrawal. |
-| Liang et al. (2019) | Reciprocity-derived coupling length from a driven antenna's far-field pattern and input impedance; FIT for the unshielded structure and TL/MoM for differential and coaxial structures. | The application-level target and independent validation pathway; the reduced Agrawal line model must not be called a reproduction of their full-wave results. |
+| Liang et al. (2019) | Reciprocity-derived coupling length from a driven antenna's far-field pattern and input impedance; FIT for the unshielded structure and TL/MoM for differential and coaxial structures. | Background on the application and one possible coupling methodology; it is not the required implementation or numerical target. |
 
 The formulations cannot be mixed term-by-term. Any comparison must hold the
 phasor sign, conductor/reference definitions, and endpoint conditions fixed;

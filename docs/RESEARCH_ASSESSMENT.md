@@ -3,22 +3,21 @@
 ## Executive assessment
 
 The repository is a useful prototype, but it does not yet implement a
-paper-faithful radiated-IEMI PINN. It currently contains (1) a transparent
-synthetic reciprocity-inspired coupling model, (2) a generic lossless
-telegrapher PINN trained partly on constructed targets, and (3) a separate
-OpenEMS port-driven ideal-coax profile experiment. The coax experiment is a
-valuable solver/PINN baseline, but it is not an external-field coupling or
-shield-grounding validation.
+validated radiated-IEMI PINN for the research objective. It currently contains
+(1) a transparent synthetic reciprocity-inspired coupling model, (2) a generic
+lossless telegrapher PINN trained partly on constructed targets, and (3) a
+separate OpenEMS port-driven ideal-coax profile experiment. The coax experiment
+is a valuable solver/PINN baseline, but it is not an external-field coupling
+or shield-grounding validation.
 
 The recommended first research model is an **externally forced, lossy
 transmission-line PINN**, with its distributed source derived independently
-from a full-wave or reciprocity model. This is the closest match to the
-original IEMI paper and keeps the central physics tractable. Keep reciprocity
-as the source-generation/reduction step; do not make a full 3D Maxwell PINN
-the first end-to-end implementation. Use Maxwell PINNs as local benchmarks
-for interface and absorbing-boundary methods, and consider coupled
-Maxwell--transmission-line modeling only if the independent source model is
-inadequate.
+from a full-wave, reciprocity, or another validated coupling model. This
+directly addresses the research objective while keeping the central physics
+tractable. Do not make a full 3D Maxwell PINN the first end-to-end
+implementation by default; assess it as an alternative if the reduced source
+model proves inadequate. Use Maxwell PINNs as local benchmarks for interface
+and absorbing-boundary methods where useful.
 
 No novelty or superiority claim is justified yet. First demonstrate
 convergence against an independent solver and generalization to held-out
@@ -152,12 +151,12 @@ results are inferred from its title.
 
 The literature supports using PINNs to approximate Maxwell or telegrapher
 solutions, but none of the reviewed evidence establishes an end-to-end,
-validated PINN for the original paper's radiated-IEMI coax problem. The
-telegrapher study is most directly applicable to the field solver; the
-interface/PML studies are useful technique references. The original paper's
-distinctive contribution remains the reciprocity-based mapping from a
-specified incident field to a cable response and its statistical treatment
-over unknown angles and polarization.
+validated PINN for radiated-IEMI cable coupling. The telegrapher study is most
+directly applicable to the field solver; the interface/PML studies are useful
+technique references. The 2019 paper is one background reference for mapping
+incident fields to cable responses and studying uncertainty in angle and
+polarization; its specific method and results are not project acceptance
+targets.
 
 ## Repository assessment
 
@@ -202,13 +201,13 @@ Reconstructing the port S-parameters from the OpenEMS profiles agrees with
 the port sweep to about \(6.2\times10^{-5}\) complex RMSE.
 
 These are useful, measurable validation results for the profile extraction,
-wave orientation, and frequency interpolation task. They are **not** a
-reproduction or improvement of the 2019 IEMI paper: that paper evaluates
-worst-case terminal voltages under radiated excitation and varies plane-wave
-angles, polarization, and coax grounding. Its coax model uses a TL for the
-interior, uses shield transfer impedance to form distributed voltage sources,
-and uses MoM for exterior shield currents and radiation. The current OpenEMS
-coax case is port-fed and lacks those coupling mechanisms.
+wave orientation, and frequency interpolation task. They do not validate
+radiated cable coupling: the background paper evaluates worst-case terminal
+voltages under radiated excitation and varies plane-wave angles, polarization,
+and coax grounding. Its coax model uses a TL for the interior, shield transfer
+impedance to form distributed voltage sources, and MoM for exterior shield
+currents and radiation. The current OpenEMS coax case is port-fed and lacks
+those coupling mechanisms.
 
 ### Manufactured forced-lossy-line benchmark
 
@@ -286,11 +285,12 @@ field-to-line coupling formulation).
    loads, and grounding states. Fit preprocessing and any calibration on
    training groups only. Report errors by frequency, position, terminal,
    and grounding case, not only a pooled loss.
-7. **Reproduce the statistical quantity last.** After per-case agreement,
-   compute the paper-style worst-case spectrum and voltage CDF on matching
-   angle/geometry/grounding distributions. Compare Monte Carlo estimates
-   using the same sample size and report uncertainty; do not call the
-   current synthetic CDF a paper reproduction.
+7. **Evaluate worst-case statistics after per-case validation.** Compute
+   worst-case response distributions for the project's declared
+   angle/geometry/grounding distributions. Compare the PINN with independent
+   solver or Monte Carlo estimates and report uncertainty. The background
+   paper's objective and distributions may be used for context or an optional
+   comparison, but matching its CDF is not required.
 
 Recommended primary metrics are complex relative \(L_2\) error for
 distributed sources and \(V/I\) profiles, terminal voltage peak error,

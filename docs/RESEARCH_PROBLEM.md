@@ -53,17 +53,22 @@ cost criteria on data not used for fitting or method selection.
 
 ## Scope and evidence boundary
 
-The original study evaluates worst-case terminal voltage under a
-300 MHz–1.5 GHz, 1 mJ/m² excitation and random angles/polarization; it uses
-reciprocity-based coupling and a TL/MoM model for shielded coax. The present
-repository has not reproduced those physical assumptions or CDFs. The
-manufactured lossy-line and ideal port-driven coax experiments remain
-separate implementation checks.
+The 2019 study is background for the research question: it highlights
+wideband radiated coupling, terminal response statistics, and the distinct
+mechanisms of unshielded and shielded cables. Its reported setup and numerical
+results are **not** replication requirements. Its bandwidth, energy density,
+angle laws, and geometries can serve as initial scenarios when they are useful,
+but the project may define broader or different conditions with physical
+justification.
 
-Do not compare profile relative errors directly with dimensional terminal
-voltage statistics. Statistical results must use the same physical model,
-input distributions, grounding/termination conditions, and voltage definition
-before comparing CDFs.
+The manufactured lossy-line and ideal port-driven coax experiments are
+implementation checks, not evidence that the desired radiated-IEMI PINN
+already works. The research should validate the selected governing model
+against analytical limits and independently converged numerical references.
+It should compare PINN and non-neural baselines on the same physical
+definitions, including excitation, terminations, grounding, and response
+window. Do not compare normalized profile errors directly with dimensional
+terminal-voltage statistics.
 
 ## Candidate contributions to evaluate
 
@@ -80,29 +85,37 @@ before comparing CDFs.
 The possible contribution is the validated integration and comparison of
 these elements—not presumed novelty of PINNs, PCE, BO, or Sobol analysis alone.
 
-## Next milestone acceptance criteria
+## Research acceptance criteria
 
-**Stage 2: physical field-to-line formulation**
+1. **Define the physical scope.** State cable geometries, ground/reference
+   conductor, source spectrum and polarization, line materials, load and
+   shield-ground impedances, uncertainty distributions, and the worst-case
+   response objective. Use the reference paper to inform choices, not dictate
+   them.
+2. **Derive the coupling model.** Specify the field-to-line or Maxwell
+   equations, source units and phasor convention, boundary/initial conditions,
+   and shield coupling. Keep unmeasured quantities—especially braid transfer
+   impedance and exterior shield current—explicitly unknown until sourced.
+3. **Verify the conventional reference.** Check zero excitation, dimensional
+   consistency, terminal conditions, limiting analytical cases, and
+   independent solution methods. For any full-wave reference, demonstrate
+   mesh/time convergence; the current proposed gate is at most 5% change in
+   terminal response and profiles between final refinements.
+4. **Evaluate the PINN on held-out physical cases.** Include governing
+   equation residuals, source/terminal conditions, complex profile and
+   terminal-waveform errors, and a declared conventional solver and
+   interpolation baseline. Hold out complete frequency, angle, geometry,
+   load, and grounding groups as appropriate.
+5. **Test the research contribution.** Compare worst-case peak estimates,
+   sensitivity, generalization, physical consistency, training/inference
+   cost, and uncertainty. Use independent solver runs to verify optimized
+   high-response cases and Monte Carlo or another declared statistical method
+   to check CDF estimates.
+6. **Keep evidence classes distinct.** Synthetic data can test code paths;
+   manufactured-source and port-driven cases can test line/PINN solvers;
+   only a validated radiated-field source and matched physical references can
+   support radiated-IEMI conclusions.
 
-- Compare Taylor, Agrawal, and Rachidi formulations from primary sources.
-- Define variables, reference potentials, conductor/current directions,
-  source units, phasor/time convention, terminal conditions, and shield
-  coupling for the selected geometry.
-- Show dimensional consistency and the transformation/equivalence conditions
-  when comparing alternative formulations.
-- Verify zero excitation gives zero response and verify a tractable analytical
-  line case before integrating a PINN.
-- Keep any unverified parameter (especially braid transfer impedance)
-  explicitly labeled; do not silently infer it from an ideal coax.
-
-**Stage 3: independent reference**
-
-- Compare the reduced line solver with an analytical solution in a limiting
-  case.
-- For any OpenEMS-derived reference, demonstrate mesh and time refinement;
-  proposed gate: terminal response and spatial profiles change by at most 5%
-  between the final two refinements over the reported band.
-- Validate the recovered distributed source independently of the PINN.
-
-The 5% convergence criterion is a proposed project gate, not a claim about the
-current pilot or a standard imposed by the paper.
+These are project criteria, not thresholds claimed by the reference paper.
+Numerical agreement with the paper's reported tables or CDFs is not an
+acceptance requirement.

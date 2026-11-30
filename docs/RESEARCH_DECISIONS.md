@@ -59,10 +59,12 @@ then select the least ambiguous form for the reference solver.
 
 **Decision:** Select Agrawal scattered-voltage equations for the first
 reduced-order unshielded wire-over-PEC case. Retain the 2019 reciprocity/FIT
-method as the application-level reference and Rachidi's magnetic-source
-formulation as a cross-check. Do not claim the reduced TL model reproduces the
-paper. Leave shielded coax blocked until frequency-dependent braid transfer
-impedance and external shield current are available.
+method as useful background and Rachidi's magnetic-source formulation as a
+cross-check. The selected model is evaluated against its governing equations
+and independent numerical references; reproducing the paper's model or results
+is not required. Leave shielded coax blocked until frequency-dependent braid
+transfer impedance and external shield current are available from traceable
+sources or validated calculations.
 
 **Status:** Selected for Stage 3 implementation; not yet numerically validated.
 Derivation and assumptions are in
@@ -90,13 +92,14 @@ field-to-line responses.
 **Alternatives:** full 3-D Maxwell PINN; externally forced lossy TL PINN;
 conventional TL solve with a reduced-order electromagnetic source.
 
-**Decision:** Prioritize source derivation and a conventional TL reference;
-evaluate a source-conditioned TL PINN only after the source passes that
-reference. Keep full Maxwell PINNs as a separate canonical benchmark.
+**Decision:** Prioritize a physically grounded source derivation and a
+conventional TL reference; evaluate a source-conditioned TL PINN only after
+the source passes that reference. Keep full Maxwell PINNs as an alternative
+formulation to assess if computationally justified.
 
-**Justification:** It aligns with the original paper's reciprocity plus
-TL/MoM workflow and isolates whether a PINN adds value. A full-wave reference
-remains essential for validating the coupling source.
+**Justification:** A reduced physical model isolates whether a PINN adds value
+without conflating source-model errors with neural approximation errors. A
+full-wave reference remains essential for validating the coupling source.
 
 **Status:** Proposed; consistent with the staged plan in
 [`RESEARCH_ASSESSMENT.md`](RESEARCH_ASSESSMENT.md).
@@ -104,12 +107,13 @@ remains essential for validating the coupling source.
 ## D-06 — No novelty or superiority claim at this stage
 
 **Evidence:** The current PINN results concern ideal port-driven or
-manufactured-source lines. Neither tests the paper's wideband radiated
-excitation, braid transfer impedance, shield currents, grounding ensemble, or
-worst-case voltage CDF.
+manufactured-source lines. Neither tests wideband radiated excitation, braid
+transfer impedance, shield currents, a grounding ensemble, or worst-case
+voltage distributions.
 
-**Decision:** Report the new work as preliminary solver/PINN pipeline
-verification. Assess novelty only after a literature comparison and physical
-validation.
+**Decision:** Report the current work as preliminary solver/PINN pipeline
+verification. Assess scientific contribution only after literature comparison,
+physical validation, and fair numerical baselines. Do not use agreement with a
+single paper as a substitute for these checks.
 
 **Status:** Active constraint.

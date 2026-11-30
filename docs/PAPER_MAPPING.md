@@ -1,4 +1,9 @@
-# Paper-to-repository mapping
+# Background-paper mapping
+
+The cited paper is used to motivate the radiated-cable coupling problem and
+identify relevant physical quantities. Its solver, exact parameter study, and
+reported numerical values are not targets that the PINN project must reproduce.
+The entries below are contextual facts, not mandatory experiment settings.
 
 ## Sourced facts
 
@@ -18,8 +23,13 @@ provides the following details:
   impedances and height matter strongly for unshielded structures.  Grounding
   strategies dominate coaxial cable shielding behavior.
 
-The repository cites equations (2)-(7) of the original text by their
-corresponding implementation in `physics.py` and `transmission_line.py`.
+The energy-normalized worst-case spectrum and voltage expression (paper
+equations (4)-(5), using a one-sided positive-frequency convention) are
+implemented in `physics.py` as one candidate objective. The reciprocity-derived
+coupling-length equation (3) is not implemented: `coupling_length()` is a
+synthetic workflow surrogate. Developing and validating a physically grounded
+source-conditioned PINN is the research objective; matching the paper's
+solver outputs is not required.
 
 ## Explicit implementation assumptions
 
@@ -28,12 +38,16 @@ not the FIT or TL/MoM coupling length published in the paper.  It is designed
 to test PINN and sensitivity workflows without misrepresenting unavailable
 numerical field solutions.
 
-The PINN telegrapher loss is a lossless normalized approximation.  It does not
-model braided-shield transfer impedance or 3D radiation patterns.  Those
-effects require a paper-faithful independent solver and/or original data.
+The PINN telegrapher loss is a lossless normalized approximation. It does not
+model braided-shield transfer impedance or 3D radiation patterns. Those
+effects require physically justified models and independent validation, using
+traceable measurements or suitable numerical references.
 
 ## New contribution
 
 The PINN predicts parameterized complex voltage/current fields and uses
-telegrapher residuals as physics loss.  The parameter sweep and CDF pipeline
-extend the paper's output to reproducible training/evaluation experiments.
+telegrapher residuals as physics loss. The research contribution to evaluate is
+whether a source-conditioned PINN, coupled to validated radiated-field models,
+can accurately predict cable responses and support worst-case analysis.
+Parameter sweeps and statistical workflows are tools for that evaluation, not
+claims of improvement over the paper.

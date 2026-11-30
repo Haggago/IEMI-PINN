@@ -2,29 +2,30 @@
 
 ## Scope of the first physical case
 
-The first executable physical case is the paper's canonical unshielded
-common-mode wire over a perfectly conducting ground plane. It is a reduced
-field-to-line model, not a full reproduction of the paper's FIT model. Its
-purpose is to test whether a physically derived distributed source can drive
-the existing lossy-line/PINN workflow.
+The first executable physical case is an unshielded common-mode wire over a
+perfectly conducting ground plane. It is a reduced field-to-line model,
+motivated in part by the background paper's canonical geometry, but it is not
+intended to reproduce that paper's FIT model. Its purpose is to test whether a
+physically derived distributed source can drive a line/PINN workflow.
 
 | Quantity | Value or definition | Status |
 |---|---|---|
 | Wire length \(L\) | 1 m | Fixed initial scenario |
-| Wire diameter | 2 mm (\(a=1\) mm) | Paper's common reference case |
-| Height \(h\) | 1 cm | Paper's common reference case |
+| Wire diameter | 2 mm (\(a=1\) mm) | Initial reference geometry |
+| Height \(h\) | 1 cm | Initial reference geometry |
 | Ground | Infinite PEC plane | Reduced model idealization; OpenEMS comparison uses a finite plate |
-| Line load at each end | 50 \(\Omega\) baseline | Common matched-load case; other paper cases vary the far-end load |
-| Band | 300 MHz–1.5 GHz | Application band |
-| Incident angle laws | \(\theta\sim U[0,90^\circ]\), \(\phi,\eta\sim U[0,360^\circ]\) | Independent paper-style baseline, with the coordinate convention in `FIELD_TO_LINE_COUPLING.md` |
+| Line load at each end | 50 \(\Omega\) baseline | Initial matched-load scenario |
+| Band | 300 MHz–1.5 GHz | Initial wideband scenario; may be changed for the research question |
+| Incident angle laws | \(\theta\sim U[0,90^\circ]\), \(\phi,\eta\sim U[0,360^\circ]\) | Optional initial uncertainty distribution, documented in `FIELD_TO_LINE_COUPLING.md` |
 | Line parameters | Quasi-TEM \(L',C'\); optional copper surface-loss \(R'\); \(G'=0\) for air and ideal ground | Formula and loss option must be recorded in run metadata |
 | Excitation | PEC-reflected plane wave; no arbitrary manufactured source | Derived in `FIELD_TO_LINE_COUPLING.md` |
 
 The source amplitude \(E_0(\omega)\) is a transfer-function normalization,
-not an assumed attack amplitude. For worst-case pulse calculations, use the
-paper's fixed incident energy density \(W=1\text{ mJ/m}^2\) and explicitly
-state the Fourier/Parseval convention. For fixed-waveform tests, normalize the
-waveform to that energy before reporting terminal voltage.
+not an assumed attack amplitude. For worst-case pulse calculations, select
+and document an incident-energy constraint and Fourier/Parseval convention.
+The 1 mJ/m\(^2\) value from the background paper is one possible initial
+scenario, not a required setting. For fixed-waveform tests, normalize the
+waveform to its declared energy before reporting terminal voltage.
 
 ## Line parameter approximation
 
@@ -36,7 +37,7 @@ L'=\frac{\mu_0}{2\pi}\ln\!\frac{2h}{a},\qquad
 C'=\frac{2\pi\epsilon_0}{\ln(2h/a)},\qquad G'=0.
 \]
 
-The initial **lossless paper-like case** sets \(R'=0\). A separately labelled
+The initial **lossless baseline** sets \(R'=0\). A separately labelled
 **copper-loss scenario** may use surface impedance
 \(R_s=\sqrt{\pi f\mu_0/\sigma_{\rm Cu}}\) and
 \(R'=R_s/(2\pi a)\), neglecting ground-return loss. Copper conductivity is a
@@ -80,12 +81,14 @@ No shielded radiated-IEMI result will be reported until both quantities are
 obtained from traceable data or an independently converged full-wave/MoM
 calculation.
 
-## Stage 2 decision
+## Current modeling decision
 
 Proceed to an unshielded reduced-order reference implementation and a
-one-case OpenEMS comparison. Do not proceed to a shielded CDF or claim
-paper-level validation. Reconsider the Agrawal TL path if its source or
-terminal response fails the independent full-wave comparison.
+one-case OpenEMS comparison. Do not proceed to a shielded response distribution
+or make physical claims until its source, transfer impedance, external shield
+current, and grounding model are independently supported. Reconsider the
+Agrawal TL path if its source or terminal response fails the independent
+full-wave comparison. Exact agreement with the background paper is not a gate.
 
 ## Stage 3 proposed acceptance gate
 
@@ -100,7 +103,7 @@ These are project criteria, not thresholds claimed by the cited papers:
   relative \(L_2\le 10\%\) over the comparison band and peak-magnitude error
   \(\le 10\%\) for each reference case before it is accepted as quantitatively
   predictive. Otherwise, report it as an approximate model and do not use it
-  for paper-level statistical claims.
+  for physical worst-case or statistical claims.
 
   ## Stage 3 comparison result
 
@@ -108,16 +111,20 @@ These are project criteria, not thresholds claimed by the cited papers:
   \(\phi=0^\circ\), \(L=1\) m, \(h=1\) cm, \(a=1\) mm, and 50-ohm terminations.
   Both the reference PEC-ground run and loaded-wire run reached the solver's
   \(-40\) dB energy-decay criterion (145,632 and 146,816 timesteps,
-  respectively). The CSV contains 21 frequencies from 300 MHz to 1.5 GHz.
+  respectively). The CSV contains 21 frequencies from 300 MHz to 1.5 GHz and
+  is retained at
+  [`../data/openems_radiated_agrawal.csv`](../data/openems_radiated_agrawal.csv)
+  to make the comparison reproducible.
 
   This setup is not a mesh/time-convergence certificate; it is the first
   independent full-wave comparison. It does not pass the project model gate:
   for the lossless and copper candidates, complex relative \(L_2\) was about
-  1.58, magnitude relative \(L_2\) was about 0.465, and phase-RMSE was about
-  112 degrees. Peak-magnitude error was not within 10%.
+  1.584, magnitude relative \(L_2\) was about 0.465, phase-RMSE was about
+  112.3 degrees, and peak-magnitude errors were 11.7% and 11.8%,
+  respectively. The current script and output JSON record that the research
+  accuracy thresholds are not met; neither candidate is accepted.
 
-  The current result blocks PINN, PCE, Bayesian optimization, Sobol, and robust
-  worst-case stages for this reduced model. It also remains a different
-  geometry and scope from the 2019 shielded/unshielded cable study. The
-  comparison figure and JSON metrics are in
+  The current result blocks physical PINN training, PCE, Bayesian optimization,
+  Sobol, and robust worst-case stages for this reduced model.   the purpose of the comparison is to validate the selected model, not to
+  match the 2019 study. The comparison figure and JSON metrics are in
   [`../outputs/radiated_iemi/`](../outputs/radiated_iemi/).
