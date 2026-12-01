@@ -1,0 +1,32 @@
+{
+  "threshold": 0.05,
+  "coarse_response": "data/openems_diagnostics/radiated-response-lambda10-t40.csv",
+  "fine_response": "data/openems_diagnostics/radiated-response-lambda12-t40.csv",
+  "coarse_profile": "data/openems_diagnostics/radiated-profile-lambda10-t40.csv",
+  "fine_profile": "data/openems_diagnostics/radiated-profile-lambda12-t40.csv",
+  "metadata": {
+    "non_mesh_parameters_match": true,
+    "coarse_cells_per_wavelength": 10,
+    "fine_cells_per_wavelength": 12,
+    "time_controls_match": true,
+    "solver_match": true
+  },
+  "metrics": {
+    "terminal_transfer": {
+      "samples": 18,
+      "complex_relative_l2": 0.11942311619732987,
+      "passes_threshold": false
+    },
+    "profile_voltage": {
+      "samples": 81,
+      "complex_relative_l2": 0.1803481460976804,
+      "passes_threshold": false
+    },
+    "profile_current": {
+      "samples": 81,
+      "complex_relative_l2": 0.12433770840315908,
+      "passes_threshold": false
+    }
+  },
+  "passes": false
+}

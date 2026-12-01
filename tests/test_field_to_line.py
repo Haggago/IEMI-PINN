@@ -117,6 +117,57 @@ def test_closed_form_transfer_matches_independent_ivp(
     assert analytic == pytest.approx(voltage[0], rel=2e-8, abs=1e-10)
 
 
+def test_translating_line_origin_changes_only_plane_wave_phase():
+    frequency = 850e6
+    theta, phi, eta = np.deg2rad([45.0, 0.0, 90.0])
+    centered = WireOverGround(loss_model="lossless")
+    shifted = WireOverGround(
+        length_m=centered.length_m,
+        height_m=centered.height_m,
+        radius_m=centered.radius_m,
+        left_load_ohm=centered.left_load_ohm,
+        right_load_ohm=centered.right_load_ohm,
+        loss_model="lossless",
+        origin_x_m=-centered.length_m / 2.0,
+    )
+    centered_transfer = transfer_spectrum(
+        [frequency], [theta], [phi], [eta], centered
+    )[0, 0]
+    shifted_transfer = transfer_spectrum(
+        [frequency], [theta], [phi], [eta], shifted
+    )[0, 0]
+    _, _, longitudinal_wave_number = plane_wave_source_coefficients(
+        frequency, theta, phi, eta, centered
+    )
+    expected_phase = np.exp(
+        1j
+        * float(np.asarray(longitudinal_wave_number).item())
+        * centered.length_m
+        / 2.0
+    )
+    assert shifted_transfer == pytest.approx(
+        centered_transfer * expected_phase, rel=1e-12
+    )
+
+    positions = np.array([0.0, centered.length_m / 2.0, centered.length_m])
+    centered_profile = solve_profile_ivp(
+        frequency, theta, phi, eta, positions, centered
+    )
+    shifted_profile = solve_profile_ivp(
+        frequency, theta, phi, eta, positions, shifted
+    )
+    np.testing.assert_allclose(
+        shifted_profile[0],
+        centered_profile[0] * expected_phase,
+        rtol=1e-12,
+    )
+    np.testing.assert_allclose(
+        shifted_profile[1],
+        centered_profile[1] * expected_phase,
+        rtol=1e-12,
+    )
+
+
 def test_line_parameters_use_expected_air_tem_values():
     model = WireOverGround(loss_model="lossless")
     resistance, inductance, conductance, capacitance = line_parameters(

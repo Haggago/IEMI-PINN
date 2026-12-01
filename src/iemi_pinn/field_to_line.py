@@ -23,6 +23,7 @@ class WireOverGround:
     left_load_ohm: complex = 50.0
     right_load_ohm: complex = 50.0
     orientation_rad: float = 0.0
+    origin_x_m: float = 0.0
     loss_model: str = "copper"
     copper_conductivity_s_m: float = 5.8e7
 
@@ -43,8 +44,10 @@ class WireOverGround:
             raise ValueError(
                 "load impedances must be finite and have non-negative resistance"
             )
-        if not np.isfinite(self.orientation_rad):
-            raise ValueError("orientation_rad must be finite")
+        if not np.isfinite(self.orientation_rad) or not np.isfinite(
+            self.origin_x_m
+        ):
+            raise ValueError("orientation_rad and origin_x_m must be finite")
         if self.loss_model not in {"lossless", "copper"}:
             raise ValueError("loss_model must be 'lossless' or 'copper'")
         if (
@@ -277,7 +280,10 @@ def transfer_spectrum(
     scattered_voltage_left = (
         homogeneous_initial[..., 0] + particular_voltage
     )
-    return scattered_voltage_left + external_voltage
+    origin_phase = np.exp(
+        -1j * longitudinal_wave_number * model.origin_x_m
+    )
+    return (scattered_voltage_left + external_voltage) * origin_phase
 
 
 def solve_profile_ivp(
@@ -381,4 +387,7 @@ def solve_profile_ivp(
     )
     voltage = scattered[:, 0] + external
     current = scattered[:, 1]
-    return voltage, current
+    origin_phase = np.exp(
+        -1j * longitudinal_wave_number * model.origin_x_m
+    )
+    return voltage * origin_phase, current * origin_phase

@@ -1,0 +1,70 @@
+{
+  "solver": "openEMS",
+  "openems_version": "0.37.0.post1.dev87+gccb44721f",
+  "diagnostic_status": "not_convergence_certified",
+  "scope": "single unshielded PEC wire above finite PEC ground plane",
+  "geometry_units": "m",
+  "frequency_units": "Hz",
+  "fourier_outputs": "single-sided DFT; V/E transfer has units of m",
+  "profile_probe_convention": "Voltage probes span ground-to-wire with weight -1; current probes integrate through the wire cross-section in +x.",
+  "profile_output_units": {
+    "voltage": "V s",
+    "current": "A s",
+    "incident_field": "V s/m"
+  },
+  "angle_convention": "theta is from downward ground normal toward the horizon; phi is azimuth about z; p-polarization lies in the incidence plane",
+  "assumptions": [
+    "Wire has a perfect-conductor cylinder cross-section in air.",
+    "Ground is a finite perfect-conductor plate.",
+    "Both wire ends are resistively terminated to the ground plane.",
+    "Incident plane-wave field is normalized by a reference run with the same ground but no wire.",
+    "This prototype does not model a shielded cable, braid, material losses, or the paper's exact angular convention.",
+    "Mesh is locally refined to half the wire radius.",
+    "Maximum mesh spacing is lambda/10 at the upper frequency; mesh-convergence is required before treating values as validated measurements."
+  ],
+  "run_controls": {
+    "requested_time_limit_ns": 50.0,
+    "shared_fourier_window": true,
+    "time_limit_note": "Reference and loaded runs use the same end time for their DFTs. If no time limit is supplied, the reference run uses the 1e-4 energy-decay criterion and the loaded run is limited to that reference end time; loaded-run decay must be checked separately.",
+    "cases": [
+      {
+        "theta_inc_deg": 45.0,
+        "reference_end_time_s": 4.99650383847e-08,
+        "loaded_time_limit_ns": 50.0,
+        "reference_end_criteria": 0,
+        "loaded_end_criteria": 0
+      }
+    ]
+  },
+  "parameters": {
+    "theta_inc_deg": [
+      45.0
+    ],
+    "phi_inc_deg": 0.0,
+    "length_m": 1.0,
+    "height_m": 0.01,
+    "wire_radius_m": 0.001,
+    "wire_shape": "cylinder",
+    "cells_per_wavelength": 10,
+    "zl_ohm": 50.0,
+    "zr_ohm": 50.0,
+    "f_min_hz": 300000000.0,
+    "f_max_hz": 1500000000.0,
+    "frequency_points": 9
+  },
+  "rows": 18,
+  "profile_rows": 81,
+  "profile_positions_m": [
+    -0.4,
+    -0.3,
+    -0.2,
+    -0.09999999999999998,
+    0.0,
+    0.09999999999999998,
+    0.19999999999999996,
+    0.30000000000000004,
+    0.4
+  ],
+  "original_profiles_output": "/tmp/iemi-radiated-profile-lambda10-t50.csv",
+  "profiles_output": "data/openems_diagnostics/radiated-profile-lambda10-t50.csv"
+}

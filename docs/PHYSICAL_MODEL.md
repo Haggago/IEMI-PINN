@@ -11,6 +11,7 @@ physically derived distributed source can drive a line/PINN workflow.
 | Quantity | Value or definition | Status |
 |---|---|---|
 | Wire length \(L\) | 1 m | Fixed initial scenario |
+| Global x-origin | 0 m by default; \(-L/2\) for the centered OpenEMS wire | Explicit phase-reference offset |
 | Wire diameter | 2 mm (\(a=1\) mm) | Initial reference geometry |
 | Height \(h\) | 1 cm | Initial reference geometry |
 | Ground | Infinite PEC plane | Reduced model idealization; OpenEMS comparison uses a finite plate |
@@ -83,12 +84,16 @@ calculation.
 
 ## Current modeling decision
 
-Proceed to an unshielded reduced-order reference implementation and a
-one-case OpenEMS comparison. Do not proceed to a shielded response distribution
-or make physical claims until its source, transfer impedance, external shield
-current, and grounding model are independently supported. Reconsider the
-Agrawal TL path if its source or terminal response fails the independent
-full-wave comparison. Exact agreement with the background paper is not a gate.
+The source-conditioned unshielded PINN and OpenEMS comparison workflow now
+exist, but neither establishes a validated radiated-IEMI predictor. The PINN
+has only been benchmarked against the reduced Agrawal model's `solve_ivp`
+reference; its best held-out-frequency result is worse than linear
+interpolation, and physics fine-tuning has not improved validation error.
+OpenEMS time- and mesh-convergence are also incomplete. Do not report physical
+worst-case statistics or a shielded response distribution until these gates
+are passed and the shield source, transfer impedance, and grounding model are
+independently supported. Exact agreement with the background paper is not a
+gate.
 
 ## Stage 3 proposed acceptance gate
 
@@ -105,26 +110,31 @@ These are project criteria, not thresholds claimed by the cited papers:
   predictive. Otherwise, report it as an approximate model and do not use it
   for physical worst-case or statistical claims.
 
-  ## Stage 3 comparison result
+## Stage 3 comparison result
 
-  A one-angle p-polarized OpenEMS pilot was completed for \(\theta=45^\circ\),
-  \(\phi=0^\circ\), \(L=1\) m, \(h=1\) cm, \(a=1\) mm, and 50-ohm terminations.
-  Both the reference PEC-ground run and loaded-wire run reached the solver's
-  \(-40\) dB energy-decay criterion (145,632 and 146,816 timesteps,
-  respectively). The CSV contains 21 frequencies from 300 MHz to 1.5 GHz and
-  is retained at
-  [`../data/openems_radiated_agrawal.csv`](../data/openems_radiated_agrawal.csv)
-  to make the comparison reproducible.
+The phase reference is now explicit: `E0` is defined at global \(x=0\), while
+the OpenEMS wire is centered there and its left endpoint is at \(x=-L/2\).
+The reduced line model applies the corresponding
+\(\exp(-j k_x x_{\mathrm{origin}})\) phase. Correcting this convention changed
+the retained 21-frequency comparison from complex relative \(L_2\approx1.584\)
+and phase RMSE \(112.3^\circ\) to \(0.626\) and \(45.9^\circ\) for the
+lossless model. Magnitude relative \(L_2\) remains \(0.465\), and peak error
+remains \(11.7\%\). The copper-loss candidate gives complex relative
+\(L_2=0.625\), magnitude relative \(L_2=0.464\), phase RMSE \(45.8^\circ\),
+and peak error \(11.8\%\). Neither candidate passes the 10% accuracy gates.
+The retained data are still a single-mesh/single-window comparison, not a
+convergence certificate.
 
-  This setup is not a mesh/time-convergence certificate; it is the first
-  independent full-wave comparison. It does not pass the project model gate:
-  for the lossless and copper candidates, complex relative \(L_2\) was about
-  1.584, magnitude relative \(L_2\) was about 0.465, phase-RMSE was about
-  112.3 degrees, and peak-magnitude errors were 11.7% and 11.8%,
-  respectively. The current script and output JSON record that the research
-  accuracy thresholds are not met; neither candidate is accepted.
+A separate lambda/10 cylindrical-wire pair used identical parameters and
+frequency grids with 20.5 ns and 30 ns windows. The reproducible comparison
+script reports complex relative changes of 10.1% for terminal transfer,
+13.5% for normalized profile voltage, and 5.1% for normalized profile
+current. Each exceeds the 5% time-convergence gate. The response and profile
+CSVs plus metadata are retained under
+[`../data/openems_diagnostics/`](../data/openems_diagnostics/) as diagnostic
+data, not as validated reference data. Mesh convergence has not been tested.
 
-  The current result blocks physical PINN training, PCE, Bayesian optimization,
-  Sobol, and robust worst-case stages for this reduced model.   the purpose of the comparison is to validate the selected model, not to
-  match the 2019 study. The comparison figure and JSON metrics are in
-  [`../outputs/radiated_iemi/`](../outputs/radiated_iemi/).
+The comparison validates the model, not agreement with the 2019 study. These
+results block physical PINN claims, PCE, Bayesian optimization, Sobol analysis,
+and worst-case statistics for the reduced model until the independent
+reference converges and the reduced model passes its declared accuracy gates.

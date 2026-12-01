@@ -22,6 +22,11 @@ guessed shield source.
 
 - Ground is the PEC plane \(z=0\); the wire axis is \(x\), at \(z=h\), with
   length \(L\). The reference conductor is the ground plane.
+- Let \(u\in[0,L]\) measure distance from the left terminal and let
+  \(x=x_{\mathrm{origin}}+u\) be the global coordinate used by the plane-wave
+  phase, whose reference \(E_0\) is at global \(x=0\). The reduced-model
+  default is \(x_{\mathrm{origin}}=0\); for a wire centered on the OpenEMS
+  phase origin, use \(x_{\mathrm{origin}}=-L/2\).
 - Positive line current \(I(x)\) points in \(+x\).
 - Phasors use \(e^{+j\omega t}\); a wave propagating in direction
   \(\hat{\mathbf k}\) has spatial factor \(e^{-j k\hat{\mathbf k}\cdot
@@ -93,11 +98,13 @@ forcing vanish.
 
 ## Agrawal line equations and terminals
 
-For scattered voltage \(V_s=V_{\rm total}-V_e\), use
+For scattered voltage \(V_s=V_{\rm total}-V_e\), use the local line
+coordinate \(u\in[0,L]\):
 
 \[
-\frac{dV_s}{dx}+Z'(\omega)I=E^e_\parallel(x,h,\omega),\qquad
-\frac{dI}{dx}+Y'(\omega)V_s=0,
+\frac{dV_s}{du}+Z'(\omega)I=E^e_\parallel(x_{\mathrm{origin}}+u,h,\omega),
+\qquad
+\frac{dI}{du}+Y'(\omega)V_s=0,
 \]
 
 where \(Z'=R'+j\omega L'\) in \(\Omega/\mathrm m\), and
@@ -106,20 +113,26 @@ where \(Z'=R'+j\omega L'\) in \(\Omega/\mathrm m\), and
 loads from wire to ground,
 
 \[
-V_{\rm total}(0)=-Z_L I(0),\qquad
-V_{\rm total}(L)=Z_R I(L).
+V_{\rm total}(u=0)=-Z_L I(u=0),\qquad
+V_{\rm total}(u=L)=Z_R I(u=L).
 \]
 
 These are not homogeneous boundary conditions on \(V_s\): \(V_e\) must be
 included at both endpoints. The equations permit complex, frequency-dependent
 loads; the current reference solver accepts constant complex load impedances
 per model instance. The output of interest is the physical load voltage
-\(V_L=V_{\rm total}(0)\).
+\(V_L=V_{\rm total}(u=0)\).
+
+Translating the line coordinate origin applies the common source phase
+\(\exp(-j k_x x_{\mathrm{origin}})\) to the source and incident potential.
+`WireOverGround.origin_x_m` carries this offset; it changes the reference
+phase, not the response magnitude.
 
 For a frequency-domain solve, set
 \(\mathbf y=(V_s,I)^T\),
 \[
-\mathbf y'=\mathbf M\mathbf y+\mathbf b e^{-jk_xx},\quad
+\frac{d\mathbf y}{du}
+=\mathbf M\mathbf y+\mathbf b e^{-jk_x(x_{\mathrm{origin}}+u)},\quad
 \mathbf M=\begin{bmatrix}0&-Z'\\-Y'&0\end{bmatrix},\quad
 \mathbf b=E_0(s_x,0)^T.
 \]

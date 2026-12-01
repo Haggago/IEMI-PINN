@@ -1,0 +1,58 @@
+{
+  "threshold": 0.05,
+  "coarse_response": "data/openems_diagnostics/radiated-response-lambda10-t20.csv",
+  "fine_response": "data/openems_diagnostics/radiated-response-lambda10-t30.csv",
+  "coarse_profile": "data/openems_diagnostics/radiated-profile-lambda10-t20.csv",
+  "fine_profile": "data/openems_diagnostics/radiated-profile-lambda10-t30.csv",
+  "metadata": {
+    "parameters_match": true,
+    "solver_match": true,
+    "time_controls_differ": true,
+    "coarse_time_controls": {
+      "requested_time_limit_ns": 20.5,
+      "shared_fourier_window": true,
+      "time_limit_note": "Reference and loaded runs use the same end time for their DFTs. If no time limit is supplied, the reference run uses the 1e-4 energy-decay criterion and the loaded run is limited to that reference end time; loaded-run decay must be checked separately.",
+      "cases": [
+        {
+          "theta_inc_deg": 45.0,
+          "reference_end_time_s": 2.04515797714e-08,
+          "loaded_time_limit_ns": 20.5,
+          "reference_end_criteria": 0,
+          "loaded_end_criteria": 0
+        }
+      ]
+    },
+    "fine_time_controls": {
+      "requested_time_limit_ns": 30.0,
+      "shared_fourier_window": true,
+      "time_limit_note": "Reference and loaded runs use the same end time for their DFTs. If no time limit is supplied, the reference run uses the 1e-4 energy-decay criterion and the loaded run is limited to that reference end time; loaded-run decay must be checked separately.",
+      "cases": [
+        {
+          "theta_inc_deg": 45.0,
+          "reference_end_time_s": 2.99291411289e-08,
+          "loaded_time_limit_ns": 30.0,
+          "reference_end_criteria": 0,
+          "loaded_end_criteria": 0
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "terminal_transfer": {
+      "samples": 18,
+      "complex_relative_l2": 0.10064879651141605,
+      "passes_threshold": false
+    },
+    "profile_voltage": {
+      "samples": 81,
+      "complex_relative_l2": 0.13524869766781691,
+      "passes_threshold": false
+    },
+    "profile_current": {
+      "samples": 81,
+      "complex_relative_l2": 0.05053459915210442,
+      "passes_threshold": false
+    }
+  },
+  "passes": false
+}

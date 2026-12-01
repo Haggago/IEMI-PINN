@@ -21,18 +21,20 @@ unshielded and shielded radiated-IEMI problem.
 The repository currently contains:
 
 1. a reduced unshielded field-to-line model and deterministic reference solve;
-2. line-equation PINN demonstrations for manufactured and port-driven cases;
+2. line-equation PINN demonstrations plus a source-conditioned unshielded
+   Agrawal PINN benchmark;
 3. exploratory wideband angle sampling and sensitivity pipelines;
 4. an OpenEMS comparison path for an unshielded cable geometry;
 5. initial unit tests and reproducible command-line workflows.
 
-Important pieces remain incomplete: the generic PINN is not yet a validated,
-source-conditioned model of radiated coupling, and the shielded radiated-IEMI
-branch still needs a traceable shield transfer-impedance/external-current
-model. `coupling_length()` is explicitly a **synthetic workflow surrogate**;
-its outputs are not physical predictions. Validation is against the selected
-governing model and independent numerical references, not against the paper's
-numerical results.
+The source-conditioned unshielded Agrawal PINN and its training workflow are
+now present, but it has only been benchmarked against the reduced model's
+`solve_ivp` reference; it is not a validated physical predictor. The shielded
+radiated-IEMI branch still needs a traceable shield transfer-impedance and
+external-current model. `coupling_length()` remains a **synthetic workflow
+surrogate**; its outputs are not physical predictions. Validation is against
+the selected governing model and independent numerical references, not
+against the paper's numerical results.
 
 The current implementation, literature review, and staged validation plan are
 documented in [`docs/RESEARCH_ASSESSMENT.md`](docs/RESEARCH_ASSESSMENT.md).
@@ -46,6 +48,8 @@ The Stage 1 audit and research framing are in
 The selected unshielded field-to-line model and its physical assumptions are
 documented in [`docs/FIELD_TO_LINE_COUPLING.md`](docs/FIELD_TO_LINE_COUPLING.md)
 and [`docs/PHYSICAL_MODEL.md`](docs/PHYSICAL_MODEL.md).
+The source-conditioned PINN and current validation gates/results are described
+in [`docs/VALIDATION_REPORT.md`](docs/VALIDATION_REPORT.md).
 
 ## Physics formulation
 
@@ -57,17 +61,19 @@ are
 \frac{dI}{dz}+j\omega C'V=0.
 \]
 
-The PINN approximates
+The legacy synthetic PINN approximates
 
 \[
 \mathcal N_\theta(z/L,\omega,L,h,\theta,\phi,\eta,Z_L,Z_R,S)
 \rightarrow[\Re V,\Im V,\Re I,\Im I].
 \]
 
-Training minimizes a normalized PDE residual plus a small analytic
-boundary-matching/data term.  The shield flag is modeled as a parameter in the
-network and in the synthetic coupling response; braided-shield transfer
-impedance is not yet implemented.
+Training minimizes a normalized PDE residual plus an analytic
+boundary-matching/data term. The shield flag in that legacy network belongs
+to a synthetic coupling response; braided-shield transfer impedance is not
+yet implemented. A separate source-conditioned unshielded PINN models the
+scattered-voltage Agrawal equations and physical load conditions described in
+the field-to-line derivation.
 
 For a one-sided positive-frequency convention, an energy-normalized
 worst-case field spectrum can be defined as
@@ -109,6 +115,9 @@ make data
 # Train the PINN
 make train
 
+# Train/evaluate the source-conditioned unshielded line PINN
+PYTHONPATH=src .venv/bin/python scripts/train_radiated_source_pinn.py
+
 # Produce the sample prediction
 make evaluate
 
@@ -131,6 +140,44 @@ PATH="$HOME/opt/openEMS/bin:$PATH" \
 
 # Run unit tests
 make test
+```
+
+To check whether two fixed OpenEMS windows are stable, compare their
+normalized terminal and profile responses. This check is diagnostic; it does
+not replace a mesh-convergence study:
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/compare_openems_time_windows.py \
+  --coarse-response /path/to/short-window.csv \
+  --fine-response /path/to/long-window.csv \
+  --coarse-profile /path/to/short-window-profile.csv \
+  --fine-profile /path/to/long-window-profile.csv
+```
+
+For a mesh comparison, keep geometry, source, frequency grid, and time window
+fixed while increasing `cells_per_wavelength`:
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/compare_openems_meshes.py \
+  --coarse-response /path/to/lambda10-response.csv \
+  --fine-response /path/to/lambda12-response.csv \
+  --coarse-profile /path/to/lambda10-profile.csv \
+  --fine-profile /path/to/lambda12-profile.csv \
+  --output-json /path/to/mesh-comparison.json
+```
+
+The OpenEMS-profile PINN trainer groups complete frequencies into training,
+validation, and test splits and compares against complex linear-frequency
+interpolation. It requires passing time- and mesh-comparison JSONs that both
+identify the training profile file as their `fine_profile`; bypass this only
+for explicitly diagnostic experiments:
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/train_openems_radiated_pinn.py \
+  --profiles-csv /path/to/converged-profile.csv \
+  --time-evidence /path/to/time-comparison.json \
+  --mesh-evidence /path/to/mesh-comparison.json \
+  --output-dir outputs/openems_radiated_pinn
 ```
 
 Outputs are written to `outputs/`; the sample data CSV is in `data/`.
@@ -180,11 +227,25 @@ sanity checks where definitions align; they are not required numerical targets.
 - The deterministic field-to-line model agrees with its independent IVP
   reference within the unit-test tolerance. This verifies internal line-solver
   consistency, not the physical validity of the reduced model.
-- The single OpenEMS comparison does **not** pass the stated model gate:
-  complex relative L2 error is about 1.584, magnitude relative L2 error about
-  0.465, phase RMSE about 112.3 degrees, and peak-magnitude error about 11.7%.
-  The run is not mesh/time-convergence certified. This is an independent
-  reduced-model validation failure, not a failed paper-reproduction test.
+- With the corrected phase origin, the single OpenEMS comparison still fails
+  the model gate: complex relative L2 error is about 0.626, magnitude relative
+  L2 error about 0.465, phase RMSE about 45.9 degrees, and peak-magnitude
+  error about 11.7%. Later 30-to-40 ns and 40-to-50 ns response pairs meet the
+  5% time-change gate, but 20.5-to-30 ns does not and solver energy remains
+  above the decay termination threshold at 50 ns. A same-time lambda/10 to
+  lambda/12 mesh comparison fails: terminal transfer changes 11.9%, profile
+  voltage 18.0%, and profile current 12.4%. A lambda/12 to lambda/14
+  comparison also fails at 19.5%, 18.1%, and 10.7%, respectively. The
+  sequence does not demonstrate convergence; both finer datasets remain
+  diagnostic, not validated references.
+- The source-conditioned PINN's best grouped held-out-frequency profile error
+  is 0.553, worse than linear interpolation at 0.478; the best validation
+  checkpoint precedes physics fine-tuning. These are reduced-model
+  approximation results, not full-wave physical validation.
+- A new OpenEMS-supervised diagnostic PINN was tested on two held-out
+  frequencies, but its mean profile error (1.314) was worse than linear
+  interpolation (0.945). Its OpenEMS reference fails the mesh gate, so these
+  results do not validate the model.
 - The generic PINN, synthetic response, and their derived voltage values are
   exploratory only and are not validated radiated-IEMI predictions. The
   shielded IEMI pathway remains unvalidated because braided-shield transfer

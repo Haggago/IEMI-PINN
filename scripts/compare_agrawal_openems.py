@@ -60,14 +60,6 @@ def compare(args: argparse.Namespace) -> dict:
     theta = np.deg2rad(args.theta_deg)
     phi = np.deg2rad(args.phi_deg)
     eta = np.pi / 2.0
-    model = WireOverGround(
-        length_m=args.length_m,
-        height_m=args.height_m,
-        radius_m=args.wire_radius_m,
-        left_load_ohm=args.zl_ohm,
-        right_load_ohm=args.zr_ohm,
-        loss_model="lossless",
-    )
     p_polarization = np.array(
         [
             np.cos(theta) * np.cos(phi),
@@ -101,6 +93,7 @@ def compare(args: argparse.Namespace) -> dict:
             radius_m=args.wire_radius_m,
             left_load_ohm=args.zl_ohm,
             right_load_ohm=args.zr_ohm,
+            origin_x_m=-0.5 * args.length_m,
             loss_model=loss_model,
         )
         prediction = transfer_spectrum(
@@ -175,7 +168,8 @@ def compare(args: argparse.Namespace) -> dict:
         "scope": (
             "Single p-polarized unshielded wire case; OpenEMS transfer "
             "renormalized from its local reference-field projection to the "
-            "incident amplitude at the ground-plane origin."
+            "incident amplitude at the ground-plane origin. The Agrawal "
+            "line origin is placed at the centered FDTD wire's left endpoint."
         ),
         "openems_csv": str(args.input),
         "theta_deg": args.theta_deg,

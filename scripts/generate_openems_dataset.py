@@ -436,6 +436,7 @@ def generate_dataset(args):
     metadata = {
         "solver": "openEMS",
         "openems_version": openems_version,
+        "diagnostic_status": "not_convergence_certified",
         "scope": "single unshielded PEC wire above finite PEC ground plane",
         "geometry_units": "m",
         "frequency_units": "Hz",
