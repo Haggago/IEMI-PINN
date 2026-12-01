@@ -250,7 +250,10 @@ sanity checks where definitions align; they are not required numerical targets.
   exploratory only and are not validated radiated-IEMI predictions. The
   shielded IEMI pathway remains unvalidated because braided-shield transfer
   impedance and external shield current are unavailable.
-- Full scope and results: [`docs/VALIDATION_REPORT.md`](docs/VALIDATION_REPORT.md).
+- Full validation record: [`docs/VALIDATION_REPORT.md`](docs/VALIDATION_REPORT.md).
+- Evidence-based assessment of accuracy, physical consistency, generalization,
+  numerical reliability, robustness, and efficiency:
+  [`docs/PINN_ASSESSMENT.md`](docs/PINN_ASSESSMENT.md).
 
 ## Limitations
 

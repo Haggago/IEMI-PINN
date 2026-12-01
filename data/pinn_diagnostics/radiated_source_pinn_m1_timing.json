@@ -1,0 +1,40 @@
+{
+  "description": "Single-case CPU timing only; excludes model training, OpenEMS data generation, and any claim of matched predictive accuracy.",
+  "configuration": {
+    "checkpoint": "outputs/radiated_source_pinn_phase_comparison/radiated_source_pinn_pretraining.pt",
+    "frequency_hz": 750000000.0,
+    "theta_deg": 45.0,
+    "phi_deg": 0.0,
+    "eta_deg": 90.0,
+    "profile_points": 33,
+    "model_width": 64,
+    "model_hidden_layers": 4,
+    "model_parameters": 14084,
+    "warmup_calls_per_method": 10,
+    "timed_calls_per_method": 200
+  },
+  "environment": {
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.9.6",
+    "processor": "Apple M1",
+    "logical_cpus": 8,
+    "torch": "2.8.0",
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "torch_threads": 1,
+    "device": "CPU"
+  },
+  "timing": {
+    "pinn_feature_build_plus_forward": {
+      "median_ms": 0.1562499999999689,
+      "mean_ms": 0.16611579499999585,
+      "p95_ms": 0.23248954999996993
+    },
+    "solve_ivp_teacher": {
+      "median_ms": 22.777166500000057,
+      "mean_ms": 22.894370420000016,
+      "p95_ms": 24.28933125000018
+    },
+    "median_teacher_over_pinn": 145.77386560002935
+  }
+}

@@ -12,7 +12,7 @@ physical reference.
 
 ### Software and deterministic line reference
 
-The full test suite passes: **44 passed** with the project Python environment.
+The full test suite passes: **50 passed** with the project Python environment.
 It covers the PEC-reflected plane-wave expressions, zero-coupling polarization,
 line-parameter limits, terminal signs, complex loads, and closed-form transfer
 versus the independent SciPy `solve_ivp` reference. This is a verification of
