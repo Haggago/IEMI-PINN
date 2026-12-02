@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radiated PINN Results Dashboard</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b3a;
+      --muted: #526779;
+      --line: #d7e0e8;
+      --surface: #ffffff;
+      --canvas: #f2f6f9;
+      --blue: #2878b5;
+      --orange: #e07a2d;
+      --red: #a63c3c;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); }
+    main { max-width: 1440px; margin: auto; padding: 28px; }
+    header { display: flex; justify-content: space-between; gap: 24px; align-items: start; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 3vw, 2.4rem); }
+    h2 { margin: 0 0 16px; font-size: 1.2rem; }
+    p { color: var(--muted); line-height: 1.55; }
+    .tag { padding: 7px 12px; border-radius: 999px; background: #fff0e8; color: #8d4419; font-weight: 700; white-space: nowrap; }
+    .notice { margin: 22px 0; padding: 14px 18px; border-left: 4px solid var(--orange); background: #fff; }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 18px 0 24px; }
+    .card, section { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    .card { padding: 18px; }
+    .label { color: var(--muted); font-size: .88rem; }
+    .value { margin: 8px 0 4px; font-size: clamp(1.45rem, 2.4vw, 2rem); font-weight: 750; }
+    .detail { color: var(--muted); font-size: .84rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    section { padding: 20px; margin-bottom: 16px; min-width: 0; }
+    .wide { grid-column: 1 / -1; }
+    figure { margin: 0; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+    figcaption { margin-top: 9px; color: var(--muted); font-size: .88rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+    thead th { color: var(--muted); font-size: .82rem; }
+    th:first-child, td:first-child { text-align: left; }
+    .bad { color: var(--red); font-weight: 700; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; }
+    a { color: #145e91; }
+    footer { color: var(--muted); font-size: .86rem; padding: 8px 0 20px; }
+    @media (max-width: 900px) {
+      main { padding: 18px; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid { grid-template-columns: 1fr; }
+      .wide { grid-column: auto; }
+    }
+    @media (max-width: 520px) {
+      header { display: block; }
+      .tag { display: inline-block; margin-top: 10px; }
+      .cards { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .card { padding: 13px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Radiated PINN Results</h1>
+      <p>Recorded reduced-model and OpenEMS diagnostic results; no models were retrained for this dashboard.</p>
+    </div>
+    <span class="tag">Diagnostic — not physically validated</span>
+  </header>
+  <div class="notice">
+    OpenEMS reference status: <strong>not_convergence_certified</strong>. The current held-out analysis has
+    2 frequency groups, so group-level statistics are descriptive only.
+  </div>
+  <div class="cards">
+    <article class="card">
+      <div class="label">OpenEMS held-out mean error · PINN</div>
+      <div class="value">1.314</div>
+      <div class="detail">Complex relative profile L<sub>2</sub> error</div>
+    </article>
+    <article class="card">
+      <div class="label">Linear interpolation baseline</div>
+      <div class="value">0.945</div>
+      <div class="detail">Same held-out frequencies</div>
+    </article>
+    <article class="card">
+      <div class="label">PINN error vs baseline</div>
+      <div class="value bad">+39.0%</div>
+      <div class="detail">Higher aggregate mean profile error</div>
+    </article>
+    <article class="card">
+      <div class="label">Reference checks over 5% gate</div>
+      <div class="value bad">9/15</div>
+      <div class="detail">Time-window and mesh metric comparisons</div>
+    </article>
+  </div>
+  <div class="grid">
+    <section class="wide">
+      <h2>OpenEMS held-out frequency groups</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Frequency</th><th>Nodes</th><th>PINN V</th><th>Interp. V</th>
+            <th>PINN I</th><th>Interp. I</th><th>Mean-error increase</th>
+          </tr></thead>
+          <tbody><tr><th scope='row'>750 MHz</th><td>9</td><td>0.879</td><td>0.722</td><td>0.910</td><td>0.495</td><td>47.1%</td></tr>
+<tr><th scope='row'>1350 MHz</th><td>9</td><td>0.975</td><td>0.754</td><td>0.929</td><td>0.555</td><td>45.4%</td></tr></tbody>
+        </table>
+      </div>
+      <p>Across frequency groups, mean paired difference (PINN − interpolation):
+        <strong>0.292</strong>
+        (sample SD 0.007; n =
+        2). No p-value or confidence interval is reported.</p>
+    </section>
+    <section>
+      <h2>Held-out model comparisons</h2>
+      <figure><img src="accuracy_comparison.png" alt="Held-out errors for reduced-model and OpenEMS PINNs, with interpolation baselines where available">
+        <figcaption>Complex relative L<sub>2</sub> errors; lower is better. The held-out-angle panel has no paired interpolation baseline.</figcaption></figure>
+    </section>
+    <section>
+      <h2>Error by frequency</h2>
+      <figure><img src="openems_frequency_group_errors.png" alt="OpenEMS diagnostic error by held-out frequency for voltage and current">
+        <figcaption>Complex relative L<sub>2</sub> error is shown separately for voltage and normalized current.</figcaption></figure>
+    </section>
+    <section class="wide">
+      <h2>Reference stability checks</h2>
+      <figure><img src="reference_convergence.png" alt="Time-window and mesh response changes against the five percent stability threshold">
+        <figcaption>Dashed line marks the 5% threshold. Both mesh refinements exceed it, so the OpenEMS target is not convergence-certified.</figcaption></figure>
+    </section>
+    <section class="wide">
+      <h2>Interpretation and limitations</h2>
+      <ul>
+        <li>The reduced-model PINN and OpenEMS-supervised PINN both have higher held-out-frequency error than linear interpolation.</li>
+        <li>Two independent frequency groups do not support reliable inferential claims; nine spatial nodes per frequency are not independent replicates.</li>
+        <li>The OpenEMS-trained model is diagnostic for one geometry and angle. The reference is mesh-dependent; shielded-cable performance is not assessed.</li>
+      </ul>
+      <div class="links">
+        <a href="analysis_report.md">Full analysis report</a>
+        <a href="analysis_summary.json">Machine-readable summary</a>
+        <a href="openems_frequency_group_errors.csv">Frequency-group CSV</a>
+      </div>
+    </section>
+  </div>
+  <footer>Generated from the repository’s recorded analysis artifacts. This dashboard does not imply physical validation.</footer>
+</main>
+</body>
+</html>

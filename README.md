@@ -180,6 +180,21 @@ PYTHONPATH=src .venv/bin/python scripts/train_openems_radiated_pinn.py \
   --output-dir outputs/openems_radiated_pinn
 ```
 
+To analyze the recorded reduced-model and OpenEMS diagnostic results, generate
+frequency-grouped error tables, convergence plots, and a Markdown report:
+
+```bash
+.venv/bin/python scripts/analyze_radiated_pinn.py
+```
+
+The dashboard, report, data, and figures are written to
+`outputs/radiated_pinn_data_analysis/`; open `dashboard.html` in a browser to
+view the results. Statistical summaries use frequency groups as the
+independent units; the current OpenEMS diagnostic has only two held-out
+frequencies, so it intentionally reports descriptive differences without
+p-values or confidence intervals. The report also flags that the OpenEMS
+target is not mesh-convergence-certified.
+
 Outputs are written to `outputs/`; the sample data CSV is in `data/`.
 The generated CDFs use individual, seeded angle-sample responses at fixed
 parameter settings. They are synthetic-model illustrations, not reproduced
