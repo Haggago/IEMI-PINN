@@ -14,6 +14,14 @@ outputs/openems_coax_pinn/*
 outputs/forced_lossy_tl/*
 !outputs/forced_lossy_tl/*.png
 !outputs/forced_lossy_tl/*.json
+!outputs/radiated_pinn_controlled_baselines/
+!outputs/radiated_pinn_controlled_baselines/**
+!outputs/radiated_pinn_controlled_ablation_v1/
+!outputs/radiated_pinn_controlled_ablation_v1/**
+!outputs/radiated_pinn_controlled_analysis/
+!outputs/radiated_pinn_controlled_analysis/**
+!outputs/radiated_source_pinn_phase_comparison/
+!outputs/radiated_source_pinn_phase_comparison/**
 data/*.npz
 paper.pdf
 paper.txt

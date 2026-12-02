@@ -1,0 +1,35 @@
+{
+  "split": "training and validation frequency groups only",
+  "test_set_accessed": false,
+  "heldout_angle_accessed": false,
+  "profile_metric": "Macro mean of per-profile arithmetic mean of voltage and current complex relative L2 errors.",
+  "pde_residual_comparison": "Neural checkpoints were re-evaluated with second-order finite differences on the same 33-point validation profiles used for interpolation. Training-history PDE curves remain the original autodiff residuals.",
+  "bootstrap": {
+    "samples": 10000,
+    "resampling_units": [
+      "random seed",
+      "validation frequency group, retaining all six angles"
+    ],
+    "seed": 414,
+    "interpretation": "Descriptive uncertainty intervals only: three seeds and four frequency groups are too few for strong inferential claims."
+  },
+  "methods": [
+    "adaptive_collocation",
+    "adaptive_pde",
+    "channel_standardized_loss",
+    "existing_physics_finetuned",
+    "existing_pretraining",
+    "fourier_frequency",
+    "fourier_spatial",
+    "interpolation_cubic",
+    "interpolation_linear",
+    "multiscale",
+    "pcgrad_boundary",
+    "pcgrad_pde",
+    "pinn",
+    "progressive_physics",
+    "siren",
+    "supervised",
+    "zscore"
+  ]
+}

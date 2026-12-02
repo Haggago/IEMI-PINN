@@ -1,0 +1,44 @@
+{
+  "purpose": "Final evaluation of validation-selected checkpoints; no hyperparameters or checkpoints in this controlled experiment were selected using these scores.",
+  "training_frequency_indices": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    10,
+    12,
+    14,
+    15,
+    17,
+    19,
+    20
+  ],
+  "test_frequency_indices": [
+    1,
+    6,
+    11,
+    16
+  ],
+  "heldout_angle_deg": [
+    45.0,
+    0.0,
+    90.0
+  ],
+  "test_set_accessed": true,
+  "test_access_stage": "final_evaluation_only",
+  "historical_test_exposure": "The same test frequencies and held-out angle were reported in earlier repository diagnostics. They were not accessed by the new controlled training/validation runs, but this is not a pristine blinded test set.",
+  "interpolation_scope": "Frequency interpolation is evaluated only on known training angles; it is undefined for the held-out angle because no same-angle training profiles exist.",
+  "unseen_excitation_configuration": "No additional excitation configuration data were available.",
+  "phase_mask": "Reference amplitude >= 5% of each profile maximum; low-amplitude phase samples excluded.",
+  "bootstrap": {
+    "samples": 10000,
+    "resampling_units": [
+      "random seed",
+      "frequency group, retaining all angle profiles in that group"
+    ],
+    "seed": 515,
+    "interpretation": "Descriptive uncertainty intervals; there are only three seeds and four test-frequency groups for frequency scoring."
+  }
+}

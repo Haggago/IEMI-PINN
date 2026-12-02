@@ -1,0 +1,131 @@
+{
+  "method": "ablation",
+  "variant": "progressive_physics",
+  "seed": 2028,
+  "epochs": 1200,
+  "learning_rate_transition_epoch": 600,
+  "architecture": {
+    "width": 64,
+    "hidden_layers": 4,
+    "output_channels": [
+      "scattered_voltage_real",
+      "scattered_voltage_imag",
+      "current_real",
+      "current_imag"
+    ],
+    "parameter_count": 14084
+  },
+  "optimization": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "physics_learning_rate": 0.0001,
+    "batch_size": 512,
+    "validation_interval": 25,
+    "pde_weight": 0.001,
+    "boundary_weight": 0.1,
+    "channel_target_scales": null,
+    "variant_definition": "linearly ramp PDE and boundary weights over the second half of training"
+  },
+  "split": {
+    "training_frequency_indices": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9,
+      10,
+      12,
+      14,
+      15,
+      17,
+      19,
+      20
+    ],
+    "validation_frequency_indices": [
+      3,
+      8,
+      13,
+      18
+    ],
+    "training_frequency_hz": [
+      300000000.0,
+      420000000.0,
+      540000000.0,
+      600000000.0,
+      720000000.0,
+      840000000.0,
+      900000000.0,
+      1020000000.0,
+      1140000000.0,
+      1200000000.0,
+      1320000000.0,
+      1440000000.0,
+      1500000000.0
+    ],
+    "validation_frequency_hz": [
+      480000000.0,
+      780000000.0,
+      1080000000.0,
+      1380000000.0
+    ],
+    "training_angles_deg": [
+      [
+        15.0,
+        0.0,
+        45.0
+      ],
+      [
+        30.0,
+        90.0,
+        90.0
+      ],
+      [
+        60.0,
+        0.0,
+        90.0
+      ],
+      [
+        75.0,
+        90.0,
+        45.0
+      ],
+      [
+        30.0,
+        0.0,
+        135.0
+      ],
+      [
+        60.0,
+        90.0,
+        45.0
+      ]
+    ],
+    "validation_groups": "frequency_angle_profiles",
+    "test_set_accessed": false,
+    "heldout_angle_accessed": false
+  },
+  "versions": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "torch": "2.8.0"
+  },
+  "git": {
+    "commit": "bb6323b33570b15b4143eb8567c78d71fc3086a3",
+    "working_tree_status": [
+      " M README.md",
+      "?? docs/RADIATED_PINN_ROOT_CAUSE_DIAGNOSIS.md",
+      "?? scripts/diagnose_radiated_pinn.py",
+      "?? scripts/run_radiated_baselines.py",
+      "?? src/iemi_pinn/radiated_experiments.py",
+      "?? tests/test_radiated_baselines.py"
+    ]
+  },
+  "runtime": {
+    "training_seconds": 4.851887459,
+    "inference_seconds_per_validation_pass": 0.0005341082000001052,
+    "peak_process_rss_bytes": 270057472,
+    "parameter_storage_bytes_fp32": 56336
+  }
+}

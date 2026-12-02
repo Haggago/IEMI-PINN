@@ -1,0 +1,447 @@
+{
+  "method": "ablation:multiscale",
+  "split": "validation_frequency_groups_only",
+  "aggregate": {
+    "profile_count": 24,
+    "macro_mean_profile_relative_l2": 1.0000215011338394,
+    "voltage_macro_mean": {
+      "complex_relative_l2": 1.2510643651088078,
+      "magnitude_relative_l2": 0.6861958627899488,
+      "phase_rmse_deg": 82.24998350579456
+    },
+    "current_macro_mean": {
+      "complex_relative_l2": 0.7489786371588707,
+      "magnitude_relative_l2": 0.5657702858249346,
+      "phase_rmse_deg": 56.308923117095425
+    }
+  },
+  "per_profile": [
+    {
+      "angle_case_deg": "15,0,45",
+      "frequency_hz": 479999989.27116394,
+      "voltage": {
+        "complex_relative_l2": 1.5681616067886353,
+        "magnitude_relative_l2": 0.6161542534828186,
+        "phase_rmse_deg": 122.73767976242873,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.6654695272445679,
+        "magnitude_relative_l2": 0.3798777461051941,
+        "phase_rmse_deg": 35.87907933272536,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 1.1168155670166016
+    },
+    {
+      "angle_case_deg": "15,0,45",
+      "frequency_hz": 779999971.3897705,
+      "voltage": {
+        "complex_relative_l2": 1.4071685075759888,
+        "magnitude_relative_l2": 0.6085872054100037,
+        "phase_rmse_deg": 107.0893543739035,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.5317466259002686,
+        "magnitude_relative_l2": 0.35271742939949036,
+        "phase_rmse_deg": 23.989845884112327,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 0.9694575667381287
+    },
+    {
+      "angle_case_deg": "15,0,45",
+      "frequency_hz": 1080000042.9153442,
+      "voltage": {
+        "complex_relative_l2": 2.061302423477173,
+        "magnitude_relative_l2": 0.8209962844848633,
+        "phase_rmse_deg": 115.95658599217003,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.515684187412262,
+        "magnitude_relative_l2": 0.3506661057472229,
+        "phase_rmse_deg": 23.891190631740663,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 1.2884933054447174
+    },
+    {
+      "angle_case_deg": "15,0,45",
+      "frequency_hz": 1380000025.0339508,
+      "voltage": {
+        "complex_relative_l2": 2.1074836254119873,
+        "magnitude_relative_l2": 0.8126031160354614,
+        "phase_rmse_deg": 118.51275696829063,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.5916355848312378,
+        "magnitude_relative_l2": 0.4101191759109497,
+        "phase_rmse_deg": 27.766701438508427,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 1.3495596051216125
+    },
+    {
+      "angle_case_deg": "30,90,90",
+      "frequency_hz": 479999989.27116394,
+      "voltage": {
+        "complex_relative_l2": 0.7628011107444763,
+        "magnitude_relative_l2": 0.6515292525291443,
+        "phase_rmse_deg": 44.469804402822255,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.973924458026886,
+        "magnitude_relative_l2": 0.7749196290969849,
+        "phase_rmse_deg": 85.18450057356574,
+        "phase_valid_fraction": 0.9090909090909091
+      },
+      "mean_complex_relative_l2": 0.8683627843856812
+    },
+    {
+      "angle_case_deg": "30,90,90",
+      "frequency_hz": 779999971.3897705,
+      "voltage": {
+        "complex_relative_l2": 0.8551619648933411,
+        "magnitude_relative_l2": 0.7023029923439026,
+        "phase_rmse_deg": 57.98199495861516,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 1.019630789756775,
+        "magnitude_relative_l2": 0.7929588556289673,
+        "phase_rmse_deg": 90.10182013443554,
+        "phase_valid_fraction": 0.9696969696969697
+      },
+      "mean_complex_relative_l2": 0.937396377325058
+    },
+    {
+      "angle_case_deg": "30,90,90",
+      "frequency_hz": 1080000042.9153442,
+      "voltage": {
+        "complex_relative_l2": 0.8275448679924011,
+        "magnitude_relative_l2": 0.6875433921813965,
+        "phase_rmse_deg": 52.1707368240795,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.9421661496162415,
+        "magnitude_relative_l2": 0.7437993884086609,
+        "phase_rmse_deg": 76.588318182322,
+        "phase_valid_fraction": 0.9696969696969697
+      },
+      "mean_complex_relative_l2": 0.8848555088043213
+    },
+    {
+      "angle_case_deg": "30,90,90",
+      "frequency_hz": 1380000025.0339508,
+      "voltage": {
+        "complex_relative_l2": 0.9495865106582642,
+        "magnitude_relative_l2": 0.7230818867683411,
+        "phase_rmse_deg": 69.64039704158574,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 1.0767565965652466,
+        "magnitude_relative_l2": 0.7418826818466187,
+        "phase_rmse_deg": 92.95604690555716,
+        "phase_valid_fraction": 0.9090909090909091
+      },
+      "mean_complex_relative_l2": 1.0131715536117554
+    },
+    {
+      "angle_case_deg": "60,0,90",
+      "frequency_hz": 479999989.27116394,
+      "voltage": {
+        "complex_relative_l2": 1.1247873306274414,
+        "magnitude_relative_l2": 0.5606584548950195,
+        "phase_rmse_deg": 68.82204475636983,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.44598907232284546,
+        "magnitude_relative_l2": 0.2747938632965088,
+        "phase_rmse_deg": 21.80698401972066,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 0.7853882014751434
+    },
+    {
+      "angle_case_deg": "60,0,90",
+      "frequency_hz": 779999971.3897705,
+      "voltage": {
+        "complex_relative_l2": 1.3152098655700684,
+        "magnitude_relative_l2": 0.4888474941253662,
+        "phase_rmse_deg": 84.36229606165794,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.45958778262138367,
+        "magnitude_relative_l2": 0.3667900264263153,
+        "phase_rmse_deg": 17.836316724983572,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 0.887398824095726
+    },
+    {
+      "angle_case_deg": "60,0,90",
+      "frequency_hz": 1080000042.9153442,
+      "voltage": {
+        "complex_relative_l2": 1.9433796405792236,
+        "magnitude_relative_l2": 0.962759792804718,
+        "phase_rmse_deg": 94.00105901837993,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.4894843101501465,
+        "magnitude_relative_l2": 0.3942457139492035,
+        "phase_rmse_deg": 18.48143321473315,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 1.216431975364685
+    },
+    {
+      "angle_case_deg": "60,0,90",
+      "frequency_hz": 1380000025.0339508,
+      "voltage": {
+        "complex_relative_l2": 2.5035622119903564,
+        "magnitude_relative_l2": 1.3515851497650146,
+        "phase_rmse_deg": 111.00509499488265,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.4204612374305725,
+        "magnitude_relative_l2": 0.33832427859306335,
+        "phase_rmse_deg": 16.843951710283246,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 1.4620117247104645
+    },
+    {
+      "angle_case_deg": "75,90,45",
+      "frequency_hz": 479999989.27116394,
+      "voltage": {
+        "complex_relative_l2": 0.7595344185829163,
+        "magnitude_relative_l2": 0.6368638873100281,
+        "phase_rmse_deg": 48.58560126459107,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.9676499366760254,
+        "magnitude_relative_l2": 0.8329043984413147,
+        "phase_rmse_deg": 83.98030407194663,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 0.8635921776294708
+    },
+    {
+      "angle_case_deg": "75,90,45",
+      "frequency_hz": 779999971.3897705,
+      "voltage": {
+        "complex_relative_l2": 0.8288393020629883,
+        "magnitude_relative_l2": 0.6741155385971069,
+        "phase_rmse_deg": 56.81305589349167,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.9916061758995056,
+        "magnitude_relative_l2": 0.8104063868522644,
+        "phase_rmse_deg": 88.65054153959123,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 0.910222738981247
+    },
+    {
+      "angle_case_deg": "75,90,45",
+      "frequency_hz": 1080000042.9153442,
+      "voltage": {
+        "complex_relative_l2": 0.8099003434181213,
+        "magnitude_relative_l2": 0.64441978931427,
+        "phase_rmse_deg": 54.5778081857133,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.9306704998016357,
+        "magnitude_relative_l2": 0.7761610746383667,
+        "phase_rmse_deg": 83.54171030458345,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 0.8702854216098785
+    },
+    {
+      "angle_case_deg": "75,90,45",
+      "frequency_hz": 1380000025.0339508,
+      "voltage": {
+        "complex_relative_l2": 0.8969928026199341,
+        "magnitude_relative_l2": 0.692516028881073,
+        "phase_rmse_deg": 60.56534325744324,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 1.0274525880813599,
+        "magnitude_relative_l2": 0.7721262574195862,
+        "phase_rmse_deg": 100.705675160502,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 0.962222695350647
+    },
+    {
+      "angle_case_deg": "30,0,135",
+      "frequency_hz": 479999989.27116394,
+      "voltage": {
+        "complex_relative_l2": 1.4857733249664307,
+        "magnitude_relative_l2": 0.5085607171058655,
+        "phase_rmse_deg": 141.10901715793045,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.4682367146015167,
+        "magnitude_relative_l2": 0.3729332387447357,
+        "phase_rmse_deg": 19.23548609910256,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 0.9770050197839737
+    },
+    {
+      "angle_case_deg": "30,0,135",
+      "frequency_hz": 779999971.3897705,
+      "voltage": {
+        "complex_relative_l2": 1.5535178184509277,
+        "magnitude_relative_l2": 0.6578786969184875,
+        "phase_rmse_deg": 121.05153828278436,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.528161883354187,
+        "magnitude_relative_l2": 0.24704936146736145,
+        "phase_rmse_deg": 29.254226139730704,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 1.0408398509025574
+    },
+    {
+      "angle_case_deg": "30,0,135",
+      "frequency_hz": 1080000042.9153442,
+      "voltage": {
+        "complex_relative_l2": 1.4259945154190063,
+        "magnitude_relative_l2": 0.5171234011650085,
+        "phase_rmse_deg": 117.36953356539223,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.568335235118866,
+        "magnitude_relative_l2": 0.41575634479522705,
+        "phase_rmse_deg": 24.577262643300934,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 0.9971648752689362
+    },
+    {
+      "angle_case_deg": "30,0,135",
+      "frequency_hz": 1380000025.0339508,
+      "voltage": {
+        "complex_relative_l2": 1.5711928606033325,
+        "magnitude_relative_l2": 0.5855769515037537,
+        "phase_rmse_deg": 103.9421944496584,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.5736214518547058,
+        "magnitude_relative_l2": 0.5021077990531921,
+        "phase_rmse_deg": 17.306017422729195,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 1.0724071562290192
+    },
+    {
+      "angle_case_deg": "60,90,45",
+      "frequency_hz": 479999989.27116394,
+      "voltage": {
+        "complex_relative_l2": 0.7480934858322144,
+        "magnitude_relative_l2": 0.6217440366744995,
+        "phase_rmse_deg": 48.222815766825846,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.9511911869049072,
+        "magnitude_relative_l2": 0.8104842901229858,
+        "phase_rmse_deg": 89.41448453787882,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 0.8496423363685608
+    },
+    {
+      "angle_case_deg": "60,90,45",
+      "frequency_hz": 779999971.3897705,
+      "voltage": {
+        "complex_relative_l2": 0.8232465982437134,
+        "magnitude_relative_l2": 0.6585550904273987,
+        "phase_rmse_deg": 57.79671241700023,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.9579973816871643,
+        "magnitude_relative_l2": 0.747205913066864,
+        "phase_rmse_deg": 91.7792394625098,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 0.8906219899654388
+    },
+    {
+      "angle_case_deg": "60,90,45",
+      "frequency_hz": 1080000042.9153442,
+      "voltage": {
+        "complex_relative_l2": 0.7989788055419922,
+        "magnitude_relative_l2": 0.617327868938446,
+        "phase_rmse_deg": 54.77486255836275,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.8894593715667725,
+        "magnitude_relative_l2": 0.6961020231246948,
+        "phase_rmse_deg": 89.23300641163158,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 0.8442190885543823
+    },
+    {
+      "angle_case_deg": "60,90,45",
+      "frequency_hz": 1380000025.0339508,
+      "voltage": {
+        "complex_relative_l2": 0.8973308205604553,
+        "magnitude_relative_l2": 0.6673694252967834,
+        "phase_rmse_deg": 62.44131618468977,
+        "phase_valid_fraction": 1.0
+      },
+      "current": {
+        "complex_relative_l2": 0.9885685443878174,
+        "magnitude_relative_l2": 0.6741548776626587,
+        "phase_rmse_deg": 102.41001226409529,
+        "phase_valid_fraction": 1.0
+      },
+      "mean_complex_relative_l2": 0.9429496824741364
+    }
+  ],
+  "residuals": {
+    "pde_residual_mse": 0.0026529936585575342,
+    "pde_row_rms_p95": 0.09741155803203583,
+    "pde_row_rms_max": 0.1561971753835678,
+    "boundary_residual_mse": 2.9843429729226045e-05,
+    "boundary_residual_rms": 0.005462914239615202,
+    "pde_derivative_method": "autodiff"
+  },
+  "inference_seconds_per_pass": 0.0007263833999999747,
+  "inference_seconds_per_profile": 3.0265974999998946e-05,
+  "seed": 2026,
+  "best_epoch": 1175,
+  "training_seconds": 5.718325208,
+  "epochs": 1200,
+  "training_batch_size": 512,
+  "pde_weight": 0.001,
+  "boundary_weight": 0.1,
+  "variant": "multiscale",
+  "mean_effective_pde_weight": 0.0010000000000000002
+}

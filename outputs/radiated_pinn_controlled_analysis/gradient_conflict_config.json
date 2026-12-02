@@ -1,0 +1,25 @@
+{
+  "test_set_accessed": false,
+  "heldout_angle_accessed": false,
+  "training_frequency_indices": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    10,
+    12,
+    14,
+    15,
+    17,
+    19,
+    20
+  ],
+  "random_batch_seed": "model seed + 100000",
+  "physics_loss_weights": {
+    "pde": 0.001,
+    "boundary": 0.1
+  },
+  "note": "Gradient norms and cosine similarities are evaluated across independent fixed-seed batches at validation-selected checkpoints; they are diagnostics, not optimizer updates."
+}

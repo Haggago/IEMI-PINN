@@ -1,0 +1,3602 @@
+{
+  "unseen_frequencies": {
+    "pinn": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.7157937660813332,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.9691013147433599,
+            "magnitude_relative_l2": 0.4688657770554225,
+            "phase_rmse_deg": 73.47531461116004
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.46248621741930646,
+            "magnitude_relative_l2": 0.33592825941741467,
+            "phase_rmse_deg": 30.120743069130643
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008887232281267643,
+          "pde_row_rms_p95": 0.2189931720495224,
+          "pde_row_rms_max": 0.3647012412548065,
+          "boundary_residual_mse": 1.9623696061898954e-05,
+          "boundary_residual_rms": 0.004429864231497049,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.427993417,
+        "peak_training_rss_bytes": 250249216,
+        "inference_seconds_per_pass": 0.000633891800000086
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.6617374572282037,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.8925134142239889,
+            "magnitude_relative_l2": 0.4347119660427173,
+            "phase_rmse_deg": 65.83837416108885
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.43096150023241836,
+            "magnitude_relative_l2": 0.296206063280503,
+            "phase_rmse_deg": 29.151130588494393
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008753974922001362,
+          "pde_row_rms_p95": 0.22006194293498993,
+          "pde_row_rms_max": 0.35944274067878723,
+          "boundary_residual_mse": 1.3069431588519365e-05,
+          "boundary_residual_rms": 0.0036151669919490814,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.298092667,
+        "peak_training_rss_bytes": 281575424,
+        "inference_seconds_per_pass": 0.0005333165999999778
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.6442723255604506,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.8395973183214664,
+            "magnitude_relative_l2": 0.4190351205567519,
+            "phase_rmse_deg": 65.5358729801552
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.44894733279943466,
+            "magnitude_relative_l2": 0.3126209210604429,
+            "phase_rmse_deg": 31.225706918375895
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008833806961774826,
+          "pde_row_rms_p95": 0.22155971825122833,
+          "pde_row_rms_max": 0.33683592081069946,
+          "boundary_residual_mse": 1.5578752936562523e-05,
+          "boundary_residual_rms": 0.003946993034332991,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.4274365,
+        "peak_training_rss_bytes": 277020672,
+        "inference_seconds_per_pass": 0.0005044083999999671
+      }
+    ],
+    "supervised": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.69389808177948,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.9632613025605679,
+            "magnitude_relative_l2": 0.46774408345421153,
+            "phase_rmse_deg": 70.74057588085668
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4245348609983921,
+            "magnitude_relative_l2": 0.30647540899614495,
+            "phase_rmse_deg": 28.164424812408253
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.010545664466917515,
+          "pde_row_rms_p95": 0.22961685061454773,
+          "pde_row_rms_max": 0.4282539188861847,
+          "boundary_residual_mse": 2.4628045139252208e-05,
+          "boundary_residual_rms": 0.004962665028870106,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 1.5111067500000006,
+        "peak_training_rss_bytes": 276889600,
+        "inference_seconds_per_pass": 0.0006834665999999601
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.6636596691484252,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.885368729631106,
+            "magnitude_relative_l2": 0.43843743825952214,
+            "phase_rmse_deg": 66.01588693563606
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4419506086657445,
+            "magnitude_relative_l2": 0.29527420550584793,
+            "phase_rmse_deg": 29.02973190897755
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.010504505597054958,
+          "pde_row_rms_p95": 0.24085383117198944,
+          "pde_row_rms_max": 0.42266497015953064,
+          "boundary_residual_mse": 1.7063146515283734e-05,
+          "boundary_residual_rms": 0.004130756016820669,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 1.6487461250000006,
+        "peak_training_rss_bytes": 275611648,
+        "inference_seconds_per_pass": 0.0005247499999999405
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.6418630480766296,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.8416732040544351,
+            "magnitude_relative_l2": 0.4554038532078266,
+            "phase_rmse_deg": 63.7817802251881
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4420528920988242,
+            "magnitude_relative_l2": 0.30678537612160045,
+            "phase_rmse_deg": 27.380623572717383
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.009843829087913036,
+          "pde_row_rms_p95": 0.23425768315792084,
+          "pde_row_rms_max": 0.3606332540512085,
+          "boundary_residual_mse": 2.1956433556624688e-05,
+          "boundary_residual_rms": 0.004685769323259592,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 1.5249493329999995,
+        "peak_training_rss_bytes": 275070976,
+        "inference_seconds_per_pass": 0.0005679750000000539
+      }
+    ],
+    "fourier_frequency": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.8873638641089201,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.1924164928495884,
+            "magnitude_relative_l2": 0.6252328579624494,
+            "phase_rmse_deg": 72.39217638239025
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5823112353682518,
+            "magnitude_relative_l2": 0.38704809732735157,
+            "phase_rmse_deg": 34.38456606732169
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.01047920435667038,
+          "pde_row_rms_p95": 0.21505488455295563,
+          "pde_row_rms_max": 0.3871605694293976,
+          "boundary_residual_mse": 2.2302550860331394e-05,
+          "boundary_residual_rms": 0.004722557496279478,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.1054400829999995,
+        "peak_training_rss_bytes": 271581184,
+        "inference_seconds_per_pass": 0.0005838415999999569
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.9538426784177622,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.1004655448098977,
+            "magnitude_relative_l2": 0.5610414097706476,
+            "phase_rmse_deg": 74.15501875197974
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.8072198120256265,
+            "magnitude_relative_l2": 0.48143356293439865,
+            "phase_rmse_deg": 51.2249911944113
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014768858440220356,
+          "pde_row_rms_p95": 0.26148295402526855,
+          "pde_row_rms_max": 0.4234555959701538,
+          "boundary_residual_mse": 3.8120433600852266e-05,
+          "boundary_residual_rms": 0.006174174603074789,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.0342072920000005,
+        "peak_training_rss_bytes": 261619712,
+        "inference_seconds_per_pass": 0.0006710583999998577
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.8933453274269899,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.0997500556210678,
+            "magnitude_relative_l2": 0.5538004090388616,
+            "phase_rmse_deg": 72.42522745434054
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.6869405992329121,
+            "magnitude_relative_l2": 0.45964938464264077,
+            "phase_rmse_deg": 43.27845303243273
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.015089507214725018,
+          "pde_row_rms_p95": 0.2689361572265625,
+          "pde_row_rms_max": 0.45341336727142334,
+          "boundary_residual_mse": 2.86917438643286e-05,
+          "boundary_residual_rms": 0.005356467328965664,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.059431791999999,
+        "peak_training_rss_bytes": 259244032,
+        "inference_seconds_per_pass": 0.0005737416000000551
+      }
+    ],
+    "fourier_spatial": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.788232813278834,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.0511477092901866,
+            "magnitude_relative_l2": 0.5128662635882696,
+            "phase_rmse_deg": 76.59412939264521
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5253179172674814,
+            "magnitude_relative_l2": 0.39881653152406216,
+            "phase_rmse_deg": 29.174404422517313
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.009330845437943935,
+          "pde_row_rms_p95": 0.2290770560503006,
+          "pde_row_rms_max": 0.3522019386291504,
+          "boundary_residual_mse": 2.1072904928587377e-05,
+          "boundary_residual_rms": 0.004590523429214954,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.055588583,
+        "peak_training_rss_bytes": 255328256,
+        "inference_seconds_per_pass": 0.0006186665999999619
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.7302728227029244,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.9620798490941525,
+            "magnitude_relative_l2": 0.4378682281821966,
+            "phase_rmse_deg": 73.81564059709136
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.49846579631169635,
+            "magnitude_relative_l2": 0.36173582325379056,
+            "phase_rmse_deg": 28.992059965036436
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.009896958246827126,
+          "pde_row_rms_p95": 0.23065021634101868,
+          "pde_row_rms_max": 0.4127429723739624,
+          "boundary_residual_mse": 1.9559489373932593e-05,
+          "boundary_residual_rms": 0.004422611091285944,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.027796374999999,
+        "peak_training_rss_bytes": 273235968,
+        "inference_seconds_per_pass": 0.0005524667999999622
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.7502635413159927,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.9822518254319826,
+            "magnitude_relative_l2": 0.4709335758040349,
+            "phase_rmse_deg": 71.78303905245856
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5182752572000027,
+            "magnitude_relative_l2": 0.3840454909950495,
+            "phase_rmse_deg": 31.100212117495545
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.009845924563705921,
+          "pde_row_rms_p95": 0.23170903325080872,
+          "pde_row_rms_max": 0.34624606370925903,
+          "boundary_residual_mse": 1.9517252439982258e-05,
+          "boundary_residual_rms": 0.004417833406478167,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.990346125,
+        "peak_training_rss_bytes": 264241152,
+        "inference_seconds_per_pass": 0.0005544500000000951
+      }
+    ],
+    "multiscale": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.8664032860348622,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.1530271011094253,
+            "magnitude_relative_l2": 0.5475061889737844,
+            "phase_rmse_deg": 81.48969423182609
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5797794709602991,
+            "magnitude_relative_l2": 0.4373012085755666,
+            "phase_rmse_deg": 34.632333562915335
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.009195582941174507,
+          "pde_row_rms_p95": 0.2170543670654297,
+          "pde_row_rms_max": 0.3508121967315674,
+          "boundary_residual_mse": 2.2150823497213423e-05,
+          "boundary_residual_rms": 0.004706466104835272,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.718325208,
+        "peak_training_rss_bytes": 271155200,
+        "inference_seconds_per_pass": 0.000823683399999986
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.9069889386494955,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.1968958675861359,
+            "magnitude_relative_l2": 0.6355621591210365,
+            "phase_rmse_deg": 77.31167954050817
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.617082009712855,
+            "magnitude_relative_l2": 0.44722874897221726,
+            "phase_rmse_deg": 40.305120533216886
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.010072853416204453,
+          "pde_row_rms_p95": 0.22059106826782227,
+          "pde_row_rms_max": 0.4728047251701355,
+          "boundary_residual_mse": 2.535830753913615e-05,
+          "boundary_residual_rms": 0.00503570307046175,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.771428791,
+        "peak_training_rss_bytes": 261046272,
+        "inference_seconds_per_pass": 0.0007054999999999368
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.8175649475306273,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.07609806706508,
+            "magnitude_relative_l2": 0.5251245629042387,
+            "phase_rmse_deg": 74.23263659482096
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5590318279961745,
+            "magnitude_relative_l2": 0.39877084580560523,
+            "phase_rmse_deg": 34.75436688084257
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.010138479992747307,
+          "pde_row_rms_p95": 0.21587508916854858,
+          "pde_row_rms_max": 0.3926304578781128,
+          "boundary_residual_mse": 2.2707916286890395e-05,
+          "boundary_residual_rms": 0.0047652823850512505,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.719011000000001,
+        "peak_training_rss_bytes": 263962624,
+        "inference_seconds_per_pass": 0.0005979665999999995
+      }
+    ],
+    "siren": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.6265221886957685,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.7739009695748488,
+            "magnitude_relative_l2": 0.4717678086211284,
+            "phase_rmse_deg": 48.569928541766835
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.47914340781668824,
+            "magnitude_relative_l2": 0.3076608342429002,
+            "phase_rmse_deg": 32.45789890687289
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.009631257504224777,
+          "pde_row_rms_p95": 0.22030970454216003,
+          "pde_row_rms_max": 0.3523074984550476,
+          "boundary_residual_mse": 6.861254951218143e-05,
+          "boundary_residual_rms": 0.008283269591629505,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 6.073659291999999,
+        "peak_training_rss_bytes": 271138816,
+        "inference_seconds_per_pass": 0.0005832834000001341
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.5923512938121954,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.7115098101397356,
+            "magnitude_relative_l2": 0.42278720438480377,
+            "phase_rmse_deg": 48.65565289423139
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4731927774846554,
+            "magnitude_relative_l2": 0.2970963443319003,
+            "phase_rmse_deg": 32.159048888937456
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.00933931302279234,
+          "pde_row_rms_p95": 0.22960516810417175,
+          "pde_row_rms_max": 0.34997543692588806,
+          "boundary_residual_mse": 3.979905159212649e-05,
+          "boundary_residual_rms": 0.006308648735284805,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.916316499999999,
+        "peak_training_rss_bytes": 267714560,
+        "inference_seconds_per_pass": 0.0004938000000000997
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.5650037961701552,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.6889276107152303,
+            "magnitude_relative_l2": 0.390233072762688,
+            "phase_rmse_deg": 50.589864140914074
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4410799816250801,
+            "magnitude_relative_l2": 0.26600430347025394,
+            "phase_rmse_deg": 32.494090193868
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.00915553793311119,
+          "pde_row_rms_p95": 0.2212662249803543,
+          "pde_row_rms_max": 0.3639347553253174,
+          "boundary_residual_mse": 2.492766361683607e-05,
+          "boundary_residual_rms": 0.004992761183530092,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.895723583,
+        "peak_training_rss_bytes": 267354112,
+        "inference_seconds_per_pass": 0.0004931916000000313
+      }
+    ],
+    "zscore": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.5317866380016009,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.6539799273014069,
+            "magnitude_relative_l2": 0.3688897844403982,
+            "phase_rmse_deg": 54.134277756831864
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4095933487017949,
+            "magnitude_relative_l2": 0.28727411354581517,
+            "phase_rmse_deg": 27.61914822153841
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008868456818163395,
+          "pde_row_rms_p95": 0.22552090883255005,
+          "pde_row_rms_max": 0.36036038398742676,
+          "boundary_residual_mse": 1.304186662309803e-05,
+          "boundary_residual_rms": 0.0036113525275141,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.346749166,
+        "peak_training_rss_bytes": 245530624,
+        "inference_seconds_per_pass": 0.0005659583999999996
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.5432190829887986,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.6979038529098034,
+            "magnitude_relative_l2": 0.3978932698567708,
+            "phase_rmse_deg": 52.84561024246091
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.38853431306779385,
+            "magnitude_relative_l2": 0.244381882250309,
+            "phase_rmse_deg": 28.51381364116844
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008861513808369637,
+          "pde_row_rms_p95": 0.2293393909931183,
+          "pde_row_rms_max": 0.37329551577568054,
+          "boundary_residual_mse": 1.404788054060191e-05,
+          "boundary_residual_rms": 0.0037480501923710108,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.338754000000001,
+        "peak_training_rss_bytes": 245530624,
+        "inference_seconds_per_pass": 0.0006024500000000544
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.5136251157770554,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.6266309022903442,
+            "magnitude_relative_l2": 0.34827832877635956,
+            "phase_rmse_deg": 49.93914824785335
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4006193292637666,
+            "magnitude_relative_l2": 0.25096611585468054,
+            "phase_rmse_deg": 28.352394624361718
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.009137109853327274,
+          "pde_row_rms_p95": 0.23447510600090027,
+          "pde_row_rms_max": 0.3497640788555145,
+          "boundary_residual_mse": 1.289736701437505e-05,
+          "boundary_residual_rms": 0.0035912904422730207,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.336283041,
+        "peak_training_rss_bytes": 269615104,
+        "inference_seconds_per_pass": 0.0007086499999999774
+      }
+    ],
+    "channel_standardized_loss": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.7408042072008053,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.0585402597983677,
+            "magnitude_relative_l2": 0.48533682028452557,
+            "phase_rmse_deg": 77.27574171756429
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4230681546032429,
+            "magnitude_relative_l2": 0.30852138064801693,
+            "phase_rmse_deg": 26.364208110141167
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.010508881881833076,
+          "pde_row_rms_p95": 0.23051147162914276,
+          "pde_row_rms_max": 0.37283816933631897,
+          "boundary_residual_mse": 2.7199426767765544e-05,
+          "boundary_residual_rms": 0.005215306766331196,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.60922625,
+        "peak_training_rss_bytes": 242860032,
+        "inference_seconds_per_pass": 0.0005092667999999634
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.7466411239778002,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.049869639178117,
+            "magnitude_relative_l2": 0.45551711569229764,
+            "phase_rmse_deg": 81.24537594618941
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4434126087774833,
+            "magnitude_relative_l2": 0.31734818033874035,
+            "phase_rmse_deg": 30.37193448163697
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.01029355637729168,
+          "pde_row_rms_p95": 0.23652344942092896,
+          "pde_row_rms_max": 0.37712588906288147,
+          "boundary_residual_mse": 2.4325707272510044e-05,
+          "boundary_residual_rms": 0.004932109732180834,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 6.1450165000000005,
+        "peak_training_rss_bytes": 241664000,
+        "inference_seconds_per_pass": 0.0005255333999999223
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.7151003809024891,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.9665523742636045,
+            "magnitude_relative_l2": 0.4390689631303151,
+            "phase_rmse_deg": 73.81578559631562
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.46364838754137355,
+            "magnitude_relative_l2": 0.3259285868455966,
+            "phase_rmse_deg": 29.927360492342505
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.010418814606964588,
+          "pde_row_rms_p95": 0.2430269718170166,
+          "pde_row_rms_max": 0.3484940230846405,
+          "boundary_residual_mse": 2.450884312565904e-05,
+          "boundary_residual_rms": 0.004950640723109245,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.505971499999999,
+        "peak_training_rss_bytes": 238338048,
+        "inference_seconds_per_pass": 0.0006036749999999813
+      }
+    ],
+    "pcgrad_pde": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.7157255547742049,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.9688825545211633,
+            "magnitude_relative_l2": 0.4690953940153122,
+            "phase_rmse_deg": 73.45306896962452
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4625685550272465,
+            "magnitude_relative_l2": 0.33564084333678085,
+            "phase_rmse_deg": 30.159151890876263
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008891579695045948,
+          "pde_row_rms_p95": 0.21909847855567932,
+          "pde_row_rms_max": 0.3648000657558441,
+          "boundary_residual_mse": 1.9645076463348232e-05,
+          "boundary_residual_rms": 0.004432276822626591,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.617720375,
+        "peak_training_rss_bytes": 280297472,
+        "inference_seconds_per_pass": 0.0006288666000001441
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.6616287771612406,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.8924638256430626,
+            "magnitude_relative_l2": 0.43485834759970504,
+            "phase_rmse_deg": 65.7426543959564
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.43079372867941856,
+            "magnitude_relative_l2": 0.29609939238677424,
+            "phase_rmse_deg": 29.124389793137464
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008756282739341259,
+          "pde_row_rms_p95": 0.2202097326517105,
+          "pde_row_rms_max": 0.35954105854034424,
+          "boundary_residual_mse": 1.3115655747242272e-05,
+          "boundary_residual_rms": 0.003621554234996438,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.4598717080000005,
+        "peak_training_rss_bytes": 273448960,
+        "inference_seconds_per_pass": 0.0005063333999999031
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.6440594779948393,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.8391773191591104,
+            "magnitude_relative_l2": 0.4189722916732232,
+            "phase_rmse_deg": 65.51451298648207
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4489416368305683,
+            "magnitude_relative_l2": 0.3127502041558425,
+            "phase_rmse_deg": 31.237763162756323
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008837705478072166,
+          "pde_row_rms_p95": 0.22150056064128876,
+          "pde_row_rms_max": 0.33668777346611023,
+          "boundary_residual_mse": 1.5571442418149672e-05,
+          "boundary_residual_rms": 0.0039460668340325356,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.4483559580000005,
+        "peak_training_rss_bytes": 241614848,
+        "inference_seconds_per_pass": 0.0005153334000000953
+      }
+    ],
+    "pcgrad_boundary": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.7092083524912596,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.9618258451422056,
+            "magnitude_relative_l2": 0.4705480250219504,
+            "phase_rmse_deg": 72.60754533811665
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4565908598403136,
+            "magnitude_relative_l2": 0.32852282499273616,
+            "phase_rmse_deg": 30.066220586046384
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008982756175100803,
+          "pde_row_rms_p95": 0.22112758457660675,
+          "pde_row_rms_max": 0.36615875363349915,
+          "boundary_residual_mse": 2.0322249838500284e-05,
+          "boundary_residual_rms": 0.00450802082195878,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.897157625,
+        "peak_training_rss_bytes": 238927872,
+        "inference_seconds_per_pass": 0.0006520333999999294
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.6560820518061519,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.8888182528316975,
+            "magnitude_relative_l2": 0.431978623693188,
+            "phase_rmse_deg": 66.2532321673126
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.42334585078060627,
+            "magnitude_relative_l2": 0.288691518517832,
+            "phase_rmse_deg": 29.256527130855158
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008702357299625874,
+          "pde_row_rms_p95": 0.22168371081352234,
+          "pde_row_rms_max": 0.3584126830101013,
+          "boundary_residual_mse": 1.2705328117590398e-05,
+          "boundary_residual_rms": 0.003564453450962901,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.838406999999999,
+        "peak_training_rss_bytes": 251674624,
+        "inference_seconds_per_pass": 0.0005257582000000483
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.6438981983810663,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.8386833220720291,
+            "magnitude_relative_l2": 0.40980262868106365,
+            "phase_rmse_deg": 65.7144834230203
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.44911307469010353,
+            "magnitude_relative_l2": 0.3106553430358569,
+            "phase_rmse_deg": 31.654784204512854
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008919875137507915,
+          "pde_row_rms_p95": 0.22177289426326752,
+          "pde_row_rms_max": 0.33667296171188354,
+          "boundary_residual_mse": 1.6168158254004084e-05,
+          "boundary_residual_rms": 0.004020964726805687,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.563231708999999,
+        "peak_training_rss_bytes": 251019264,
+        "inference_seconds_per_pass": 0.0005143999999999594
+      }
+    ],
+    "progressive_physics": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.713679917777578,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.9696449525654316,
+            "magnitude_relative_l2": 0.4706690013408661,
+            "phase_rmse_deg": 73.25249306527549
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.45771488298972446,
+            "magnitude_relative_l2": 0.3295532198001941,
+            "phase_rmse_deg": 29.702815924518116
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.009039748460054398,
+          "pde_row_rms_p95": 0.21783079206943512,
+          "pde_row_rms_max": 0.37477636337280273,
+          "boundary_residual_mse": 2.0554158254526556e-05,
+          "boundary_residual_rms": 0.004533669445663691,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.4970107079999995,
+        "peak_training_rss_bytes": 243843072,
+        "inference_seconds_per_pass": 0.0005734500000000864
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.6669607050716877,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.8932655528187752,
+            "magnitude_relative_l2": 0.4351254502932231,
+            "phase_rmse_deg": 65.81403492427711
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4406558573246002,
+            "magnitude_relative_l2": 0.3029575307543079,
+            "phase_rmse_deg": 29.780232561370024
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008975345641374588,
+          "pde_row_rms_p95": 0.22011607885360718,
+          "pde_row_rms_max": 0.3702998459339142,
+          "boundary_residual_mse": 1.3705761375604197e-05,
+          "boundary_residual_rms": 0.0037021292373538017,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.342900416,
+        "peak_training_rss_bytes": 278462464,
+        "inference_seconds_per_pass": 0.0005207999999999657
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.6503657903522253,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.841836458692948,
+            "magnitude_relative_l2": 0.41973473442097503,
+            "phase_rmse_deg": 65.23204169102851
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.45889512201150257,
+            "magnitude_relative_l2": 0.32085788808763027,
+            "phase_rmse_deg": 31.01114232414596
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.00896094273775816,
+          "pde_row_rms_p95": 0.2237074077129364,
+          "pde_row_rms_max": 0.340520977973938,
+          "boundary_residual_mse": 1.6291323845507577e-05,
+          "boundary_residual_rms": 0.004036250989884138,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.851887459,
+        "peak_training_rss_bytes": 270057472,
+        "inference_seconds_per_pass": 0.000555216600000108
+      }
+    ],
+    "adaptive_pde": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.7063173639277617,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.9675237648189068,
+            "magnitude_relative_l2": 0.4725709706544876,
+            "phase_rmse_deg": 73.01169559986035
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4451109630366166,
+            "magnitude_relative_l2": 0.3278488190844655,
+            "phase_rmse_deg": 28.03613539694031
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008992052637040615,
+          "pde_row_rms_p95": 0.21799780428409576,
+          "pde_row_rms_max": 0.387955904006958,
+          "boundary_residual_mse": 1.9729515770450234e-05,
+          "boundary_residual_rms": 0.004441792145371437,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.935204083,
+        "peak_training_rss_bytes": 267141120,
+        "inference_seconds_per_pass": 0.0008300249999999565
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.6686657580236594,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.8914586640894413,
+            "magnitude_relative_l2": 0.43624765053391457,
+            "phase_rmse_deg": 65.56604534081374
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.44587285195787746,
+            "magnitude_relative_l2": 0.2999134228254358,
+            "phase_rmse_deg": 29.829691704271273
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.009009990841150284,
+          "pde_row_rms_p95": 0.22421124577522278,
+          "pde_row_rms_max": 0.3735302984714508,
+          "boundary_residual_mse": 1.2741263162752148e-05,
+          "boundary_residual_rms": 0.003569490509107709,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.567896375,
+        "peak_training_rss_bytes": 256065536,
+        "inference_seconds_per_pass": 0.0005469334000000714
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.6496151760220528,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.8404594647387663,
+            "magnitude_relative_l2": 0.420959897339344,
+            "phase_rmse_deg": 65.52590190003625
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.45877088730533916,
+            "magnitude_relative_l2": 0.3116882164031267,
+            "phase_rmse_deg": 31.650644220528278
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008840830065310001,
+          "pde_row_rms_p95": 0.22491158545017242,
+          "pde_row_rms_max": 0.33859020471572876,
+          "boundary_residual_mse": 1.5650350178475492e-05,
+          "boundary_residual_rms": 0.003956052474677563,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.559003499999999,
+        "peak_training_rss_bytes": 301924352,
+        "inference_seconds_per_pass": 0.0006542333999998817
+      }
+    ],
+    "adaptive_collocation": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.7208407372236252,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.9731371800104777,
+            "magnitude_relative_l2": 0.4571225357552369,
+            "phase_rmse_deg": 74.20760893185913
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.46854429443677265,
+            "magnitude_relative_l2": 0.3451345643649499,
+            "phase_rmse_deg": 30.136667263867608
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008884505368769169,
+          "pde_row_rms_p95": 0.22531291842460632,
+          "pde_row_rms_max": 0.36545640230178833,
+          "boundary_residual_mse": 1.9547000192687847e-05,
+          "boundary_residual_rms": 0.00442119874060154,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 7.279431875,
+        "peak_training_rss_bytes": 257507328,
+        "inference_seconds_per_pass": 0.0005478583999998677
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.6670561575641235,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.8964213157693545,
+            "magnitude_relative_l2": 0.4292305422325929,
+            "phase_rmse_deg": 67.39828741271684
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.43769099935889244,
+            "magnitude_relative_l2": 0.2955451821908355,
+            "phase_rmse_deg": 29.565375087205513
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008597560226917267,
+          "pde_row_rms_p95": 0.21969681978225708,
+          "pde_row_rms_max": 0.3633175194263458,
+          "boundary_residual_mse": 1.3775511433777865e-05,
+          "boundary_residual_rms": 0.003711537690833211,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 7.867311959000001,
+        "peak_training_rss_bytes": 252493824,
+        "inference_seconds_per_pass": 0.0006539167999999762
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.6455109063535929,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.8458431735634804,
+            "magnitude_relative_l2": 0.43220724910497665,
+            "phase_rmse_deg": 65.53294638639147
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.44517863914370537,
+            "magnitude_relative_l2": 0.31599140043059987,
+            "phase_rmse_deg": 30.367020373972554
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008890126831829548,
+          "pde_row_rms_p95": 0.22464685142040253,
+          "pde_row_rms_max": 0.3448532223701477,
+          "boundary_residual_mse": 1.5946012354106642e-05,
+          "boundary_residual_rms": 0.0039932457730174065,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 7.747696374999999,
+        "peak_training_rss_bytes": 244318208,
+        "inference_seconds_per_pass": 0.0005113083999999546
+      }
+    ],
+    "existing_pretraining": [
+      {
+        "run_id": "historical_checkpoint",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.7721193619072437,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.0093408984442551,
+            "magnitude_relative_l2": 0.4680163003504276,
+            "phase_rmse_deg": 74.04357582023015
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5348978253702322,
+            "magnitude_relative_l2": 0.36740697485705215,
+            "phase_rmse_deg": 37.30294973023868
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.01210222952067852,
+          "pde_row_rms_p95": 0.24495859444141388,
+          "pde_row_rms_max": 0.4512822926044464,
+          "boundary_residual_mse": 2.4151384423021227e-05,
+          "boundary_residual_rms": 0.004914405755698681,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": null,
+        "peak_training_rss_bytes": null,
+        "inference_seconds_per_pass": 0.0005103833999999807
+      }
+    ],
+    "existing_physics_finetuned": [
+      {
+        "run_id": "historical_checkpoint",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.7153064527859291,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.9683815861741701,
+            "magnitude_relative_l2": 0.46754874289035797,
+            "phase_rmse_deg": 73.23973000303768
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4622313193976879,
+            "magnitude_relative_l2": 0.33475341585775215,
+            "phase_rmse_deg": 30.15953776099047
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008914491161704063,
+          "pde_row_rms_p95": 0.2210146188735962,
+          "pde_row_rms_max": 0.3670748770236969,
+          "boundary_residual_mse": 1.9571598386391997e-05,
+          "boundary_residual_rms": 0.004423980135470629,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": null,
+        "peak_training_rss_bytes": null,
+        "inference_seconds_per_pass": 0.0005230749999999062
+      }
+    ],
+    "interpolation_linear": [
+      {
+        "run_id": "deterministic",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.5865788414691624,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.7421274855120886,
+            "magnitude_relative_l2": 0.3479480016640608,
+            "phase_rmse_deg": 48.74430136099269
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.43103019742623605,
+            "magnitude_relative_l2": 0.31898080913770127,
+            "phase_rmse_deg": 23.197459151458535
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.008251219687011804,
+          "pde_row_rms_p95": 0.2243925754177406,
+          "pde_row_rms_max": 0.3532180166967325,
+          "boundary_residual_mse": 3.6670342266948856e-06,
+          "boundary_residual_rms": 0.0019149501890897542,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": null,
+        "peak_training_rss_bytes": null,
+        "inference_seconds_per_pass": 0.0
+      }
+    ],
+    "interpolation_cubic": [
+      {
+        "run_id": "deterministic",
+        "aggregate": {
+          "profile_count": 24,
+          "macro_mean_profile_relative_l2": 0.8491717812037042,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.0195361555656255,
+            "magnitude_relative_l2": 0.6780109249407357,
+            "phase_rmse_deg": 53.59152272254676
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.6788074068417833,
+            "magnitude_relative_l2": 0.54351839142251,
+            "phase_rmse_deg": 31.14808483838294
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.00876967319346821,
+          "pde_row_rms_p95": 0.2291342868070822,
+          "pde_row_rms_max": 0.3607398204847862,
+          "boundary_residual_mse": 7.72077763347631e-07,
+          "boundary_residual_rms": 0.0008786795566915342,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": null,
+        "peak_training_rss_bytes": null,
+        "inference_seconds_per_pass": 0.0
+      }
+    ]
+  },
+  "unseen_angle": {
+    "pinn": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8947497506936392,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3292189836502075,
+            "magnitude_relative_l2": 0.5723808123951867,
+            "phase_rmse_deg": 95.45987277549072
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.46028051773707074,
+            "magnitude_relative_l2": 0.37969607824370977,
+            "phase_rmse_deg": 18.099419331826205
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.018672270700335503,
+          "pde_row_rms_p95": 0.2659849226474762,
+          "pde_row_rms_max": 0.36980965733528137,
+          "boundary_residual_mse": 2.1831689082318917e-05,
+          "boundary_residual_rms": 0.004672439303249121,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.427993417,
+        "peak_training_rss_bytes": 250249216,
+        "inference_seconds_per_pass": 0.0004874584000001292
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8416116422130948,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.2684782260940188,
+            "magnitude_relative_l2": 0.5864259075550806,
+            "phase_rmse_deg": 94.96921540330848
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.41474505833217074,
+            "magnitude_relative_l2": 0.3328197264955157,
+            "phase_rmse_deg": 17.284287867034898
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.019151799380779266,
+          "pde_row_rms_p95": 0.27376681566238403,
+          "pde_row_rms_max": 0.3635360300540924,
+          "boundary_residual_mse": 2.6838199119083583e-05,
+          "boundary_residual_rms": 0.00518055958673358,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.298092667,
+        "peak_training_rss_bytes": 281575424,
+        "inference_seconds_per_pass": 0.0005098000000000269
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8010807101215635,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.189440789676848,
+            "magnitude_relative_l2": 0.5566137390477317,
+            "phase_rmse_deg": 91.28350921125684
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4127206305662791,
+            "magnitude_relative_l2": 0.3413409888744354,
+            "phase_rmse_deg": 16.334193592119362
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.016968386247754097,
+          "pde_row_rms_p95": 0.24089600145816803,
+          "pde_row_rms_max": 0.32101187109947205,
+          "boundary_residual_mse": 2.096586649713572e-05,
+          "boundary_residual_rms": 0.004578849766403437,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.4274365,
+        "peak_training_rss_bytes": 277020672,
+        "inference_seconds_per_pass": 0.0004990583999999743
+      }
+    ],
+    "supervised": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8940347376323882,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.362900401864733,
+            "magnitude_relative_l2": 0.5893360745339167,
+            "phase_rmse_deg": 97.455315793981
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4251690734000433,
+            "magnitude_relative_l2": 0.3265724657546906,
+            "phase_rmse_deg": 18.106317355345205
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.022534668445587158,
+          "pde_row_rms_p95": 0.28979241847991943,
+          "pde_row_rms_max": 0.4347086250782013,
+          "boundary_residual_mse": 2.444026540615596e-05,
+          "boundary_residual_rms": 0.004943709820508957,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 1.5111067500000006,
+        "peak_training_rss_bytes": 276889600,
+        "inference_seconds_per_pass": 0.00044846659999997485
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8607444961865743,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3062838997159685,
+            "magnitude_relative_l2": 0.6043382457324437,
+            "phase_rmse_deg": 96.3399210211145
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4152050926571801,
+            "magnitude_relative_l2": 0.32047809660434723,
+            "phase_rmse_deg": 17.957424963919124
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.02313063107430935,
+          "pde_row_rms_p95": 0.3055835962295532,
+          "pde_row_rms_max": 0.4239542782306671,
+          "boundary_residual_mse": 3.0300951038952917e-05,
+          "boundary_residual_rms": 0.0055046300403773785,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 1.6487461250000006,
+        "peak_training_rss_bytes": 275611648,
+        "inference_seconds_per_pass": 0.0006255000000001231
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.7866024903598285,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.1777674640927995,
+            "magnitude_relative_l2": 0.5746936485880897,
+            "phase_rmse_deg": 87.73341431106964
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.39543751662685755,
+            "magnitude_relative_l2": 0.3154804699477695,
+            "phase_rmse_deg": 17.05778265376977
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.018979672342538834,
+          "pde_row_rms_p95": 0.25902095437049866,
+          "pde_row_rms_max": 0.3744964301586151,
+          "boundary_residual_mse": 2.6047731807921082e-05,
+          "boundary_residual_rms": 0.0051036980003118515,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 1.5249493329999995,
+        "peak_training_rss_bytes": 275070976,
+        "inference_seconds_per_pass": 0.0004843084000000886
+      }
+    ],
+    "fourier_frequency": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 1.0417844646033787,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.5729455635661171,
+            "magnitude_relative_l2": 0.6770630407901037,
+            "phase_rmse_deg": 103.31474172353202
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5106233656406403,
+            "magnitude_relative_l2": 0.4118861215455191,
+            "phase_rmse_deg": 21.410650502923172
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.019193872809410095,
+          "pde_row_rms_p95": 0.26414600014686584,
+          "pde_row_rms_max": 0.36381295323371887,
+          "boundary_residual_mse": 3.088325684075244e-05,
+          "boundary_residual_rms": 0.005557270720601082,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.1054400829999995,
+        "peak_training_rss_bytes": 271581184,
+        "inference_seconds_per_pass": 0.0005149418000000239
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 1.065428377616973,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.5561753880409968,
+            "magnitude_relative_l2": 0.6101889354842049,
+            "phase_rmse_deg": 107.97397868364764
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5746813671929496,
+            "magnitude_relative_l2": 0.41378366521426607,
+            "phase_rmse_deg": 29.55830567370902
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.02443067356944084,
+          "pde_row_rms_p95": 0.29769614338874817,
+          "pde_row_rms_max": 0.510353147983551,
+          "boundary_residual_mse": 3.9965540054254234e-05,
+          "boundary_residual_rms": 0.0063218302093446255,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.0342072920000005,
+        "peak_training_rss_bytes": 261619712,
+        "inference_seconds_per_pass": 0.0005375499999999533
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 1.0454746995653426,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.5546485923585438,
+            "magnitude_relative_l2": 0.6539284771397,
+            "phase_rmse_deg": 102.67255579149526
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5363008067721412,
+            "magnitude_relative_l2": 0.4129045307636261,
+            "phase_rmse_deg": 23.652152468563333
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.023805219680070877,
+          "pde_row_rms_p95": 0.3017638623714447,
+          "pde_row_rms_max": 0.4144253432750702,
+          "boundary_residual_mse": 3.653711246442981e-05,
+          "boundary_residual_rms": 0.0060445936396718025,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.059431791999999,
+        "peak_training_rss_bytes": 259244032,
+        "inference_seconds_per_pass": 0.0006167918000000938
+      }
+    ],
+    "fourier_spatial": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 1.015485520164172,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.5214752498127164,
+            "magnitude_relative_l2": 0.5838415040856316,
+            "phase_rmse_deg": 105.7684221334384
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5094957905156272,
+            "magnitude_relative_l2": 0.41778626257465,
+            "phase_rmse_deg": 21.394013463093437
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.017336979508399963,
+          "pde_row_rms_p95": 0.24817927181720734,
+          "pde_row_rms_max": 0.3499161899089813,
+          "boundary_residual_mse": 1.6956639228737913e-05,
+          "boundary_residual_rms": 0.0041178441606462,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.055588583,
+        "peak_training_rss_bytes": 255328256,
+        "inference_seconds_per_pass": 0.0005226749999998504
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.9577708194653193,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.4307894025530135,
+            "magnitude_relative_l2": 0.5872537678196317,
+            "phase_rmse_deg": 102.38436002505534
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4847522363776252,
+            "magnitude_relative_l2": 0.3879333706129165,
+            "phase_rmse_deg": 20.86279574433102
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.0187970120459795,
+          "pde_row_rms_p95": 0.25633835792541504,
+          "pde_row_rms_max": 0.3711148202419281,
+          "boundary_residual_mse": 2.2713282305630855e-05,
+          "boundary_residual_rms": 0.0047658453695476055,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.027796374999999,
+        "peak_training_rss_bytes": 273235968,
+        "inference_seconds_per_pass": 0.0006189834000000615
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.964394340912501,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.4430266533579146,
+            "magnitude_relative_l2": 0.5777634197757358,
+            "phase_rmse_deg": 103.32601950421655
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4857620284670875,
+            "magnitude_relative_l2": 0.39415521990685237,
+            "phase_rmse_deg": 20.32235458690049
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.018559956923127174,
+          "pde_row_rms_p95": 0.2605529725551605,
+          "pde_row_rms_max": 0.3344992697238922,
+          "boundary_residual_mse": 2.1304949768818915e-05,
+          "boundary_residual_rms": 0.004615728743374348,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.990346125,
+        "peak_training_rss_bytes": 264241152,
+        "inference_seconds_per_pass": 0.0005375168000000486
+      }
+    ],
+    "multiscale": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 1.079800573842866,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.6245423072860354,
+            "magnitude_relative_l2": 0.6424219267708915,
+            "phase_rmse_deg": 106.28275521801368
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5350588403996968,
+            "magnitude_relative_l2": 0.42412622556799934,
+            "phase_rmse_deg": 23.313895643719587
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.018238600343465805,
+          "pde_row_rms_p95": 0.2611592411994934,
+          "pde_row_rms_max": 0.34560176730155945,
+          "boundary_residual_mse": 3.2472205930389464e-05,
+          "boundary_residual_rms": 0.005698438733816147,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.718325208,
+        "peak_training_rss_bytes": 271155200,
+        "inference_seconds_per_pass": 0.0006000334000001217
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 1.0800893193199521,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.5923087057613192,
+            "magnitude_relative_l2": 0.6558485740707034,
+            "phase_rmse_deg": 107.73473537085987
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5678699328785851,
+            "magnitude_relative_l2": 0.46590949524016606,
+            "phase_rmse_deg": 24.724495908597024
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.018708843737840652,
+          "pde_row_rms_p95": 0.2612411379814148,
+          "pde_row_rms_max": 0.4233241379261017,
+          "boundary_residual_mse": 2.652691000548657e-05,
+          "boundary_residual_rms": 0.005150428041815758,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.771428791,
+        "peak_training_rss_bytes": 261046272,
+        "inference_seconds_per_pass": 0.0005398500000000084
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.9798036941460201,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.4543364161536807,
+            "magnitude_relative_l2": 0.6046998387291318,
+            "phase_rmse_deg": 104.8524651439946
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5052709721383595,
+            "magnitude_relative_l2": 0.39719698258808683,
+            "phase_rmse_deg": 21.475513516343863
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.01875704899430275,
+          "pde_row_rms_p95": 0.26817747950553894,
+          "pde_row_rms_max": 0.3355296552181244,
+          "boundary_residual_mse": 2.3885510017862543e-05,
+          "boundary_residual_rms": 0.004887280520051718,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.719011000000001,
+        "peak_training_rss_bytes": 263962624,
+        "inference_seconds_per_pass": 0.0005525666000000484
+      }
+    ],
+    "siren": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8972385965642475,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.2951431416329884,
+            "magnitude_relative_l2": 0.6566461424032847,
+            "phase_rmse_deg": 89.9274824830949
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.49933405149550664,
+            "magnitude_relative_l2": 0.382463941971461,
+            "phase_rmse_deg": 24.150056183584336
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.021997645497322083,
+          "pde_row_rms_p95": 0.2677212059497833,
+          "pde_row_rms_max": 0.4074312746524811,
+          "boundary_residual_mse": 3.132246638415381e-05,
+          "boundary_residual_rms": 0.005596647970378399,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 6.073659291999999,
+        "peak_training_rss_bytes": 271138816,
+        "inference_seconds_per_pass": 0.0004966416000000251
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.9183098084869838,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.331500095980508,
+            "magnitude_relative_l2": 0.670143553188869,
+            "phase_rmse_deg": 89.63403771627785
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5051195209934598,
+            "magnitude_relative_l2": 0.3891289716675168,
+            "phase_rmse_deg": 26.959787443422574
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.019499091431498528,
+          "pde_row_rms_p95": 0.265062540769577,
+          "pde_row_rms_max": 0.43132293224334717,
+          "boundary_residual_mse": 2.3547410819446668e-05,
+          "boundary_residual_rms": 0.004852567333728075,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.916316499999999,
+        "peak_training_rss_bytes": 267714560,
+        "inference_seconds_per_pass": 0.0005606750000000105
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8640694930439904,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.2655972611336481,
+            "magnitude_relative_l2": 0.641910107362838,
+            "phase_rmse_deg": 88.0961778546554
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4625417249543326,
+            "magnitude_relative_l2": 0.35079634473437354,
+            "phase_rmse_deg": 22.663677815777767
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.02154999040067196,
+          "pde_row_rms_p95": 0.2693932056427002,
+          "pde_row_rms_max": 0.5386773943901062,
+          "boundary_residual_mse": 2.1203639334999025e-05,
+          "boundary_residual_rms": 0.004604740999639034,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.895723583,
+        "peak_training_rss_bytes": 267354112,
+        "inference_seconds_per_pass": 0.00045915000000000815
+      }
+    ],
+    "zscore": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.7037096946012407,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.0063056434903825,
+            "magnitude_relative_l2": 0.6365505882671901,
+            "phase_rmse_deg": 81.18718082363418
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4011137457120986,
+            "magnitude_relative_l2": 0.29746743894758676,
+            "phase_rmse_deg": 18.167771291252304
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.01898469775915146,
+          "pde_row_rms_p95": 0.2621777355670929,
+          "pde_row_rms_max": 0.435462087392807,
+          "boundary_residual_mse": 1.06762481664191e-05,
+          "boundary_residual_rms": 0.003267452819272876,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.346749166,
+        "peak_training_rss_bytes": 245530624,
+        "inference_seconds_per_pass": 0.0004588418000000871
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.7888787942273277,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.1726539589109874,
+            "magnitude_relative_l2": 0.6132069329420725,
+            "phase_rmse_deg": 97.50871925424224
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.40510362954366774,
+            "magnitude_relative_l2": 0.3066981832186381,
+            "phase_rmse_deg": 17.492535943992692
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.023041320964694023,
+          "pde_row_rms_p95": 0.30559849739074707,
+          "pde_row_rms_max": 0.39609643816947937,
+          "boundary_residual_mse": 2.5782846932997927e-05,
+          "boundary_residual_rms": 0.005077681038528681,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.338754000000001,
+        "peak_training_rss_bytes": 245530624,
+        "inference_seconds_per_pass": 0.00046490000000005695
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.6851306444122678,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.0103328426678975,
+            "magnitude_relative_l2": 0.6068827552454812,
+            "phase_rmse_deg": 84.82383064558414
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.359928446156638,
+            "magnitude_relative_l2": 0.23783784253256662,
+            "phase_rmse_deg": 17.097082139297946
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.02162191830575466,
+          "pde_row_rms_p95": 0.2792620360851288,
+          "pde_row_rms_max": 0.37610262632369995,
+          "boundary_residual_mse": 1.3459555702866055e-05,
+          "boundary_residual_rms": 0.0036687266547232866,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.336283041,
+        "peak_training_rss_bytes": 269615104,
+        "inference_seconds_per_pass": 0.00047364999999999213
+      }
+    ],
+    "channel_standardized_loss": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.9594940521887371,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.4947354169118972,
+            "magnitude_relative_l2": 0.5786561526003338,
+            "phase_rmse_deg": 104.71261799647989
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.42425268746557687,
+            "magnitude_relative_l2": 0.3393789558183579,
+            "phase_rmse_deg": 17.322726199873166
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.0221808273345232,
+          "pde_row_rms_p95": 0.29435738921165466,
+          "pde_row_rms_max": 0.40504229068756104,
+          "boundary_residual_mse": 2.859255619114265e-05,
+          "boundary_residual_rms": 0.00534720066934824,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.60922625,
+        "peak_training_rss_bytes": 242860032,
+        "inference_seconds_per_pass": 0.0004808500000001104
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.9701600848209291,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.5141610815411521,
+            "magnitude_relative_l2": 0.5755471757480076,
+            "phase_rmse_deg": 108.10679171205852
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.42615908810070585,
+            "magnitude_relative_l2": 0.3268351150410516,
+            "phase_rmse_deg": 18.695899528436037
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.021119676530361176,
+          "pde_row_rms_p95": 0.28361251950263977,
+          "pde_row_rms_max": 0.3760198950767517,
+          "boundary_residual_mse": 3.0488186894217506e-05,
+          "boundary_residual_rms": 0.0055216108448803425,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 6.1450165000000005,
+        "peak_training_rss_bytes": 241664000,
+        "inference_seconds_per_pass": 0.0004872834000000381
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.9297597841137931,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.4420281648635864,
+            "magnitude_relative_l2": 0.5496291390487126,
+            "phase_rmse_deg": 100.31773895473017
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.41749140336399987,
+            "magnitude_relative_l2": 0.33259914886383785,
+            "phase_rmse_deg": 17.9351517576916
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.02026800997555256,
+          "pde_row_rms_p95": 0.2756129801273346,
+          "pde_row_rms_max": 0.40832215547561646,
+          "boundary_residual_mse": 3.196627221768722e-05,
+          "boundary_residual_rms": 0.005653872154653072,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.505971499999999,
+        "peak_training_rss_bytes": 238338048,
+        "inference_seconds_per_pass": 0.0007509999999999906
+      }
+    ],
+    "pcgrad_pde": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.894121854078202,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3281594060716175,
+            "magnitude_relative_l2": 0.5729450597649529,
+            "phase_rmse_deg": 95.36152520687882
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.46008430208478657,
+            "magnitude_relative_l2": 0.37936373693602427,
+            "phase_rmse_deg": 18.11151299486947
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.018678147345781326,
+          "pde_row_rms_p95": 0.2660757303237915,
+          "pde_row_rms_max": 0.369946151971817,
+          "boundary_residual_mse": 2.18145978578832e-05,
+          "boundary_residual_rms": 0.004670610185712576,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.617720375,
+        "peak_training_rss_bytes": 280297472,
+        "inference_seconds_per_pass": 0.00047405000000004803
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.841460386912028,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.2684642473856609,
+            "magnitude_relative_l2": 0.5863326873098101,
+            "phase_rmse_deg": 94.9718538078107
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4144565264383952,
+            "magnitude_relative_l2": 0.3326806326707204,
+            "phase_rmse_deg": 17.265472647354127
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.019157717004418373,
+          "pde_row_rms_p95": 0.27368462085723877,
+          "pde_row_rms_max": 0.3635450303554535,
+          "boundary_residual_mse": 2.6863448510994203e-05,
+          "boundary_residual_rms": 0.005182995926588774,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.4598717080000005,
+        "peak_training_rss_bytes": 273448960,
+        "inference_seconds_per_pass": 0.000631533399999995
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8007009086154756,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.1889585171427046,
+            "magnitude_relative_l2": 0.5566413601239523,
+            "phase_rmse_deg": 91.3379142699728
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.41244330008824664,
+            "magnitude_relative_l2": 0.34116088989235105,
+            "phase_rmse_deg": 16.31647730108899
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.01697324961423874,
+          "pde_row_rms_p95": 0.24113303422927856,
+          "pde_row_rms_max": 0.32137033343315125,
+          "boundary_residual_mse": 2.0973795471945778e-05,
+          "boundary_residual_rms": 0.004579715430736542,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.4483559580000005,
+        "peak_training_rss_bytes": 241614848,
+        "inference_seconds_per_pass": 0.000498424999999969
+      }
+    ],
+    "pcgrad_boundary": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8890980765933082,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3229527331533886,
+            "magnitude_relative_l2": 0.5776430141358149,
+            "phase_rmse_deg": 94.26481262762783
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4552434200332278,
+            "magnitude_relative_l2": 0.372315342937197,
+            "phase_rmse_deg": 18.233889880459525
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.018943721428513527,
+          "pde_row_rms_p95": 0.2666885256767273,
+          "pde_row_rms_max": 0.3759599030017853,
+          "boundary_residual_mse": 2.194447733927518e-05,
+          "boundary_residual_rms": 0.004684493411332369,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.897157625,
+        "peak_training_rss_bytes": 238927872,
+        "inference_seconds_per_pass": 0.0007134499999999378
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8304638734885624,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.250277510711125,
+            "magnitude_relative_l2": 0.6054624375842866,
+            "phase_rmse_deg": 93.62543227710444
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.41065023626599995,
+            "magnitude_relative_l2": 0.3310425650505793,
+            "phase_rmse_deg": 16.99795129434943
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.019023925065994263,
+          "pde_row_rms_p95": 0.27163591980934143,
+          "pde_row_rms_max": 0.3649633228778839,
+          "boundary_residual_mse": 2.6558287572697736e-05,
+          "boundary_residual_rms": 0.00515347346663475,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.838406999999999,
+        "peak_training_rss_bytes": 251674624,
+        "inference_seconds_per_pass": 0.0004765583999999379
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8054809584504082,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.2006541944685436,
+            "magnitude_relative_l2": 0.5649663564704713,
+            "phase_rmse_deg": 92.06329206872388
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.41030772243227276,
+            "magnitude_relative_l2": 0.3391001352242061,
+            "phase_rmse_deg": 16.21301022110294
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.01718289591372013,
+          "pde_row_rms_p95": 0.2431638538837433,
+          "pde_row_rms_max": 0.32695087790489197,
+          "boundary_residual_mse": 2.115128700097557e-05,
+          "boundary_residual_rms": 0.00459905294701457,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.563231708999999,
+        "peak_training_rss_bytes": 251019264,
+        "inference_seconds_per_pass": 0.0005324999999999136
+      }
+    ],
+    "progressive_physics": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8912665141480309,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.326523448739733,
+            "magnitude_relative_l2": 0.5737585098970504,
+            "phase_rmse_deg": 95.17469058608678
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4560095795563289,
+            "magnitude_relative_l2": 0.37404672020957586,
+            "phase_rmse_deg": 17.982461164617416
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.019064975902438164,
+          "pde_row_rms_p95": 0.2679285705089569,
+          "pde_row_rms_max": 0.3781825006008148,
+          "boundary_residual_mse": 2.1966336134937592e-05,
+          "boundary_residual_rms": 0.004686825908720493,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.4970107079999995,
+        "peak_training_rss_bytes": 243843072,
+        "inference_seconds_per_pass": 0.0004782249999999877
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8439046066431772,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.2724969784418743,
+            "magnitude_relative_l2": 0.5889318315755754,
+            "phase_rmse_deg": 95.0623204764853
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.41531223484448027,
+            "magnitude_relative_l2": 0.33228096933591933,
+            "phase_rmse_deg": 17.426555340869054
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.01953267492353916,
+          "pde_row_rms_p95": 0.27513885498046875,
+          "pde_row_rms_max": 0.3686944842338562,
+          "boundary_residual_mse": 2.725286321947351e-05,
+          "boundary_residual_rms": 0.005220427643507719,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.342900416,
+        "peak_training_rss_bytes": 278462464,
+        "inference_seconds_per_pass": 0.0004948082000000298
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8061614696468625,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.195989279519944,
+            "magnitude_relative_l2": 0.5568778883843195,
+            "phase_rmse_deg": 91.19977792222166
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4163336597737812,
+            "magnitude_relative_l2": 0.3439199264560427,
+            "phase_rmse_deg": 16.656244126265857
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.0170386154204607,
+          "pde_row_rms_p95": 0.24433094263076782,
+          "pde_row_rms_max": 0.3283025324344635,
+          "boundary_residual_mse": 2.1423769794637337e-05,
+          "boundary_residual_rms": 0.004628581926226616,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.851887459,
+        "peak_training_rss_bytes": 270057472,
+        "inference_seconds_per_pass": 0.0005081166000000081
+      }
+    ],
+    "adaptive_pde": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.896070176646823,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3331643484887623,
+            "magnitude_relative_l2": 0.5758803430057707,
+            "phase_rmse_deg": 95.0373278385709
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4589760048048837,
+            "magnitude_relative_l2": 0.38114472372191294,
+            "phase_rmse_deg": 18.194131430612657
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.018512681126594543,
+          "pde_row_rms_p95": 0.2582019567489624,
+          "pde_row_rms_max": 0.3846634030342102,
+          "boundary_residual_mse": 2.205497912655119e-05,
+          "boundary_residual_rms": 0.004696272779256105,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.935204083,
+        "peak_training_rss_bytes": 267141120,
+        "inference_seconds_per_pass": 0.0005052415999999837
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8435342695031848,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.268880287806193,
+            "magnitude_relative_l2": 0.5910163323084513,
+            "phase_rmse_deg": 94.76742787218775
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.41818825120017644,
+            "magnitude_relative_l2": 0.3373256857906069,
+            "phase_rmse_deg": 17.35121985859167
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.01952023059129715,
+          "pde_row_rms_p95": 0.2750914692878723,
+          "pde_row_rms_max": 0.3668469488620758,
+          "boundary_residual_mse": 2.727330502239056e-05,
+          "boundary_residual_rms": 0.0052223848178982735,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.567896375,
+        "peak_training_rss_bytes": 256065536,
+        "inference_seconds_per_pass": 0.0004820417999999549
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8044555478152775,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.1893783382007055,
+            "magnitude_relative_l2": 0.5585932206539881,
+            "phase_rmse_deg": 91.13185136567878
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4195327574298495,
+            "magnitude_relative_l2": 0.3454629069282895,
+            "phase_rmse_deg": 16.827931460929094
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.016942739486694336,
+          "pde_row_rms_p95": 0.24269989132881165,
+          "pde_row_rms_max": 0.31496939063072205,
+          "boundary_residual_mse": 2.0764549844898283e-05,
+          "boundary_residual_rms": 0.00455681374296546,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.559003499999999,
+        "peak_training_rss_bytes": 301924352,
+        "inference_seconds_per_pass": 0.0006594166000001067
+      }
+    ],
+    "adaptive_collocation": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8928820767572948,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.329509042558216,
+            "magnitude_relative_l2": 0.5542615680467515,
+            "phase_rmse_deg": 97.78560130019267
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.45625511095637367,
+            "magnitude_relative_l2": 0.37587952329998925,
+            "phase_rmse_deg": 18.28061487932448
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.018240008503198624,
+          "pde_row_rms_p95": 0.2617308795452118,
+          "pde_row_rms_max": 0.3463566303253174,
+          "boundary_residual_mse": 2.1897638362133875e-05,
+          "boundary_residual_rms": 0.004679491277784109,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 7.279431875,
+        "peak_training_rss_bytes": 257507328,
+        "inference_seconds_per_pass": 0.0004995332000000019
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8425622539860862,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.2645497549147833,
+            "magnitude_relative_l2": 0.5815999734969366,
+            "phase_rmse_deg": 95.72986185958021
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.420574753057389,
+            "magnitude_relative_l2": 0.3358685785815829,
+            "phase_rmse_deg": 17.425634363040075
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.018613306805491447,
+          "pde_row_rms_p95": 0.2633454203605652,
+          "pde_row_rms_max": 0.36552950739860535,
+          "boundary_residual_mse": 2.589917494333349e-05,
+          "boundary_residual_rms": 0.005089123267680407,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 7.867311959000001,
+        "peak_training_rss_bytes": 252493824,
+        "inference_seconds_per_pass": 0.0005655916000000261
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.7881435184251695,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.1736540964671545,
+            "magnitude_relative_l2": 0.5621944736866724,
+            "phase_rmse_deg": 90.35661221024529
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.40263294038318453,
+            "magnitude_relative_l2": 0.3286366349174863,
+            "phase_rmse_deg": 16.25296760020938
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.017159385606646538,
+          "pde_row_rms_p95": 0.2466287910938263,
+          "pde_row_rms_max": 0.31813526153564453,
+          "boundary_residual_mse": 2.1444338926812634e-05,
+          "boundary_residual_rms": 0.004630803130567074,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 7.747696374999999,
+        "peak_training_rss_bytes": 244318208,
+        "inference_seconds_per_pass": 0.000645875000000018
+      }
+    ],
+    "existing_pretraining": [
+      {
+        "run_id": "historical_checkpoint",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.9314010228429522,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.40771480401357,
+            "magnitude_relative_l2": 0.5671382404509044,
+            "phase_rmse_deg": 103.49139090603603
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4550872416723342,
+            "magnitude_relative_l2": 0.3472615409465063,
+            "phase_rmse_deg": 19.302938364057002
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.0247807577252388,
+          "pde_row_rms_p95": 0.30765312910079956,
+          "pde_row_rms_max": 0.47150668501853943,
+          "boundary_residual_mse": 2.483783282514196e-05,
+          "boundary_residual_rms": 0.0049837566912174225,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": null,
+        "peak_training_rss_bytes": null,
+        "inference_seconds_per_pass": 0.0005637417999999172
+      }
+    ],
+    "existing_physics_finetuned": [
+      {
+        "run_id": "historical_checkpoint",
+        "aggregate": {
+          "profile_count": 21,
+          "macro_mean_profile_relative_l2": 0.8937059215136937,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.327831010023753,
+            "magnitude_relative_l2": 0.5698880198455992,
+            "phase_rmse_deg": 95.45671234938764
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4595808330036345,
+            "magnitude_relative_l2": 0.3785760672319503,
+            "phase_rmse_deg": 18.23631732155937
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.018746215850114822,
+          "pde_row_rms_p95": 0.2668263018131256,
+          "pde_row_rms_max": 0.37202632427215576,
+          "boundary_residual_mse": 2.1759946321253665e-05,
+          "boundary_residual_rms": 0.004664755892008543,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": null,
+        "peak_training_rss_bytes": null,
+        "inference_seconds_per_pass": 0.0007307499999999578
+      }
+    ]
+  },
+  "unseen_frequency_angle": {
+    "pinn": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8659215793013573,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3310123682022095,
+            "magnitude_relative_l2": 0.5060753151774406,
+            "phase_rmse_deg": 92.05333324635514
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.40083079040050507,
+            "magnitude_relative_l2": 0.34351877123117447,
+            "phase_rmse_deg": 13.896152521471226
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014003670774400234,
+          "pde_row_rms_p95": 0.21480174362659454,
+          "pde_row_rms_max": 0.27753838896751404,
+          "boundary_residual_mse": 1.9734616216737777e-05,
+          "boundary_residual_rms": 0.0044423658400774,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.427993417,
+        "peak_training_rss_bytes": 250249216,
+        "inference_seconds_per_pass": 0.00021742499999994892
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8460500426590443,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3130851984024048,
+            "magnitude_relative_l2": 0.505287416279316,
+            "phase_rmse_deg": 94.31252588981627
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.37901488691568375,
+            "magnitude_relative_l2": 0.30552949756383896,
+            "phase_rmse_deg": 15.10668818569204
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014895114116370678,
+          "pde_row_rms_p95": 0.21739676594734192,
+          "pde_row_rms_max": 0.28430426120758057,
+          "boundary_residual_mse": 2.277567909914069e-05,
+          "boundary_residual_rms": 0.004772386979311705,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.298092667,
+        "peak_training_rss_bytes": 281575424,
+        "inference_seconds_per_pass": 0.00023499999999998522
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8049383834004402,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.2379165887832642,
+            "magnitude_relative_l2": 0.47708039730787277,
+            "phase_rmse_deg": 91.46245699635192
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.37196017801761627,
+            "magnitude_relative_l2": 0.31092730537056923,
+            "phase_rmse_deg": 13.832838268690796
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014234049245715141,
+          "pde_row_rms_p95": 0.2139568328857422,
+          "pde_row_rms_max": 0.2648526132106781,
+          "boundary_residual_mse": 2.185027551604435e-05,
+          "boundary_residual_rms": 0.004674427676945925,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.4274365,
+        "peak_training_rss_bytes": 277020672,
+        "inference_seconds_per_pass": 0.00023187500000005913
+      }
+    ],
+    "supervised": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8522479422390461,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3590408116579056,
+            "magnitude_relative_l2": 0.5135852620005608,
+            "phase_rmse_deg": 93.38701305916474
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.3454550728201866,
+            "magnitude_relative_l2": 0.2765827439725399,
+            "phase_rmse_deg": 13.470077743804723
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.016482556238770485,
+          "pde_row_rms_p95": 0.23854906857013702,
+          "pde_row_rms_max": 0.3019807040691376,
+          "boundary_residual_mse": 2.0475941710174084e-05,
+          "boundary_residual_rms": 0.0045250351540744305,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 1.5111067500000006,
+        "peak_training_rss_bytes": 276889600,
+        "inference_seconds_per_pass": 0.000243575000000007
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.869846772402525,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3480623066425323,
+            "magnitude_relative_l2": 0.520734429359436,
+            "phase_rmse_deg": 95.40313976063264
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.39163123816251755,
+            "magnitude_relative_l2": 0.30799098312854767,
+            "phase_rmse_deg": 16.186276210197306
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.018047668039798737,
+          "pde_row_rms_p95": 0.25317010283470154,
+          "pde_row_rms_max": 0.34297478199005127,
+          "boundary_residual_mse": 2.587846392998472e-05,
+          "boundary_residual_rms": 0.0050870878621935844,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 1.6487461250000006,
+        "peak_training_rss_bytes": 275611648,
+        "inference_seconds_per_pass": 0.00026665819999998063
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.7820313926786184,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.2105930149555206,
+            "magnitude_relative_l2": 0.5056812316179276,
+            "phase_rmse_deg": 90.45034931985566
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.35346977040171623,
+            "magnitude_relative_l2": 0.2825404740869999,
+            "phase_rmse_deg": 14.21699649558605
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.016267523169517517,
+          "pde_row_rms_p95": 0.23187430202960968,
+          "pde_row_rms_max": 0.2988831698894501,
+          "boundary_residual_mse": 2.6518848244450055e-05,
+          "boundary_residual_rms": 0.0051496452651917934,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 1.5249493329999995,
+        "peak_training_rss_bytes": 275070976,
+        "inference_seconds_per_pass": 0.00031940839999986534
+      }
+    ],
+    "fourier_frequency": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 1.0874100476503372,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.7312043607234955,
+            "magnitude_relative_l2": 0.7290965542197227,
+            "phase_rmse_deg": 102.95703186943786
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.44361573457717896,
+            "magnitude_relative_l2": 0.37228644639253616,
+            "phase_rmse_deg": 16.563009808021345
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014262814074754715,
+          "pde_row_rms_p95": 0.22529296576976776,
+          "pde_row_rms_max": 0.26978394389152527,
+          "boundary_residual_mse": 2.6357000024290755e-05,
+          "boundary_residual_rms": 0.0051339068450033665,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.1054400829999995,
+        "peak_training_rss_bytes": 271581184,
+        "inference_seconds_per_pass": 0.00025333340000006644
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 1.041931852698326,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.5543473958969116,
+            "magnitude_relative_l2": 0.5976733416318893,
+            "phase_rmse_deg": 102.33082305085816
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5295163094997406,
+            "magnitude_relative_l2": 0.3679497241973877,
+            "phase_rmse_deg": 30.905482855076052
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.020308921113610268,
+          "pde_row_rms_p95": 0.2623538672924042,
+          "pde_row_rms_max": 0.34639987349510193,
+          "boundary_residual_mse": 4.7162848204607144e-05,
+          "boundary_residual_rms": 0.006867521442472935,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.0342072920000005,
+        "peak_training_rss_bytes": 261619712,
+        "inference_seconds_per_pass": 0.000254508399999942
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 1.139224898070097,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.7456037104129791,
+            "magnitude_relative_l2": 0.7512365728616714,
+            "phase_rmse_deg": 99.3581232334881
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5328460857272148,
+            "magnitude_relative_l2": 0.4203311875462532,
+            "phase_rmse_deg": 22.886466603180615
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.020060677081346512,
+          "pde_row_rms_p95": 0.2791832685470581,
+          "pde_row_rms_max": 0.3492376506328583,
+          "boundary_residual_mse": 3.7605877878377214e-05,
+          "boundary_residual_rms": 0.0061323633417487144,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.059431791999999,
+        "peak_training_rss_bytes": 259244032,
+        "inference_seconds_per_pass": 0.0002469166000000911
+      }
+    ],
+    "fourier_spatial": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 1.018227931112051,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.5764010548591614,
+            "magnitude_relative_l2": 0.5830366313457489,
+            "phase_rmse_deg": 102.67508336804701
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.46005480736494064,
+            "magnitude_relative_l2": 0.3868158161640167,
+            "phase_rmse_deg": 17.402772601851126
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.012841030955314636,
+          "pde_row_rms_p95": 0.20200122892856598,
+          "pde_row_rms_max": 0.27699652314186096,
+          "boundary_residual_mse": 1.841613629949279e-05,
+          "boundary_residual_rms": 0.004291402641683817,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.055588583,
+        "peak_training_rss_bytes": 255328256,
+        "inference_seconds_per_pass": 0.00024386659999997562
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.9685874916613102,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.4792583882808685,
+            "magnitude_relative_l2": 0.5331894308328629,
+            "phase_rmse_deg": 100.12869151527059
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.45791659504175186,
+            "magnitude_relative_l2": 0.3690144270658493,
+            "phase_rmse_deg": 18.894067140608424
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.015510495752096176,
+          "pde_row_rms_p95": 0.23910978436470032,
+          "pde_row_rms_max": 0.31177642941474915,
+          "boundary_residual_mse": 2.3553919163532555e-05,
+          "boundary_residual_rms": 0.004853237885981798,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.027796374999999,
+        "peak_training_rss_bytes": 273235968,
+        "inference_seconds_per_pass": 0.0002771250000000336
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 1.0027586407959461,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.5638090074062347,
+            "magnitude_relative_l2": 0.5536683052778244,
+            "phase_rmse_deg": 104.46145958130862
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4417082741856575,
+            "magnitude_relative_l2": 0.3600851222872734,
+            "phase_rmse_deg": 17.50805271083088
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014424499124288559,
+          "pde_row_rms_p95": 0.2257288694381714,
+          "pde_row_rms_max": 0.27767324447631836,
+          "boundary_residual_mse": 2.4206776288338006e-05,
+          "boundary_residual_rms": 0.004920038394629955,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.990346125,
+        "peak_training_rss_bytes": 264241152,
+        "inference_seconds_per_pass": 0.0002522665999999063
+      }
+    ],
+    "multiscale": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 1.1177052408456802,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.7630851566791534,
+            "magnitude_relative_l2": 0.7262520492076874,
+            "phase_rmse_deg": 101.90850050164522
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.47232532501220703,
+            "magnitude_relative_l2": 0.3726752884685993,
+            "phase_rmse_deg": 18.990488921121496
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014085855334997177,
+          "pde_row_rms_p95": 0.22215288877487183,
+          "pde_row_rms_max": 0.28380587697029114,
+          "boundary_residual_mse": 3.524598650983535e-05,
+          "boundary_residual_rms": 0.005936833098530769,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.718325208,
+        "peak_training_rss_bytes": 271155200,
+        "inference_seconds_per_pass": 0.00029743339999992456
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 1.1452898047864437,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.7524775266647339,
+            "magnitude_relative_l2": 0.7431794926524162,
+            "phase_rmse_deg": 104.96350068341934
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.5381020829081535,
+            "magnitude_relative_l2": 0.4414834901690483,
+            "phase_rmse_deg": 23.8511179118802
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.01478197518736124,
+          "pde_row_rms_p95": 0.22275973856449127,
+          "pde_row_rms_max": 0.2948041558265686,
+          "boundary_residual_mse": 3.636795736383647e-05,
+          "boundary_residual_rms": 0.006030585151165724,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.771428791,
+        "peak_training_rss_bytes": 261046272,
+        "inference_seconds_per_pass": 0.0002728166000000698
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 1.004282969981432,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.5297770500183105,
+            "magnitude_relative_l2": 0.6068850159645081,
+            "phase_rmse_deg": 104.89795818814392
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4787888899445534,
+            "magnitude_relative_l2": 0.3634755536913872,
+            "phase_rmse_deg": 19.879321928382765
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014480100944638252,
+          "pde_row_rms_p95": 0.22348131239414215,
+          "pde_row_rms_max": 0.30708077549934387,
+          "boundary_residual_mse": 2.221068280050531e-05,
+          "boundary_residual_rms": 0.0047128209844231606,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.719011000000001,
+        "peak_training_rss_bytes": 263962624,
+        "inference_seconds_per_pass": 0.0002690834000000919
+      }
+    ],
+    "siren": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.9296732135117054,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3825477063655853,
+            "magnitude_relative_l2": 0.600291296839714,
+            "phase_rmse_deg": 86.44610652270609
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.47679872065782547,
+            "magnitude_relative_l2": 0.38190706074237823,
+            "phase_rmse_deg": 22.003270422975312
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.017971642315387726,
+          "pde_row_rms_p95": 0.22722463309764862,
+          "pde_row_rms_max": 0.4074312746524811,
+          "boundary_residual_mse": 3.137550811516121e-05,
+          "boundary_residual_rms": 0.005601384676992893,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 6.073659291999999,
+        "peak_training_rss_bytes": 271138816,
+        "inference_seconds_per_pass": 0.00023227499999993738
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.9263591654598713,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.38654425740242,
+            "magnitude_relative_l2": 0.6410678774118423,
+            "phase_rmse_deg": 84.33305260672653
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.46617407351732254,
+            "magnitude_relative_l2": 0.3569208160042763,
+            "phase_rmse_deg": 25.28538762814388
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.0167752206325531,
+          "pde_row_rms_p95": 0.22413071990013123,
+          "pde_row_rms_max": 0.3155718743801117,
+          "boundary_residual_mse": 3.168058901792392e-05,
+          "boundary_residual_rms": 0.005628551356494427,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.916316499999999,
+        "peak_training_rss_bytes": 267714560,
+        "inference_seconds_per_pass": 0.00022751679999988283
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.852042481303215,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.2902790904045105,
+            "magnitude_relative_l2": 0.5924838110804558,
+            "phase_rmse_deg": 83.41442802185296
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.41380587220191956,
+            "magnitude_relative_l2": 0.30129557847976685,
+            "phase_rmse_deg": 20.311233209416756
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.018482761457562447,
+          "pde_row_rms_p95": 0.25738197565078735,
+          "pde_row_rms_max": 0.367950439453125,
+          "boundary_residual_mse": 2.710223816393409e-05,
+          "boundary_residual_rms": 0.005205980967730284,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.895723583,
+        "peak_training_rss_bytes": 267354112,
+        "inference_seconds_per_pass": 0.00022372500000003014
+      }
+    ],
+    "zscore": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.6605479456484318,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.9756286293268204,
+            "magnitude_relative_l2": 0.5637838989496231,
+            "phase_rmse_deg": 75.46942391324718
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.3454672619700432,
+            "magnitude_relative_l2": 0.258183266967535,
+            "phase_rmse_deg": 15.107735339069166
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014052481390535831,
+          "pde_row_rms_p95": 0.20913846790790558,
+          "pde_row_rms_max": 0.28998592495918274,
+          "boundary_residual_mse": 9.84769212664105e-06,
+          "boundary_residual_rms": 0.003138103289529681,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.346749166,
+        "peak_training_rss_bytes": 245530624,
+        "inference_seconds_per_pass": 0.000227150000000087
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.7936385534703732,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.2196626216173172,
+            "magnitude_relative_l2": 0.5566416159272194,
+            "phase_rmse_deg": 96.54080851218852
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.3676144853234291,
+            "magnitude_relative_l2": 0.29323314875364304,
+            "phase_rmse_deg": 13.85163985848514
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.017620312049984932,
+          "pde_row_rms_p95": 0.250078409910202,
+          "pde_row_rms_max": 0.33698150515556335,
+          "boundary_residual_mse": 2.7355410566087812e-05,
+          "boundary_residual_rms": 0.005230240058153868,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.338754000000001,
+        "peak_training_rss_bytes": 245530624,
+        "inference_seconds_per_pass": 0.00022809999999999774
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.6370886694639921,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 0.9728724956512451,
+            "magnitude_relative_l2": 0.5413659065961838,
+            "phase_rmse_deg": 80.99018044200388
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.3013048432767391,
+            "magnitude_relative_l2": 0.1992253214120865,
+            "phase_rmse_deg": 13.238563999575497
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.016968876123428345,
+          "pde_row_rms_p95": 0.23451268672943115,
+          "pde_row_rms_max": 0.3066129982471466,
+          "boundary_residual_mse": 1.3509346899809316e-05,
+          "boundary_residual_rms": 0.0036755064502358437,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.336283041,
+        "peak_training_rss_bytes": 269615104,
+        "inference_seconds_per_pass": 0.00023065839999993897
+      }
+    ],
+    "channel_standardized_loss": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.9246581308543682,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.4928579777479172,
+            "magnitude_relative_l2": 0.5159585550427437,
+            "phase_rmse_deg": 101.82792817510116
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.35645828396081924,
+            "magnitude_relative_l2": 0.29813412576913834,
+            "phase_rmse_deg": 13.237435737701976
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.016694216057658195,
+          "pde_row_rms_p95": 0.23814630508422852,
+          "pde_row_rms_max": 0.30920204520225525,
+          "boundary_residual_mse": 2.948642213596031e-05,
+          "boundary_residual_rms": 0.005430140066891909,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.60922625,
+        "peak_training_rss_bytes": 242860032,
+        "inference_seconds_per_pass": 0.00025520839999995106
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.9768354929983616,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.5781109929084778,
+            "magnitude_relative_l2": 0.5699474737048149,
+            "phase_rmse_deg": 106.06117696983752
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.3755599930882454,
+            "magnitude_relative_l2": 0.29461584985256195,
+            "phase_rmse_deg": 15.442057517572247
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.016271909698843956,
+          "pde_row_rms_p95": 0.24280934035778046,
+          "pde_row_rms_max": 0.3137877881526947,
+          "boundary_residual_mse": 2.8760568966390565e-05,
+          "boundary_residual_rms": 0.00536288833245635,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 6.1450165000000005,
+        "peak_training_rss_bytes": 241664000,
+        "inference_seconds_per_pass": 0.00023772500000003306
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.9398531317710876,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.5054415166378021,
+            "magnitude_relative_l2": 0.5045242011547089,
+            "phase_rmse_deg": 98.22535002001982
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.37426474690437317,
+            "magnitude_relative_l2": 0.30311088263988495,
+            "phase_rmse_deg": 14.633289054978924
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.017001602798700333,
+          "pde_row_rms_p95": 0.2500666081905365,
+          "pde_row_rms_max": 0.3143864572048187,
+          "boundary_residual_mse": 2.8024860512232408e-05,
+          "boundary_residual_rms": 0.005293851252645254,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.505971499999999,
+        "peak_training_rss_bytes": 238338048,
+        "inference_seconds_per_pass": 0.00023790000000012412
+      }
+    ],
+    "pcgrad_pde": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8652813620865345,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3298506885766983,
+            "magnitude_relative_l2": 0.506731890141964,
+            "phase_rmse_deg": 91.93116677531299
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4007120355963707,
+            "magnitude_relative_l2": 0.34322093427181244,
+            "phase_rmse_deg": 13.916948313059802
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014009644277393818,
+          "pde_row_rms_p95": 0.2148563116788864,
+          "pde_row_rms_max": 0.2774011790752411,
+          "boundary_residual_mse": 1.967647040146403e-05,
+          "boundary_residual_rms": 0.004435816779732704,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.617720375,
+        "peak_training_rss_bytes": 280297472,
+        "inference_seconds_per_pass": 0.00034063319999990684
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8458523377776146,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3129330277442932,
+            "magnitude_relative_l2": 0.5045013502240181,
+            "phase_rmse_deg": 94.3279604097932
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.378771647810936,
+            "magnitude_relative_l2": 0.30538085848093033,
+            "phase_rmse_deg": 15.09543779691197
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.01490261685103178,
+          "pde_row_rms_p95": 0.21730457246303558,
+          "pde_row_rms_max": 0.2845305800437927,
+          "boundary_residual_mse": 2.276480518048629e-05,
+          "boundary_residual_rms": 0.00477124797180295,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.4598717080000005,
+        "peak_training_rss_bytes": 273448960,
+        "inference_seconds_per_pass": 0.0002378249999999582
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.804477833211422,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.2372704148292542,
+            "magnitude_relative_l2": 0.477018341422081,
+            "phase_rmse_deg": 91.47731436534399
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.3716852515935898,
+            "magnitude_relative_l2": 0.31071509420871735,
+            "phase_rmse_deg": 13.819256864413049
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.01424170471727848,
+          "pde_row_rms_p95": 0.21429772675037384,
+          "pde_row_rms_max": 0.2647175192832947,
+          "boundary_residual_mse": 2.1857311367057264e-05,
+          "boundary_residual_rms": 0.004675180185586214,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.4483559580000005,
+        "peak_training_rss_bytes": 241614848,
+        "inference_seconds_per_pass": 0.0005098500000000783
+      }
+    ],
+    "pcgrad_boundary": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8584747798740864,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3212629407644272,
+            "magnitude_relative_l2": 0.5086712539196014,
+            "phase_rmse_deg": 90.69343233732184
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.3956866189837456,
+            "magnitude_relative_l2": 0.3358125165104866,
+            "phase_rmse_deg": 14.098482041315751
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014177528209984303,
+          "pde_row_rms_p95": 0.21490070223808289,
+          "pde_row_rms_max": 0.27668389678001404,
+          "boundary_residual_mse": 1.9153028915752657e-05,
+          "boundary_residual_rms": 0.004376417491585016,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.897157625,
+        "peak_training_rss_bytes": 238927872,
+        "inference_seconds_per_pass": 0.00024049999999995464
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.834701880812645,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.29672971367836,
+            "magnitude_relative_l2": 0.5279300436377525,
+            "phase_rmse_deg": 93.92249647499916
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.37267404794692993,
+            "magnitude_relative_l2": 0.3017001077532768,
+            "phase_rmse_deg": 14.756216024896464
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014789238572120667,
+          "pde_row_rms_p95": 0.21729885041713715,
+          "pde_row_rms_max": 0.28426817059516907,
+          "boundary_residual_mse": 2.273255813634023e-05,
+          "boundary_residual_rms": 0.004767867270857096,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.838406999999999,
+        "peak_training_rss_bytes": 251674624,
+        "inference_seconds_per_pass": 0.0003435665999999671
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8130486570298672,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.2554858326911926,
+            "magnitude_relative_l2": 0.4866195619106293,
+            "phase_rmse_deg": 91.97665925027987
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.3706114813685417,
+            "magnitude_relative_l2": 0.30909597501158714,
+            "phase_rmse_deg": 13.827883393334776
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.01446087658405304,
+          "pde_row_rms_p95": 0.2184702754020691,
+          "pde_row_rms_max": 0.2673565149307251,
+          "boundary_residual_mse": 2.1913416276220232e-05,
+          "boundary_residual_rms": 0.004681176971644163,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.563231708999999,
+        "peak_training_rss_bytes": 251019264,
+        "inference_seconds_per_pass": 0.0002332416000001558
+      }
+    ],
+    "progressive_physics": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8611778169870377,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3278214782476425,
+            "magnitude_relative_l2": 0.506585031747818,
+            "phase_rmse_deg": 91.61050988434839
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.3945341557264328,
+            "magnitude_relative_l2": 0.33668702840805054,
+            "phase_rmse_deg": 13.785989254121738
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014255757443606853,
+          "pde_row_rms_p95": 0.2170972377061844,
+          "pde_row_rms_max": 0.27934855222702026,
+          "boundary_residual_mse": 1.9734343368327245e-05,
+          "boundary_residual_rms": 0.004442335572093725,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.4970107079999995,
+        "peak_training_rss_bytes": 243843072,
+        "inference_seconds_per_pass": 0.00023104160000002593
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8503876738250256,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3170768022537231,
+            "magnitude_relative_l2": 0.5075925663113594,
+            "phase_rmse_deg": 94.3187618525285
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.383698545396328,
+            "magnitude_relative_l2": 0.3087039217352867,
+            "phase_rmse_deg": 15.4107182617827
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.015157141722738743,
+          "pde_row_rms_p95": 0.22178003191947937,
+          "pde_row_rms_max": 0.29467836022377014,
+          "boundary_residual_mse": 2.2794267351855524e-05,
+          "boundary_residual_rms": 0.004774334374815226,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.342900416,
+        "peak_training_rss_bytes": 278462464,
+        "inference_seconds_per_pass": 0.00023934160000003147
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8098920024931431,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.243915170431137,
+            "magnitude_relative_l2": 0.47602393478155136,
+            "phase_rmse_deg": 91.49805764985331
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.3758688345551491,
+            "magnitude_relative_l2": 0.3130403012037277,
+            "phase_rmse_deg": 14.150867244372224
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014476197771728039,
+          "pde_row_rms_p95": 0.21861262619495392,
+          "pde_row_rms_max": 0.26680704951286316,
+          "boundary_residual_mse": 2.235007195849903e-05,
+          "boundary_residual_rms": 0.004727586172521114,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 4.851887459,
+        "peak_training_rss_bytes": 270057472,
+        "inference_seconds_per_pass": 0.0002748917999999989
+      }
+    ],
+    "adaptive_pde": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8642311170697212,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3351594358682632,
+            "magnitude_relative_l2": 0.5105024799704552,
+            "phase_rmse_deg": 91.70301113627788
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.3933027982711792,
+            "magnitude_relative_l2": 0.3397683799266815,
+            "phase_rmse_deg": 14.042745136367508
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.01382368803024292,
+          "pde_row_rms_p95": 0.21868252754211426,
+          "pde_row_rms_max": 0.26363497972488403,
+          "boundary_residual_mse": 2.0202907762723044e-05,
+          "boundary_residual_rms": 0.004494764376431704,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.935204083,
+        "peak_training_rss_bytes": 267141120,
+        "inference_seconds_per_pass": 0.0002471249999999259
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8495399840176105,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3122513592243195,
+            "magnitude_relative_l2": 0.5097807124257088,
+            "phase_rmse_deg": 94.13991334911171
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.38682860881090164,
+            "magnitude_relative_l2": 0.3144483119249344,
+            "phase_rmse_deg": 15.375612583552716
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.015171406790614128,
+          "pde_row_rms_p95": 0.22436992824077606,
+          "pde_row_rms_max": 0.2992696464061737,
+          "boundary_residual_mse": 2.2848813387099653e-05,
+          "boundary_residual_rms": 0.0047800433821976185,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.567896375,
+        "peak_training_rss_bytes": 256065536,
+        "inference_seconds_per_pass": 0.0002400081999999415
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8073399215936661,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.2377404570579529,
+            "magnitude_relative_l2": 0.47931765764951706,
+            "phase_rmse_deg": 91.59500535493248
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.3769393861293793,
+            "magnitude_relative_l2": 0.31455590203404427,
+            "phase_rmse_deg": 14.064020535301864
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014183295890688896,
+          "pde_row_rms_p95": 0.21060501039028168,
+          "pde_row_rms_max": 0.2645382583141327,
+          "boundary_residual_mse": 2.1756161004304886e-05,
+          "boundary_residual_rms": 0.004664349835366011,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 5.559003499999999,
+        "peak_training_rss_bytes": 301924352,
+        "inference_seconds_per_pass": 0.00025805000000005406
+      }
+    ],
+    "adaptive_collocation": [
+      {
+        "run_id": "2026",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8670198805630207,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3339157104492188,
+            "magnitude_relative_l2": 0.4802709147334099,
+            "phase_rmse_deg": 94.28974037874511
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.40012405067682266,
+            "magnitude_relative_l2": 0.34027647972106934,
+            "phase_rmse_deg": 14.388795603449148
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.013881688006222248,
+          "pde_row_rms_p95": 0.220688596367836,
+          "pde_row_rms_max": 0.26134607195854187,
+          "boundary_residual_mse": 1.9802977476501837e-05,
+          "boundary_residual_rms": 0.004450053442269564,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 7.279431875,
+        "peak_training_rss_bytes": 257507328,
+        "inference_seconds_per_pass": 0.0002401417999999822
+      },
+      {
+        "run_id": "2027",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.847143143415451,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3161117434501648,
+            "magnitude_relative_l2": 0.5125377178192139,
+            "phase_rmse_deg": 95.55786915854283
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.3781745433807373,
+            "magnitude_relative_l2": 0.30014562979340553,
+            "phase_rmse_deg": 15.082410064843817
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014488612301647663,
+          "pde_row_rms_p95": 0.21747569739818573,
+          "pde_row_rms_max": 0.2701023519039154,
+          "boundary_residual_mse": 2.3016669729258865e-05,
+          "boundary_residual_rms": 0.0047975690104067326,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 7.867311959000001,
+        "peak_training_rss_bytes": 252493824,
+        "inference_seconds_per_pass": 0.0002447250000001233
+      },
+      {
+        "run_id": "2028",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.7942297868430614,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.2271789610385895,
+            "magnitude_relative_l2": 0.48932646214962006,
+            "phase_rmse_deg": 91.8119953422219
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.3612806126475334,
+            "magnitude_relative_l2": 0.2983540669083595,
+            "phase_rmse_deg": 13.59533999808817
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014166975393891335,
+          "pde_row_rms_p95": 0.213522806763649,
+          "pde_row_rms_max": 0.2604496479034424,
+          "boundary_residual_mse": 2.178464455937501e-05,
+          "boundary_residual_rms": 0.004667402245104313,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": 7.747696374999999,
+        "peak_training_rss_bytes": 244318208,
+        "inference_seconds_per_pass": 0.00025305820000003364
+      }
+    ],
+    "existing_pretraining": [
+      {
+        "run_id": "historical_checkpoint",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8992967791855335,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.4089704155921936,
+            "magnitude_relative_l2": 0.4956969693303108,
+            "phase_rmse_deg": 101.4209667213316
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.38962314277887344,
+            "magnitude_relative_l2": 0.30564431846141815,
+            "phase_rmse_deg": 15.890376407096486
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.01918669231235981,
+          "pde_row_rms_p95": 0.266196072101593,
+          "pde_row_rms_max": 0.36113134026527405,
+          "boundary_residual_mse": 2.3325126676354557e-05,
+          "boundary_residual_rms": 0.004829609300941229,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": null,
+        "peak_training_rss_bytes": null,
+        "inference_seconds_per_pass": 0.00024646659999998376
+      }
+    ],
+    "existing_physics_finetuned": [
+      {
+        "run_id": "historical_checkpoint",
+        "aggregate": {
+          "profile_count": 4,
+          "macro_mean_profile_relative_l2": 0.8641016818583012,
+          "voltage_macro_mean": {
+            "complex_relative_l2": 1.3275123983621597,
+            "magnitude_relative_l2": 0.501514159142971,
+            "phase_rmse_deg": 92.01006229041579
+          },
+          "current_macro_mean": {
+            "complex_relative_l2": 0.4006909653544426,
+            "magnitude_relative_l2": 0.342518612742424,
+            "phase_rmse_deg": 14.147822047219456
+          }
+        },
+        "residuals": {
+          "pde_residual_mse": 0.014092241413891315,
+          "pde_row_rms_p95": 0.2147407829761505,
+          "pde_row_rms_max": 0.2733118236064911,
+          "boundary_residual_mse": 1.960374356713146e-05,
+          "boundary_residual_rms": 0.0044276113621890545,
+          "pde_derivative_method": "second_order_finite_difference"
+        },
+        "training_seconds": null,
+        "peak_training_rss_bytes": null,
+        "inference_seconds_per_pass": 0.00030083340000004456
+      }
+    ]
+  }
+}

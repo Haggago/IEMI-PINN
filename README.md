@@ -50,6 +50,10 @@ documented in [`docs/FIELD_TO_LINE_COUPLING.md`](docs/FIELD_TO_LINE_COUPLING.md)
 and [`docs/PHYSICAL_MODEL.md`](docs/PHYSICAL_MODEL.md).
 The source-conditioned PINN and current validation gates/results are described
 in [`docs/VALIDATION_REPORT.md`](docs/VALIDATION_REPORT.md).
+The controlled radiated-PINN diagnosis, ablations, final grouped evaluation,
+and their scientific limitations are documented in
+[`docs/RADIATED_PINN_ROOT_CAUSE_DIAGNOSIS.md`](docs/RADIATED_PINN_ROOT_CAUSE_DIAGNOSIS.md)
+and [`docs/RADIATED_PINN_GENERALIZATION_RESULTS.md`](docs/RADIATED_PINN_GENERALIZATION_RESULTS.md).
 
 ## Physics formulation
 
@@ -255,8 +259,17 @@ sanity checks where definitions align; they are not required numerical targets.
   diagnostic, not validated references.
 - The source-conditioned PINN's best grouped held-out-frequency profile error
   is 0.553, worse than linear interpolation at 0.478; the best validation
-  checkpoint precedes physics fine-tuning. These are reduced-model
-  approximation results, not full-wave physical validation.
+  checkpoint precedes physics fine-tuning. These earlier runs are
+  reduced-model approximation results, not full-wave physical validation.
+- The later controlled study identifies training-only z-score input
+  normalization as a promising reduced-model improvement: final
+  known-angle frequency-test error is 0.5295, versus 0.5866 for linear
+  interpolation and 0.6739 for the PINN control. The same test frequencies
+  and held-out angle appeared in earlier repository diagnostics, so this is
+  not a pristine blinded evaluation; the result is not physical validation.
+  See [`docs/RADIATED_PINN_GENERALIZATION_RESULTS.md`](docs/RADIATED_PINN_GENERALIZATION_RESULTS.md)
+  and the [full controlled-results dashboard](results/radiated_pinn_final_evaluation/dashboard.html),
+  with versioned CSV/figure snapshots in `results/radiated_pinn_final_evaluation/`.
 - A new OpenEMS-supervised diagnostic PINN was tested on two held-out
   frequencies, but its mean profile error (1.314) was worse than linear
   interpolation (0.945). Its OpenEMS reference fails the mesh gate, so these
@@ -269,6 +282,9 @@ sanity checks where definitions align; they are not required numerical targets.
 - Evidence-based assessment of accuracy, physical consistency, generalization,
   numerical reliability, robustness, and efficiency:
   [`docs/PINN_ASSESSMENT.md`](docs/PINN_ASSESSMENT.md).
+- Pre-training diagnosis of the radiated PINN's generalization failures and
+  proposed controlled experiment protocol:
+  [`docs/RADIATED_PINN_ROOT_CAUSE_DIAGNOSIS.md`](docs/RADIATED_PINN_ROOT_CAUSE_DIAGNOSIS.md).
 
 ## Limitations
 
