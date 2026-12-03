@@ -1,6 +1,6 @@
 # IEMI-PINN
 
-Reproducible research code for studying worst-case wideband radiated
+Studying worst-case wideband radiated
 intentional electromagnetic interference (IEMI) in unshielded and shielded
 cables with a Physics-Informed Neural Network (PINN).
 
